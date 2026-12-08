@@ -17,6 +17,7 @@ for t in "$@" catchup; do case "$t" in
   nfl_close) run bash $P/cloud_nfl_2026/run.sh close ;;
   site)      run bash $P/daily_grading/refresh_visual.sh ;;
   research_log) run bash "$(dirname "$0")/research_log.sh" ;;
+  keys)      bash "$(dirname "$0")/check_keys.sh" ;;
   catchup)   run bash "$(dirname "$0")/catchup.sh" ;;
   *) echo "unknown task $t"; rc=1 ;;
 esac; done
