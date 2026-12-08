@@ -1,0 +1,14 @@
+{
+ "verdict": "inconclusive",
+ "confirm_file": "confirm/E4_qb_record_correction_v1.json",
+ "direct_changes": {
+  "n": 588,
+  "brier_control": 0.22152,
+  "brier_e4": 0.22155
+ },
+ "indirect": {
+  "n": 1100,
+  "max_abs_p_change": 0.00396,
+  "mean_abs_p_change": 0.000463
+ }
+}

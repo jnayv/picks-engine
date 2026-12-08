@@ -1,0 +1,60 @@
+{
+ "db": "engine.db",
+ "tables": {
+  "bankroll_log": {
+   "max_rowid": 0,
+   "rows": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "events": {
+   "max_rowid": 39708,
+   "rows": 39708,
+   "sha256": "80ecc9c01f81f7b1ac526e746592f7639f87cb2aa25bf91847a7dc2bb5538963"
+  },
+  "import_batches": {
+   "max_rowid": 27,
+   "rows": 27,
+   "sha256": "fb20b3854666d6f3b644ba2596a90d509a91a01bd832d5e6a4fb5a74632cd116"
+  },
+  "market_odds": {
+   "max_rowid": 7472,
+   "rows": 7472,
+   "sha256": "57e1138b1cc3e6445d6063664c926977dec594f4a4023b5e406b563a31bb6963"
+  },
+  "model_history": {
+   "max_rowid": 1,
+   "rows": 1,
+   "sha256": "0b9aef2917d23305901562fe55ba5353dc79109679f4c985097a49aa8b696d0b"
+  },
+  "models": {
+   "max_rowid": 1,
+   "rows": 1,
+   "sha256": "ad26326e8381f6787f6f15492c7d093e1a996220dda90ade16ec5eca0631fa59"
+  },
+  "picks": {
+   "max_rowid": 25,
+   "rows": 25,
+   "sha256": "260ac5e3cda5c6ab5652ac51d2d2adbe2628eccf7518e24b8e982afc8dd34bfa"
+  },
+  "predictions": {
+   "max_rowid": 16,
+   "rows": 16,
+   "sha256": "1b41a7bcc9f06f4d157382880a849d661ce9c66f4bffdc1a6a6401cbda55c46f"
+  },
+  "rejected_rows": {
+   "max_rowid": 75,
+   "rows": 75,
+   "sha256": "e263cce8230e8a0717089c887ba211f849b78357f401d7b747096ad03613512f"
+  },
+  "result_details": {
+   "max_rowid": 38577,
+   "rows": 38577,
+   "sha256": "6ab51ae0ad33c9a11ba4865a1f4de9a32d5fc7cc0c6b23eca94b71aa28b3249d"
+  },
+  "results": {
+   "max_rowid": 38577,
+   "rows": 38577,
+   "sha256": "58662c6bf7c1ba1162831346c1414cef1aa2c41e4157f8f504d66d64292a3347"
+  }
+ }
+}

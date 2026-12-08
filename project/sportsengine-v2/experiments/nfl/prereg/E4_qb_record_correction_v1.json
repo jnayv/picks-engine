@@ -1,0 +1,27 @@
+{
+ "candidate": "nfl_e4.e4_predictions: control features/settings/fit unchanged; only historical QB crediting differs; the pre-game QB is still the starter named in games.csv",
+ "code_sha256": {
+  "nfl_e4.py": "4dcf59f773685cbb26e5fba9e5df4a8afde642054efa7d0dfc389be586576a65",
+  "nfl_experiments.py": "9c7c309b77f3afba630fe700c08314ea5469e8477fcc82b41f496a74f72cb731",
+  "nfl_model.py": "73baed4ba9915dcf963e46fd5aa1aeb6fff7af6ac65dab4b5699244e24bfb397"
+ },
+ "decision": "improved: the whole Brier interval is below 0 and the log-loss interval's upper end is at or below 0; worse: the whole Brier interval is above 0; otherwise inconclusive",
+ "experiment_id": "E4_qb_record_correction_v1",
+ "games": "every confirmation game (2020-2025) the control scores; identical games for both models",
+ "hypothesis": "Crediting historical QB plays to the players who actually took them, when the named starter is missing or took no QB plays (and counting passers labelled with another position), improves the control's probabilities on 2020-2025.",
+ "inputs": {
+  "db_sha256": "9c802a90119830a77043a995c93c205286fa96c123c2e08c9830c86b17d7d866",
+  "games_sha256": "88098ba26c041cd1f0978079be50bfb91b138563e45809e431be9f953c290a57",
+  "stats_files": 27
+ },
+ "parameters": "none (no tuning)",
+ "primary": "Brier difference E4 minus control, 95% interval from week-block bootstrap",
+ "promotion": "none from this run; live use needs a pre-kickoff starter source and prospective shadow results",
+ "secondary": [
+  "log loss difference and interval",
+  "calibration intercept/slope",
+  "seasons improved of 6",
+  "comparison with the closing moneyline",
+  "per-game changes (descriptive only)"
+ ]
+}

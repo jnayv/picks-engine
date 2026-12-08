@@ -1,0 +1,318 @@
+{
+ "generated_utc": "2026-11-25T18:34:03+00:00",
+ "test_seasons": [
+  2014,
+  2026
+ ],
+ "n_games": 3445,
+ "params": {
+  "k_margin": 0.06,
+  "hfa": 2.6,
+  "regress": 0.5,
+  "epa_alpha": 0.15,
+  "epa_regress": 0.4,
+  "qb_alpha": 0.1,
+  "qb_prior_plays": 150,
+  "qb_replacement": -0.2
+ },
+ "accuracy": {
+  "stock_elo": {
+   "n": 3445,
+   "brier": 0.22647,
+   "log_loss": 0.64429,
+   "accuracy": 0.6264
+  },
+  "model_v2": {
+   "n": 3445,
+   "brier": 0.2176,
+   "log_loss": 0.62409,
+   "accuracy": 0.6496
+  },
+  "closing_market": {
+   "n": 3445,
+   "brier": 0.21167,
+   "log_loss": 0.61099,
+   "accuracy": 0.6624
+  },
+  "blend_market_plus_model": {
+   "n": 3445,
+   "brier": 0.21166,
+   "log_loss": 0.61103,
+   "accuracy": 0.6618
+  }
+ },
+ "v2_vs_stock_elo": {
+  "mean_brier_diff": -0.00887,
+  "ci95": [
+   -0.01161,
+   -0.00591
+  ],
+  "season_gate": {
+   "passed": true,
+   "seasons_qualifying": 13,
+   "seasons_won": 13,
+   "mean_brier_diff": -0.008872266427307792,
+   "ci95": [
+    -0.011607542331236396,
+    -0.005905271518126599
+   ],
+   "reason": "eligible for shadow-mode review"
+  },
+  "promotion_decision": {
+   "promote": true,
+   "n": 3445,
+   "mean_brier_diff": -0.008872266427307792,
+   "ci95": [
+    -0.011607542331236396,
+    -0.005905271518126599
+   ],
+   "reason": "credible improvement"
+  }
+ },
+ "v2_vs_market": {
+  "mean_brier_diff": 0.00593,
+  "ci95": [
+   0.00357,
+   0.00819
+  ],
+  "season_gate": {
+   "passed": false,
+   "seasons_qualifying": 13,
+   "seasons_won": 4,
+   "mean_brier_diff": 0.005930405510178756,
+   "ci95": [
+    0.003574146047622128,
+    0.008191551864795147
+   ],
+   "reason": "not consistent/credible enough"
+  }
+ },
+ "blend_vs_market": {
+  "mean_brier_diff": -8e-06,
+  "ci95": [
+   -0.00048,
+   0.00052
+  ],
+  "season_gate": {
+   "passed": false,
+   "seasons_qualifying": 13,
+   "seasons_won": 7,
+   "mean_brier_diff": -7.796877975477537e-06,
+   "ci95": [
+    -0.000480187706609231,
+    0.0005203648795285453
+   ],
+   "reason": "not consistent/credible enough"
+  },
+  "promotion_decision": {
+   "promote": false,
+   "n": 3445,
+   "mean_brier_diff": -7.796877975477537e-06,
+   "ci95": [
+    -0.000480187706609231,
+    0.0005203648795285453
+   ],
+   "reason": "improvement not statistically credible"
+  },
+  "last_season_weights": {
+   "intercept": -0.051,
+   "market": 0.992,
+   "model": 0.05
+  }
+ },
+ "per_season": [
+  {
+   "season": 2014,
+   "n": 266,
+   "elo": 0.2148,
+   "v2": 0.2053,
+   "market": 0.2066,
+   "blend": 0.2059
+  },
+  {
+   "season": 2015,
+   "n": 267,
+   "elo": 0.2275,
+   "v2": 0.2252,
+   "market": 0.2287,
+   "blend": 0.2273
+  },
+  {
+   "season": 2016,
+   "n": 265,
+   "elo": 0.2229,
+   "v2": 0.2175,
+   "market": 0.217,
+   "blend": 0.2168
+  },
+  {
+   "season": 2017,
+   "n": 266,
+   "elo": 0.2261,
+   "v2": 0.2085,
+   "market": 0.2031,
+   "blend": 0.2029
+  },
+  {
+   "season": 2018,
+   "n": 265,
+   "elo": 0.2282,
+   "v2": 0.2114,
+   "market": 0.2124,
+   "blend": 0.2117
+  },
+  {
+   "season": 2019,
+   "n": 266,
+   "elo": 0.2298,
+   "v2": 0.2262,
+   "market": 0.2141,
+   "blend": 0.2157
+  },
+  {
+   "season": 2020,
+   "n": 268,
+   "elo": 0.226,
+   "v2": 0.2159,
+   "market": 0.2019,
+   "blend": 0.2021
+  },
+  {
+   "season": 2021,
+   "n": 284,
+   "elo": 0.2325,
+   "v2": 0.2287,
+   "market": 0.2177,
+   "blend": 0.2181
+  },
+  {
+   "season": 2022,
+   "n": 282,
+   "elo": 0.2302,
+   "v2": 0.2176,
+   "market": 0.2093,
+   "blend": 0.2097
+  },
+  {
+   "season": 2023,
+   "n": 285,
+   "elo": 0.233,
+   "v2": 0.2263,
+   "market": 0.2186,
+   "blend": 0.2194
+  },
+  {
+   "season": 2024,
+   "n": 285,
+   "elo": 0.2184,
+   "v2": 0.2132,
+   "market": 0.201,
+   "blend": 0.2009
+  },
+  {
+   "season": 2025,
+   "n": 284,
+   "elo": 0.2289,
+   "v2": 0.22,
+   "market": 0.2109,
+   "blend": 0.2112
+  },
+  {
+   "season": 2026,
+   "n": 162,
+   "elo": 0.2243,
+   "v2": 0.208,
+   "market": 0.2099,
+   "blend": 0.2086
+  }
+ ],
+ "paper_moneyline_vs_close": [
+  {
+   "ev_threshold": 0.0,
+   "bets": 2804,
+   "roi": -0.034,
+   "roi_ci95": [
+    -0.0817,
+    0.0133
+   ],
+   "seasons_profitable": "6/13"
+  },
+  {
+   "ev_threshold": 0.03,
+   "bets": 2306,
+   "roi": -0.045,
+   "roi_ci95": [
+    -0.1004,
+    0.0086
+   ],
+   "seasons_profitable": "5/13"
+  },
+  {
+   "ev_threshold": 0.05,
+   "bets": 2014,
+   "roi": -0.0353,
+   "roi_ci95": [
+    -0.0938,
+    0.0232
+   ],
+   "seasons_profitable": "6/13"
+  },
+  {
+   "ev_threshold": 0.1,
+   "bets": 1443,
+   "roi": -0.0288,
+   "roi_ci95": [
+    -0.1039,
+    0.0429
+   ],
+   "seasons_profitable": "5/13"
+  }
+ ],
+ "paper_spread_vs_close": [
+  {
+   "points_disagreement_over": 0.0,
+   "bets": 3358,
+   "hit_rate": 0.4964,
+   "hit_rate_ci95": [
+    0.4795,
+    0.5143
+   ],
+   "break_even": 0.5238,
+   "roi_at_minus110": -0.0523
+  },
+  {
+   "points_disagreement_over": 1.0,
+   "bets": 2267,
+   "hit_rate": 0.5011,
+   "hit_rate_ci95": [
+    0.4804,
+    0.5218
+   ],
+   "break_even": 0.5238,
+   "roi_at_minus110": -0.0433
+  },
+  {
+   "points_disagreement_over": 2.0,
+   "bets": 1392,
+   "hit_rate": 0.5014,
+   "hit_rate_ci95": [
+    0.4749,
+    0.5273
+   ],
+   "break_even": 0.5238,
+   "roi_at_minus110": -0.0427
+  },
+  {
+   "points_disagreement_over": 3.0,
+   "bets": 726,
+   "hit_rate": 0.5096,
+   "hit_rate_ci95": [
+    0.4738,
+    0.5455
+   ],
+   "break_even": 0.5238,
+   "roi_at_minus110": -0.027
+  }
+ ],
+ "note": "Research only. Positive Brier diff = first model worse. Paper P&L uses closing prices and flat hypothetical stakes; it is not a betting recommendation."
+}

@@ -1,0 +1,212 @@
+{
+ "experiment_id": "E2_qb_seasonal_fade_v1",
+ "prereg_sha256": "cd657e6fe03bac356e1b81f9266cc51ccdd6311f2ba19e567d39de416105f28b",
+ "run_utc": "2026-11-26T19:04:28+00:00",
+ "inputs": {
+  "db": "engine.db.gz",
+  "db_sha256": "9c802a90119830a77043a995c93c205286fa96c123c2e08c9830c86b17d7d866",
+  "games_sha256": "88098ba26c041cd1f0978079be50bfb91b138563e45809e431be9f953c290a57",
+  "n_games": 7261,
+  "stats_sha256": {
+   "stats_player_week_1999.csv": "5bf732d1dcb4a8f1927af074c05d5534f4b91abd6434fd4cf6130e8a20a91d20",
+   "stats_player_week_2000.csv": "f0b95af81312d29de98947bd1e5aca049edfb1f9d7a7d74862f5c12bf47ad1bd",
+   "stats_player_week_2001.csv": "619f551880ccd63de0357650161ff1446294b4ee39d172be99639d1b7719f894",
+   "stats_player_week_2002.csv": "77290323a0267bc9b655bed07ca870d2461761ef21a65fffe2045d468e6cbcf9",
+   "stats_player_week_2003.csv": "b19361866bc0862001299e0a7d5e56a173aa8dcac45e2c7f8a45b6a0e415f63c",
+   "stats_player_week_2004.csv": "f3887dd1e74fdf39704e8ac52cca3924b10778ef388285eadeb5f3ffb5909a1f",
+   "stats_player_week_2005.csv": "a2eb10333237dbefd032e5f0ecc1baefd9fa017ad328535212bb13cd3eaa9755",
+   "stats_player_week_2006.csv": "4719313a6c752643a86ab07e875f0ebb3192757598d366c5ba082ce4d05073dc",
+   "stats_player_week_2007.csv": "08c34618b6b9476e75ca5687dcf986b392b0d6b1e4cf836a4b822f86fee34682",
+   "stats_player_week_2008.csv": "d20fd14dbfa9fd61c35d08a7aa6f201882f1e3480837faaedc6202ebc8bd6074",
+   "stats_player_week_2009.csv": "b3f3b19ca53d596beebdbbac2fa8057d46e29e39be52420152ae4d77d970c020",
+   "stats_player_week_2010.csv": "29c9cd9269dbbbce0c9b916a0ed5ac6b5d5130b518617ee130830b3bb773c26d",
+   "stats_player_week_2011.csv": "492f9620044edd74a56b499faf60db9ab848c797449314aaef59aab246bbfee1",
+   "stats_player_week_2012.csv": "a514812a454edd67233b8d6193fa34091d2e1989cddc3a60a3ea2f93342d4b61",
+   "stats_player_week_2013.csv": "dd8f4cd072cf720a89714fe16558275a7c78d6d4d9026f01288fa82cfff489f4",
+   "stats_player_week_2014.csv": "cb85551cad3fc78031b5b75078ef6ec1a17b6ea78f2fc8409b4ac4b8336301c9",
+   "stats_player_week_2015.csv": "d66ce74c2fa3b53b4708197303afb7ce75380dfc9827417822ab43b9ef491fc3",
+   "stats_player_week_2016.csv": "e343ba0e9f10b8d48bfe1e52fd482239a4946d99d6d1cf5b27b6fc5eb77801e7",
+   "stats_player_week_2017.csv": "8e9382c90991f092941360682f4f3a41f317a734921b0cca9388e7d22b8f897c",
+   "stats_player_week_2018.csv": "19e8e9f9da1dbdaa00a0847f25406c3fc17e08d8103bc6135598190f0fefd422",
+   "stats_player_week_2019.csv": "7167bff38f34fb16f95ca76b355416ca9079f713eeaf8610ff9d762fc8d70c99",
+   "stats_player_week_2020.csv": "2cf4679c50a3dffb4fab633fc38b53b57da335f785bc190c365e08abb11d4171",
+   "stats_player_week_2021.csv": "0733247f492273e82b5225188e79ee8bd500a31d908090d4d1f32f9030ff3a61",
+   "stats_player_week_2022.csv": "c057b200a230a6d1396ee5fb56543635acb267b99a73e9155c55784e01cc6270",
+   "stats_player_week_2023.csv": "2517276a5f0ec6d472cdc4c632c9d4536c8596d4a5a7b2faeef1b6c3448340fa",
+   "stats_player_week_2024.csv": "8c38b8ae295fce02b2dd113ece3bc4ab34851b71c16fdc9d1d3ef7a8545e1490",
+   "stats_player_week_2025.csv": "462f054f4c3370b009a8b04c1f82ddcdd91aebef0b0c6134abbd880e2056046c"
+  }
+ },
+ "vs_control": {
+  "candidate": {
+   "n": 1688,
+   "brier": 0.22005,
+   "log_loss": 0.62932,
+   "accuracy": 0.6428,
+   "calib_intercept_slope": [
+    -0.1289,
+    0.9883
+   ]
+  },
+  "control": {
+   "n": 1688,
+   "brier": 0.22033,
+   "log_loss": 0.63008,
+   "accuracy": 0.6374,
+   "calib_intercept_slope": [
+    -0.1277,
+    0.9893
+   ]
+  },
+  "brier_diff": -0.00029,
+  "brier_ci95_games": [
+   -0.00104,
+   0.00047
+  ],
+  "brier_ci95_week_blocks": [
+   -0.00108,
+   0.00044
+  ],
+  "logloss_diff": -0.00075,
+  "logloss_ci95": [
+   -0.00241,
+   0.00093
+  ],
+  "season_gate": {
+   "passed": false,
+   "seasons_qualifying": 6,
+   "seasons_won": 3,
+   "mean_brier_diff": -0.0002870351260078983,
+   "ci95": [
+    -0.001035561793456941,
+    0.00046877601187751065
+   ],
+   "reason": "not consistent/credible enough"
+  },
+  "per_season": [
+   {
+    "season": 2020,
+    "n": 268,
+    "candidate": 0.2166,
+    "control": 0.2159
+   },
+   {
+    "season": 2021,
+    "n": 284,
+    "candidate": 0.2298,
+    "control": 0.2287
+   },
+   {
+    "season": 2022,
+    "n": 282,
+    "candidate": 0.2154,
+    "control": 0.2176
+   },
+   {
+    "season": 2023,
+    "n": 285,
+    "candidate": 0.2276,
+    "control": 0.2263
+   },
+   {
+    "season": 2024,
+    "n": 285,
+    "candidate": 0.2113,
+    "control": 0.2132
+   },
+   {
+    "season": 2025,
+    "n": 284,
+    "candidate": 0.2193,
+    "control": 0.22
+   }
+  ],
+  "note": "negative diff = first model better; identical games for both"
+ },
+ "vs_closing_moneyline": {
+  "candidate": {
+   "n": 1688,
+   "brier": 0.22005,
+   "log_loss": 0.62932,
+   "accuracy": 0.6428,
+   "calib_intercept_slope": [
+    -0.1289,
+    0.9883
+   ]
+  },
+  "market": {
+   "n": 1688,
+   "brier": 0.20997,
+   "log_loss": 0.60704,
+   "accuracy": 0.6653,
+   "calib_intercept_slope": [
+    -0.0586,
+    1.0863
+   ]
+  },
+  "brier_diff": 0.01008,
+  "brier_ci95_games": [
+   0.0066,
+   0.01342
+  ],
+  "brier_ci95_week_blocks": [
+   0.00689,
+   0.0131
+  ],
+  "logloss_diff": 0.02228,
+  "logloss_ci95": [
+   0.01488,
+   0.02964
+  ],
+  "season_gate": {
+   "passed": false,
+   "seasons_qualifying": 6,
+   "seasons_won": 0,
+   "mean_brier_diff": 0.010081447489908357,
+   "ci95": [
+    0.006600393967532681,
+    0.013423759900979118
+   ],
+   "reason": "not consistent/credible enough"
+  },
+  "per_season": [
+   {
+    "season": 2020,
+    "n": 268,
+    "candidate": 0.2166,
+    "market": 0.2019
+   },
+   {
+    "season": 2021,
+    "n": 284,
+    "candidate": 0.2298,
+    "market": 0.2177
+   },
+   {
+    "season": 2022,
+    "n": 282,
+    "candidate": 0.2154,
+    "market": 0.2093
+   },
+   {
+    "season": 2023,
+    "n": 285,
+    "candidate": 0.2276,
+    "market": 0.2186
+   },
+   {
+    "season": 2024,
+    "n": 285,
+    "candidate": 0.2113,
+    "market": 0.201
+   },
+   {
+    "season": 2025,
+    "n": 284,
+    "candidate": 0.2193,
+    "market": 0.2109
+   }
+  ],
+  "note": "negative diff = first model better; identical games for both"
+ }
+}

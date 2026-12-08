@@ -1,0 +1,32 @@
+{
+ "note": "N2 NBA availability shadow (2026-12-03). Valuer fit on 2006-2015 box scores; c refit on 2007-2025 test fits (latest 0.035). Test: cloud_nba_2026/experiments/availability_results.json",
+ "valuer": {
+  "k_minutes": 100,
+  "half_life_games": 20,
+  "role_rate": {
+   "G": 0.3061294551688783,
+   "F": 0.3102762724981676,
+   "C": 0.31997013679245717
+  },
+  "replacement_rate": {
+   "G": 0.20819001584942065,
+   "F": 0.21754752048660977,
+   "C": 0.21864902894722982
+  },
+  "k_pm_minutes": 2000.0,
+  "pm_noise_var": 0.15246416981464428,
+  "dev_mse": 0.03704171229413167,
+  "note": "k_pm fixed large (heavy shrinkage) by design, not tuned"
+ },
+ "c": 0.035,
+ "min_exp_minutes": 12,
+ "weights": {
+  "out": 1.0,
+  "ir": 1.0,
+  "suspended": 1.0,
+  "dtd": 0.5,
+  "gtd": 0.5,
+  "questionable": 0.5,
+  "doubtful": 1.0
+ }
+}

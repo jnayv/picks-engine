@@ -1,0 +1,4 @@
+# No third-party packages are required: the project uses only the Python standard library.
+# Python >= 3.9 (zoneinfo). Nothing here is a paid service.
+# Only if your OS has no timezone database (Windows, some slim containers), also install:
+# tzdata

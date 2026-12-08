@@ -1,0 +1,61 @@
+# Picks engine scheduler (replaces the Claude scheduled tasks). Advisory only: nothing here places a bet.
+# Every job uses ONE concurrency group, so two runs never touch the data at the same time.
+# Scheduled runs do nothing until the repository variable ENGINE_ON is set to 1 (the hand-over switch).
+name: engine
+on:
+  schedule:
+    - cron: "4 12 * * *"
+    - cron: "37 13 * * *"
+    - cron: "52 13 * * *"
+    - cron: "37 22 * * *"
+    - cron: "47 23 * * *"
+    - cron: "40 16,19,23 * * 0,5,6"
+    - cron: "40 23 * * 1,4"
+    - cron: "25 17,20 * * 0,5,6"
+    - cron: "45 17,20 * * 0,5,6"
+    - cron: "30 0 * * 0,1,2,5,6"
+    - cron: "50 0 * * 0,1,2,5,6"
+    - cron: "15 15 * * 0,1,4,5,6"
+  workflow_dispatch:
+    inputs:
+      tasks:
+        description: "Tasks to run (daily nba prelim catchup nba_close sharp nfl_close site research_log). catchup always runs last."
+        default: "catchup"
+permissions:
+  contents: write
+concurrency:
+  group: engine-state
+  cancel-in-progress: false
+jobs:
+  run:
+    if: github.event_name == 'workflow_dispatch' || vars.ENGINE_ON == '1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+      PROPLINE_API_KEY: ${{ secrets.PROPLINE_API_KEY }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      TZ: UTC
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pick tasks
+        id: t
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then T="${{ inputs.tasks }}"; else T=$(python3 ci/slots.py "${{ github.event.schedule }}"); fi
+          echo "tasks=$T" >> "$GITHUB_OUTPUT"; echo "Tasks: $T"
+      - name: Prepare folders (same paths the engine uses)
+        run: |
+          sudo mkdir -p /mnt/project-files /home/user/work && sudo chown -R "$USER" /mnt/project-files /home/user
+      - name: Restore data
+        run: python3 ci/state.py pull
+      - name: Install code on top of the data
+        run: cp -r project/. /mnt/project-files/
+      - name: Run
+        run: bash ci/tasks.sh ${{ steps.t.outputs.tasks }}
+      - name: Save data
+        if: always()
+        run: python3 ci/state.py push
+      - name: Share status files with the Claude check-ins (handoff/)
+        if: contains(steps.t.outputs.tasks, 'daily') || contains(steps.t.outputs.tasks, 'prelim')
+        run: bash ci/handoff.sh

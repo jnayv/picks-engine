@@ -1,0 +1,180 @@
+{
+ "model_id": "nfl_e1_recency",
+ "grid": [
+  {
+   "half_life": 2,
+   "log_loss": 0.62051,
+   "brier": 0.216
+  },
+  {
+   "half_life": 3,
+   "log_loss": 0.62005,
+   "brier": 0.21583
+  },
+  {
+   "half_life": 4,
+   "log_loss": 0.61983,
+   "brier": 0.21575
+  },
+  {
+   "half_life": 6,
+   "log_loss": 0.61964,
+   "brier": 0.21569
+  },
+  {
+   "half_life": 8,
+   "log_loss": 0.61956,
+   "brier": 0.21566
+  },
+  {
+   "half_life": 12,
+   "log_loss": 0.6195,
+   "brier": 0.21564
+  },
+  {
+   "half_life": "inf",
+   "log_loss": 0.6194,
+   "brier": 0.21561
+  }
+ ],
+ "chosen_half_life": "inf",
+ "control": {
+  "log_loss": 0.6194,
+  "brier": 0.21561
+ },
+ "chosen_vs_control": {
+  "e1": {
+   "n": 3729,
+   "brier": 0.21561,
+   "log_loss": 0.6194,
+   "accuracy": 0.657,
+   "calib_intercept_slope": [
+    -0.0447,
+    1.0251
+   ]
+  },
+  "control": {
+   "n": 3729,
+   "brier": 0.21561,
+   "log_loss": 0.6194,
+   "accuracy": 0.657,
+   "calib_intercept_slope": [
+    -0.0447,
+    1.0251
+   ]
+  },
+  "brier_diff": 0.0,
+  "brier_ci95_games": [
+   0.0,
+   0.0
+  ],
+  "brier_ci95_week_blocks": [
+   0.0,
+   0.0
+  ],
+  "logloss_diff": 0.0,
+  "logloss_ci95": [
+   0.0,
+   0.0
+  ],
+  "season_gate": {
+   "passed": false,
+   "seasons_qualifying": 14,
+   "seasons_won": 0,
+   "mean_brier_diff": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "reason": "not consistent/credible enough"
+  },
+  "per_season": [
+   {
+    "season": 2006,
+    "n": 267,
+    "e1": 0.2321,
+    "control": 0.2321
+   },
+   {
+    "season": 2007,
+    "n": 267,
+    "e1": 0.2171,
+    "control": 0.2171
+   },
+   {
+    "season": 2008,
+    "n": 266,
+    "e1": 0.2187,
+    "control": 0.2187
+   },
+   {
+    "season": 2009,
+    "n": 267,
+    "e1": 0.2038,
+    "control": 0.2038
+   },
+   {
+    "season": 2010,
+    "n": 267,
+    "e1": 0.2289,
+    "control": 0.2289
+   },
+   {
+    "season": 2011,
+    "n": 267,
+    "e1": 0.2038,
+    "control": 0.2038
+   },
+   {
+    "season": 2012,
+    "n": 266,
+    "e1": 0.2134,
+    "control": 0.2134
+   },
+   {
+    "season": 2013,
+    "n": 266,
+    "e1": 0.2075,
+    "control": 0.2075
+   },
+   {
+    "season": 2014,
+    "n": 266,
+    "e1": 0.2053,
+    "control": 0.2053
+   },
+   {
+    "season": 2015,
+    "n": 267,
+    "e1": 0.2252,
+    "control": 0.2252
+   },
+   {
+    "season": 2016,
+    "n": 265,
+    "e1": 0.2175,
+    "control": 0.2175
+   },
+   {
+    "season": 2017,
+    "n": 267,
+    "e1": 0.2079,
+    "control": 0.2079
+   },
+   {
+    "season": 2018,
+    "n": 265,
+    "e1": 0.2114,
+    "control": 0.2114
+   },
+   {
+    "season": 2019,
+    "n": 266,
+    "e1": 0.2262,
+    "control": 0.2262
+   }
+  ],
+  "note": "negative diff = first model better; identical games for both"
+ },
+ "note": "development seasons 2006-2019 only; h chosen by lowest log loss; ties go to the finite h"
+}

@@ -1,0 +1,426 @@
+{
+ "2025": {
+  "team_games": 544,
+  "depth_snapshot_before_kickoff": 544,
+  "depth_hours_before_kickoff_median": 10.8,
+  "depth_most_plays": 485,
+  "depth_took_qb_plays": 497,
+  "games_csv_most_plays": 522,
+  "games_csv_took_qb_plays": 537,
+  "depth_misses": [
+   {
+    "game": "2025_02_SF_NO",
+    "team": "SF",
+    "depth_qb1": "Brock Purdy",
+    "actual": "Mac Jones"
+   },
+   {
+    "game": "2025_03_CIN_MIN",
+    "team": "MIN",
+    "depth_qb1": "J.J. McCarthy",
+    "actual": "Carson Wentz"
+   },
+   {
+    "game": "2025_03_NYJ_TB",
+    "team": "NYJ",
+    "depth_qb1": "Justin Fields",
+    "actual": "Tyrod Taylor"
+   },
+   {
+    "game": "2025_03_LV_WAS",
+    "team": "WAS",
+    "depth_qb1": "Jayden Daniels",
+    "actual": "Marcus Mariota"
+   },
+   {
+    "game": "2025_03_ARI_SF",
+    "team": "SF",
+    "depth_qb1": "Brock Purdy",
+    "actual": "Mac Jones"
+   },
+   {
+    "game": "2025_04_MIN_PIT",
+    "team": "MIN",
+    "depth_qb1": "J.J. McCarthy",
+    "actual": "Carson Wentz"
+   },
+   {
+    "game": "2025_04_WAS_ATL",
+    "team": "WAS",
+    "depth_qb1": "Jayden Daniels",
+    "actual": "Marcus Mariota"
+   },
+   {
+    "game": "2025_05_SF_LA",
+    "team": "SF",
+    "depth_qb1": "Brock Purdy",
+    "actual": "Mac Jones"
+   },
+   {
+    "game": "2025_05_MIN_CLE",
+    "team": "MIN",
+    "depth_qb1": "J.J. McCarthy",
+    "actual": "Carson Wentz"
+   },
+   {
+    "game": "2025_05_HOU_BAL",
+    "team": "BAL",
+    "depth_qb1": "Lamar Jackson",
+    "actual": "Cooper Rush"
+   },
+   {
+    "game": "2025_06_LA_BAL",
+    "team": "BAL",
+    "depth_qb1": "Lamar Jackson",
+    "actual": "Tyler Huntley"
+   },
+   {
+    "game": "2025_06_ARI_IND",
+    "team": "ARI",
+    "depth_qb1": "Kyler Murray",
+    "actual": "Jacoby Brissett"
+   },
+   {
+    "game": "2025_06_SF_TB",
+    "team": "SF",
+    "depth_qb1": "Brock Purdy",
+    "actual": "Mac Jones"
+   },
+   {
+    "game": "2025_07_PHI_MIN",
+    "team": "MIN",
+    "depth_qb1": "J.J. McCarthy",
+    "actual": "Carson Wentz"
+   },
+   {
+    "game": "2025_07_GB_ARI",
+    "team": "ARI",
+    "depth_qb1": "Kyler Murray",
+    "actual": "Jacoby Brissett"
+   },
+   {
+    "game": "2025_07_ATL_SF",
+    "team": "SF",
+    "depth_qb1": "Brock Purdy",
+    "actual": "Mac Jones"
+   },
+   {
+    "game": "2025_08_MIN_LAC",
+    "team": "MIN",
+    "depth_qb1": "J.J. McCarthy",
+    "actual": "Carson Wentz"
+   },
+   {
+    "game": "2025_08_MIA_ATL",
+    "team": "ATL",
+    "depth_qb1": "Michael Penix Jr.",
+    "actual": "Kirk Cousins"
+   },
+   {
+    "game": "2025_08_CHI_BAL",
+    "team": "BAL",
+    "depth_qb1": "Lamar Jackson",
+    "actual": "Tyler Huntley"
+   },
+   {
+    "game": "2025_08_BUF_CAR",
+    "team": "CAR",
+    "depth_qb1": "Bryce Young",
+    "actual": "Andy Dalton"
+   },
+   {
+    "game": "2025_08_SF_HOU",
+    "team": "SF",
+    "depth_qb1": "Brock Purdy",
+    "actual": "Mac Jones"
+   },
+   {
+    "game": "2025_08_WAS_KC",
+    "team": "WAS",
+    "depth_qb1": "Jayden Daniels",
+    "actual": "Marcus Mariota"
+   },
+   {
+    "game": "2025_09_SF_NYG",
+    "team": "SF",
+    "depth_qb1": "Brock Purdy",
+    "actual": "Mac Jones"
+   },
+   {
+    "game": "2025_09_ARI_DAL",
+    "team": "ARI",
+    "depth_qb1": "Kyler Murray",
+    "actual": "Jacoby Brissett"
+   },
+   {
+    "game": "2025_10_JAX_HOU",
+    "team": "HOU",
+    "depth_qb1": "C.J. Stroud",
+    "actual": "Davis Mills"
+   },
+   {
+    "game": "2025_11_WAS_MIA",
+    "team": "WAS",
+    "depth_qb1": "Jayden Daniels",
+    "actual": "Marcus Mariota"
+   },
+   {
+    "game": "2025_11_GB_NYG",
+    "team": "NYG",
+    "depth_qb1": "Jaxson Dart",
+    "actual": "Jameis Winston"
+   },
+   {
+    "game": "2025_11_HOU_TEN",
+    "team": "HOU",
+    "depth_qb1": "C.J. Stroud",
+    "actual": "Davis Mills"
+   },
+   {
+    "game": "2025_12_BUF_HOU",
+    "team": "HOU",
+    "depth_qb1": "C.J. Stroud",
+    "actual": "Davis Mills"
+   },
+   {
+    "game": "2025_12_PIT_CHI",
+    "team": "PIT",
+    "depth_qb1": "Aaron Rodgers",
+    "actual": "Mason Rudolph"
+   },
+   {
+    "game": "2025_12_NYG_DET",
+    "team": "NYG",
+    "depth_qb1": "Jaxson Dart",
+    "actual": "Jameis Winston"
+   },
+   {
+    "game": "2025_12_CLE_LV",
+    "team": "CLE",
+    "depth_qb1": "Dillon Gabriel",
+    "actual": "Shedeur Sanders"
+   },
+   {
+    "game": "2025_13_MIN_SEA",
+    "team": "MIN",
+    "depth_qb1": "J.J. McCarthy",
+    "actual": "Max Brosmer"
+   },
+   {
+    "game": "2025_13_DEN_WAS",
+    "team": "WAS",
+    "depth_qb1": "Jayden Daniels",
+    "actual": "Marcus Mariota"
+   },
+   {
+    "game": "2025_15_NYJ_JAX",
+    "team": "NYJ",
+    "depth_qb1": "Tyrod Taylor",
+    "actual": "Brady Cook"
+   },
+   {
+    "game": "2025_15_WAS_NYG",
+    "team": "WAS",
+    "depth_qb1": "Jayden Daniels",
+    "actual": "Marcus Mariota"
+   },
+   {
+    "game": "2025_15_LV_PHI",
+    "team": "LV",
+    "depth_qb1": "Geno Smith",
+    "actual": "Kenny Pickett"
+   },
+   {
+    "game": "2025_17_DAL_WAS",
+    "team": "WAS",
+    "depth_qb1": "Marcus Mariota",
+    "actual": "Josh Johnson"
+   },
+   {
+    "game": "2025_17_DET_MIN",
+    "team": "MIN",
+    "depth_qb1": "J.J. McCarthy",
+    "actual": "Max Brosmer"
+   },
+   {
+    "game": "2025_17_BAL_GB",
+    "team": "GB",
+    "depth_qb1": "Jordan Love",
+    "actual": "Malik Willis"
+   },
+   {
+    "game": "2025_17_BAL_GB",
+    "team": "BAL",
+    "depth_qb1": "Lamar Jackson",
+    "actual": "Tyler Huntley"
+   },
+   {
+    "game": "2025_18_GB_MIN",
+    "team": "GB",
+    "depth_qb1": "Jordan Love",
+    "actual": "Clayton Tune"
+   },
+   {
+    "game": "2025_18_NYJ_BUF",
+    "team": "BUF",
+    "depth_qb1": "Josh Allen",
+    "actual": "Mitchell Trubisky"
+   },
+   {
+    "game": "2025_18_LAC_DEN",
+    "team": "LAC",
+    "depth_qb1": "Justin Herbert",
+    "actual": "Trey Lance"
+   },
+   {
+    "game": "2025_18_KC_LV",
+    "team": "LV",
+    "depth_qb1": "Geno Smith",
+    "actual": "Aidan O'Connell"
+   },
+   {
+    "game": "2025_18_WAS_PHI",
+    "team": "PHI",
+    "depth_qb1": "Jalen Hurts",
+    "actual": "Tanner McKee"
+   },
+   {
+    "game": "2025_18_WAS_PHI",
+    "team": "WAS",
+    "depth_qb1": "Marcus Mariota",
+    "actual": "Josh Johnson"
+   }
+  ]
+ },
+ "2026": {
+  "team_games": 326,
+  "depth_snapshot_before_kickoff": 326,
+  "depth_hours_before_kickoff_median": 5.0,
+  "depth_most_plays": 300,
+  "depth_took_qb_plays": 306,
+  "games_csv_most_plays": 308,
+  "games_csv_took_qb_plays": 315,
+  "depth_misses": [
+   {
+    "game": "2026_01_ATL_PIT",
+    "team": "ATL",
+    "depth_qb1": "Tua Tagovailoa",
+    "actual": "Cooper Rush"
+   },
+   {
+    "game": "2026_02_CAR_ATL",
+    "team": "ATL",
+    "depth_qb1": "Michael Penix Jr.",
+    "actual": "Cooper Rush"
+   },
+   {
+    "game": "2026_02_MIN_CHI",
+    "team": "MIN",
+    "depth_qb1": "Kyler Murray",
+    "actual": "Carson Wentz"
+   },
+   {
+    "game": "2026_02_SEA_ARI",
+    "team": "SEA",
+    "depth_qb1": "Sam Darnold",
+    "actual": "Drew Lock"
+   },
+   {
+    "game": "2026_03_SEA_WAS",
+    "team": "WAS",
+    "depth_qb1": "Jayden Daniels",
+    "actual": "Marcus Mariota"
+   },
+   {
+    "game": "2026_03_PHI_CHI",
+    "team": "CHI",
+    "depth_qb1": "Caleb Williams",
+    "actual": "Case Keenum"
+   },
+   {
+    "game": "2026_04_IND_WAS",
+    "team": "WAS",
+    "depth_qb1": "Jayden Daniels",
+    "actual": "Athan Kaliakmanis"
+   },
+   {
+    "game": "2026_04_NYJ_CHI",
+    "team": "CHI",
+    "depth_qb1": "Caleb Williams",
+    "actual": "Tyson Bagent"
+   },
+   {
+    "game": "2026_04_GB_TB",
+    "team": "TB",
+    "depth_qb1": "Baker Mayfield",
+    "actual": "Jalon Daniels"
+   },
+   {
+    "game": "2026_05_TB_DAL",
+    "team": "TB",
+    "depth_qb1": "Baker Mayfield",
+    "actual": "Jalon Daniels"
+   },
+   {
+    "game": "2026_05_CHI_GB",
+    "team": "CHI",
+    "depth_qb1": "Caleb Williams",
+    "actual": "Tyson Bagent"
+   },
+   {
+    "game": "2026_05_BAL_ATL",
+    "team": "BAL",
+    "depth_qb1": "Lamar Jackson",
+    "actual": "Tyler Huntley"
+   },
+   {
+    "game": "2026_06_BAL_CLE",
+    "team": "BAL",
+    "depth_qb1": "Lamar Jackson",
+    "actual": "Tyler Huntley"
+   },
+   {
+    "game": "2026_06_PIT_TB",
+    "team": "TB",
+    "depth_qb1": "Baker Mayfield",
+    "actual": "Jalon Daniels"
+   },
+   {
+    "game": "2026_07_CIN_BAL",
+    "team": "BAL",
+    "depth_qb1": "Lamar Jackson",
+    "actual": "Tyler Huntley"
+   },
+   {
+    "game": "2026_09_CLE_NO",
+    "team": "CLE",
+    "depth_qb1": "Deshaun Watson",
+    "actual": "Shedeur Sanders"
+   },
+   {
+    "game": "2026_09_ARI_SEA",
+    "team": "SEA",
+    "depth_qb1": "Sam Darnold",
+    "actual": "Drew Lock"
+   },
+   {
+    "game": "2026_09_BUF_MIN",
+    "team": "MIN",
+    "depth_qb1": "Kyler Murray",
+    "actual": "Carson Wentz"
+   },
+   {
+    "game": "2026_10_SEA_LV",
+    "team": "SEA",
+    "depth_qb1": "Sam Darnold",
+    "actual": "Drew Lock"
+   },
+   {
+    "game": "2026_11_ARI_KC",
+    "team": "ARI",
+    "depth_qb1": "Carson Beck",
+    "actual": "Josh Johnson"
+   }
+  ]
+ }
+}

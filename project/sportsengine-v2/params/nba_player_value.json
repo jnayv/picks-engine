@@ -1,0 +1,28 @@
+{
+ "created_utc": "2026-11-25T22:15:42+00:00",
+ "fit_seasons": [
+  2016,
+  2026
+ ],
+ "input_sha256": "e4b30e1f78d243a843404684190d0bf028fee38cc4bb66c8ff43af03059c1bc0",
+ "params": {
+  "dev_mse": 0.043869818677394215,
+  "half_life_games": 20,
+  "k_minutes": 100,
+  "k_pm_minutes": 2000.0,
+  "note": "k_pm fixed large (heavy shrinkage) by design, not tuned",
+  "pm_noise_var": 0.26633269928640385,
+  "replacement_rate": {
+   "C": 0.3520939040081571,
+   "F": 0.2763507496592458,
+   "G": 0.2524570501005529
+  },
+  "role_rate": {
+   "C": 0.4246110418558614,
+   "F": 0.34922794620241554,
+   "G": 0.3550015508112812
+  }
+ },
+ "sport": "nba",
+ "test_from": 2027
+}

@@ -1,0 +1,14 @@
+name = "picks-engine"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = true
+
+# KV namespace id is filled in by deploy.sh on first deploy
+[[kv_namespaces]]
+binding = "PICKS"
+id = "KV_ID_PLACEHOLDER"

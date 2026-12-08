@@ -1,0 +1,11 @@
+{
+ "written_utc": "2026-11-25T22:30:00+00:00",
+ "note": "Fixed BEFORE any prospective NBA injury data was collected (design stage 3). Not fitted to anything. Used by the prior-only NBA candidate; the fitted candidate refits only on the first 300 graded prospective games, then freezes.",
+ "p_plays_given_status": {"out": 0.0, "doubtful": 0.1, "questionable": 0.5, "probable": 0.9, "available": 1.0},
+ "unknown_status": "treated as missing information (flag set), never as available",
+ "value_lost_to_margin_points": 1.0,
+ "margin_points_to_logit": 0.035,
+ "stale_hours": 6.0,
+ "fit_window_games": 300,
+ "min_test_games": 200
+}

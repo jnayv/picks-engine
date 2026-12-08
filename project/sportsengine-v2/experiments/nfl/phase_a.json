@@ -1,0 +1,1213 @@
+{
+ "inputs": {
+  "db": "engine.db.gz",
+  "db_sha256": "9c802a90119830a77043a995c93c205286fa96c123c2e08c9830c86b17d7d866",
+  "games_sha256": "88098ba26c041cd1f0978079be50bfb91b138563e45809e431be9f953c290a57",
+  "n_games": 7261,
+  "stats_sha256": {
+   "stats_player_week_1999.csv": "5bf732d1dcb4a8f1927af074c05d5534f4b91abd6434fd4cf6130e8a20a91d20",
+   "stats_player_week_2000.csv": "f0b95af81312d29de98947bd1e5aca049edfb1f9d7a7d74862f5c12bf47ad1bd",
+   "stats_player_week_2001.csv": "619f551880ccd63de0357650161ff1446294b4ee39d172be99639d1b7719f894",
+   "stats_player_week_2002.csv": "77290323a0267bc9b655bed07ca870d2461761ef21a65fffe2045d468e6cbcf9",
+   "stats_player_week_2003.csv": "b19361866bc0862001299e0a7d5e56a173aa8dcac45e2c7f8a45b6a0e415f63c",
+   "stats_player_week_2004.csv": "f3887dd1e74fdf39704e8ac52cca3924b10778ef388285eadeb5f3ffb5909a1f",
+   "stats_player_week_2005.csv": "a2eb10333237dbefd032e5f0ecc1baefd9fa017ad328535212bb13cd3eaa9755",
+   "stats_player_week_2006.csv": "4719313a6c752643a86ab07e875f0ebb3192757598d366c5ba082ce4d05073dc",
+   "stats_player_week_2007.csv": "08c34618b6b9476e75ca5687dcf986b392b0d6b1e4cf836a4b822f86fee34682",
+   "stats_player_week_2008.csv": "d20fd14dbfa9fd61c35d08a7aa6f201882f1e3480837faaedc6202ebc8bd6074",
+   "stats_player_week_2009.csv": "b3f3b19ca53d596beebdbbac2fa8057d46e29e39be52420152ae4d77d970c020",
+   "stats_player_week_2010.csv": "29c9cd9269dbbbce0c9b916a0ed5ac6b5d5130b518617ee130830b3bb773c26d",
+   "stats_player_week_2011.csv": "492f9620044edd74a56b499faf60db9ab848c797449314aaef59aab246bbfee1",
+   "stats_player_week_2012.csv": "a514812a454edd67233b8d6193fa34091d2e1989cddc3a60a3ea2f93342d4b61",
+   "stats_player_week_2013.csv": "dd8f4cd072cf720a89714fe16558275a7c78d6d4d9026f01288fa82cfff489f4",
+   "stats_player_week_2014.csv": "cb85551cad3fc78031b5b75078ef6ec1a17b6ea78f2fc8409b4ac4b8336301c9",
+   "stats_player_week_2015.csv": "d66ce74c2fa3b53b4708197303afb7ce75380dfc9827417822ab43b9ef491fc3",
+   "stats_player_week_2016.csv": "e343ba0e9f10b8d48bfe1e52fd482239a4946d99d6d1cf5b27b6fc5eb77801e7",
+   "stats_player_week_2017.csv": "8e9382c90991f092941360682f4f3a41f317a734921b0cca9388e7d22b8f897c",
+   "stats_player_week_2018.csv": "19e8e9f9da1dbdaa00a0847f25406c3fc17e08d8103bc6135598190f0fefd422",
+   "stats_player_week_2019.csv": "7167bff38f34fb16f95ca76b355416ca9079f713eeaf8610ff9d762fc8d70c99",
+   "stats_player_week_2020.csv": "2cf4679c50a3dffb4fab633fc38b53b57da335f785bc190c365e08abb11d4171",
+   "stats_player_week_2021.csv": "0733247f492273e82b5225188e79ee8bd500a31d908090d4d1f32f9030ff3a61",
+   "stats_player_week_2022.csv": "c057b200a230a6d1396ee5fb56543635acb267b99a73e9155c55784e01cc6270",
+   "stats_player_week_2023.csv": "2517276a5f0ec6d472cdc4c632c9d4536c8596d4a5a7b2faeef1b6c3448340fa",
+   "stats_player_week_2024.csv": "8c38b8ae295fce02b2dd113ece3bc4ab34851b71c16fdc9d1d3ef7a8545e1490",
+   "stats_player_week_2025.csv": "462f054f4c3370b009a8b04c1f82ddcdd91aebef0b0c6134abbd880e2056046c"
+  }
+ },
+ "baseline": {
+  "development_2006_2019": {
+   "control_all_games": {
+    "n": 3729,
+    "brier": 0.21561,
+    "log_loss": 0.6194,
+    "accuracy": 0.657,
+    "calib_intercept_slope": [
+     -0.0447,
+     1.0251
+    ]
+   },
+   "control_vs_spread_market": {
+    "control": {
+     "n": 3729,
+     "brier": 0.21561,
+     "log_loss": 0.6194,
+     "accuracy": 0.657,
+     "calib_intercept_slope": [
+      -0.0447,
+      1.0251
+     ]
+    },
+    "spread_market": {
+     "n": 3729,
+     "brier": 0.21166,
+     "log_loss": 0.6107,
+     "accuracy": 0.6626,
+     "calib_intercept_slope": [
+      -0.0335,
+      1.0555
+     ]
+    },
+    "brier_diff": 0.00396,
+    "brier_ci95_games": [
+     0.00175,
+     0.00615
+    ],
+    "brier_ci95_week_blocks": [
+     0.00156,
+     0.00647
+    ],
+    "logloss_diff": 0.00871,
+    "logloss_ci95": [
+     0.00384,
+     0.0137
+    ],
+    "season_gate": {
+     "passed": false,
+     "seasons_qualifying": 14,
+     "seasons_won": 5,
+     "mean_brier_diff": 0.003955789194837257,
+     "ci95": [
+      0.00174751414594373,
+      0.006146392556359981
+     ],
+     "reason": "not consistent/credible enough"
+    },
+    "per_season": [
+     {
+      "season": 2006,
+      "n": 267,
+      "control": 0.2321,
+      "spread_market": 0.2329
+     },
+     {
+      "season": 2007,
+      "n": 267,
+      "control": 0.2171,
+      "spread_market": 0.2039
+     },
+     {
+      "season": 2008,
+      "n": 266,
+      "control": 0.2187,
+      "spread_market": 0.2105
+     },
+     {
+      "season": 2009,
+      "n": 267,
+      "control": 0.2038,
+      "spread_market": 0.1983
+     },
+     {
+      "season": 2010,
+      "n": 267,
+      "control": 0.2289,
+      "spread_market": 0.22
+     },
+     {
+      "season": 2011,
+      "n": 267,
+      "control": 0.2038,
+      "spread_market": 0.206
+     },
+     {
+      "season": 2012,
+      "n": 266,
+      "control": 0.2134,
+      "spread_market": 0.208
+     },
+     {
+      "season": 2013,
+      "n": 266,
+      "control": 0.2075,
+      "spread_market": 0.2034
+     },
+     {
+      "season": 2014,
+      "n": 266,
+      "control": 0.2053,
+      "spread_market": 0.2069
+     },
+     {
+      "season": 2015,
+      "n": 267,
+      "control": 0.2252,
+      "spread_market": 0.2281
+     },
+     {
+      "season": 2016,
+      "n": 265,
+      "control": 0.2175,
+      "spread_market": 0.217
+     },
+     {
+      "season": 2017,
+      "n": 267,
+      "control": 0.2079,
+      "spread_market": 0.2025
+     },
+     {
+      "season": 2018,
+      "n": 265,
+      "control": 0.2114,
+      "spread_market": 0.2122
+     },
+     {
+      "season": 2019,
+      "n": 266,
+      "control": 0.2262,
+      "spread_market": 0.2137
+     }
+    ],
+    "note": "negative diff = first model better; identical games for both"
+   },
+   "control_vs_moneyline": {
+    "control": {
+     "n": 3593,
+     "brier": 0.21516,
+     "log_loss": 0.61837,
+     "accuracy": 0.6585,
+     "calib_intercept_slope": [
+      -0.0383,
+      1.0248
+     ]
+    },
+    "moneyline": {
+     "n": 3593,
+     "brier": 0.21166,
+     "log_loss": 0.6106,
+     "accuracy": 0.6621,
+     "calib_intercept_slope": [
+      -0.04,
+      1.0106
+     ]
+    },
+    "brier_diff": 0.0035,
+    "brier_ci95_games": [
+     0.00124,
+     0.0059
+    ],
+    "brier_ci95_week_blocks": [
+     0.00101,
+     0.00604
+    ],
+    "logloss_diff": 0.00778,
+    "logloss_ci95": [
+     0.00259,
+     0.01318
+    ],
+    "season_gate": {
+     "passed": false,
+     "seasons_qualifying": 14,
+     "seasons_won": 5,
+     "mean_brier_diff": 0.0035033512194702506,
+     "ci95": [
+      0.0012383267605246527,
+      0.005900598423156235
+     ],
+     "reason": "not consistent/credible enough"
+    },
+    "per_season": [
+     {
+      "season": 2006,
+      "n": 220,
+      "control": 0.2324,
+      "moneyline": 0.238
+     },
+     {
+      "season": 2007,
+      "n": 266,
+      "control": 0.2176,
+      "moneyline": 0.2034
+     },
+     {
+      "season": 2008,
+      "n": 193,
+      "control": 0.2152,
+      "moneyline": 0.2082
+     },
+     {
+      "season": 2009,
+      "n": 253,
+      "control": 0.2018,
+      "moneyline": 0.1984
+     },
+     {
+      "season": 2010,
+      "n": 267,
+      "control": 0.2289,
+      "moneyline": 0.2209
+     },
+     {
+      "season": 2011,
+      "n": 267,
+      "control": 0.2038,
+      "moneyline": 0.2038
+     },
+     {
+      "season": 2012,
+      "n": 266,
+      "control": 0.2134,
+      "moneyline": 0.2087
+     },
+     {
+      "season": 2013,
+      "n": 266,
+      "control": 0.2075,
+      "moneyline": 0.2027
+     },
+     {
+      "season": 2014,
+      "n": 266,
+      "control": 0.2053,
+      "moneyline": 0.2066
+     },
+     {
+      "season": 2015,
+      "n": 267,
+      "control": 0.2252,
+      "moneyline": 0.2287
+     },
+     {
+      "season": 2016,
+      "n": 265,
+      "control": 0.2175,
+      "moneyline": 0.217
+     },
+     {
+      "season": 2017,
+      "n": 266,
+      "control": 0.2085,
+      "moneyline": 0.2031
+     },
+     {
+      "season": 2018,
+      "n": 265,
+      "control": 0.2114,
+      "moneyline": 0.2124
+     },
+     {
+      "season": 2019,
+      "n": 266,
+      "control": 0.2262,
+      "moneyline": 0.2141
+     }
+    ],
+    "note": "negative diff = first model better; identical games for both"
+   },
+   "reliability": [
+    {
+     "lo": 0,
+     "hi": 0.3,
+     "n": 245,
+     "predicted": 0.23316764017741298,
+     "actual": 0.24489795918367346
+    },
+    {
+     "lo": 0.3,
+     "hi": 0.5,
+     "n": 963,
+     "predicted": 0.4150116771020777,
+     "actual": 0.3904465212876428
+    },
+    {
+     "lo": 0.5,
+     "hi": 0.55,
+     "n": 382,
+     "predicted": 0.524833684859904,
+     "actual": 0.5366492146596858
+    },
+    {
+     "lo": 0.55,
+     "hi": 0.6,
+     "n": 401,
+     "predicted": 0.5755886593735257,
+     "actual": 0.600997506234414
+    },
+    {
+     "lo": 0.6,
+     "hi": 0.65,
+     "n": 409,
+     "predicted": 0.625498401560899,
+     "actual": 0.5819070904645477
+    },
+    {
+     "lo": 0.65,
+     "hi": 0.7,
+     "n": 361,
+     "predicted": 0.674139417437966,
+     "actual": 0.6343490304709142
+    },
+    {
+     "lo": 0.7,
+     "hi": 0.75,
+     "n": 346,
+     "predicted": 0.7242164087709386,
+     "actual": 0.7225433526011561
+    },
+    {
+     "lo": 0.75,
+     "hi": 0.8,
+     "n": 292,
+     "predicted": 0.7747661560287309,
+     "actual": 0.797945205479452
+    },
+    {
+     "lo": 0.8,
+     "hi": 1.0,
+     "n": 330,
+     "predicted": 0.8493924825874967,
+     "actual": 0.8545454545454545
+    }
+   ],
+   "home": {
+    "mean_p_control": 0.5751,
+    "home_win_rate": 0.5669,
+    "mean_p_spread_market": 0.571
+   }
+  },
+  "confirmation_2020_2025": {
+   "control_all_games": {
+    "n": 1688,
+    "brier": 0.22033,
+    "log_loss": 0.63008,
+    "accuracy": 0.6374,
+    "calib_intercept_slope": [
+     -0.1277,
+     0.9893
+    ]
+   },
+   "control_vs_spread_market": {
+    "control": {
+     "n": 1688,
+     "brier": 0.22033,
+     "log_loss": 0.63008,
+     "accuracy": 0.6374,
+     "calib_intercept_slope": [
+      -0.1277,
+      0.9893
+     ]
+    },
+    "spread_market": {
+     "n": 1688,
+     "brier": 0.20992,
+     "log_loss": 0.60672,
+     "accuracy": 0.6659,
+     "calib_intercept_slope": [
+      -0.0329,
+      1.0723
+     ]
+    },
+    "brier_diff": 0.01042,
+    "brier_ci95_games": [
+     0.00685,
+     0.01382
+    ],
+    "brier_ci95_week_blocks": [
+     0.00708,
+     0.01371
+    ],
+    "logloss_diff": 0.02336,
+    "logloss_ci95": [
+     0.01563,
+     0.03108
+    ],
+    "season_gate": {
+     "passed": false,
+     "seasons_qualifying": 6,
+     "seasons_won": 0,
+     "mean_brier_diff": 0.010418244410973783,
+     "ci95": [
+      0.00684855887458022,
+      0.013824002484210311
+     ],
+     "reason": "not consistent/credible enough"
+    },
+    "per_season": [
+     {
+      "season": 2020,
+      "n": 268,
+      "control": 0.2159,
+      "spread_market": 0.2018
+     },
+     {
+      "season": 2021,
+      "n": 284,
+      "control": 0.2287,
+      "spread_market": 0.2186
+     },
+     {
+      "season": 2022,
+      "n": 282,
+      "control": 0.2176,
+      "spread_market": 0.2092
+     },
+     {
+      "season": 2023,
+      "n": 285,
+      "control": 0.2263,
+      "spread_market": 0.217
+     },
+     {
+      "season": 2024,
+      "n": 285,
+      "control": 0.2132,
+      "spread_market": 0.2012
+     },
+     {
+      "season": 2025,
+      "n": 284,
+      "control": 0.22,
+      "spread_market": 0.2112
+     }
+    ],
+    "note": "negative diff = first model better; identical games for both"
+   },
+   "control_vs_moneyline": {
+    "control": {
+     "n": 1688,
+     "brier": 0.22033,
+     "log_loss": 0.63008,
+     "accuracy": 0.6374,
+     "calib_intercept_slope": [
+      -0.1277,
+      0.9893
+     ]
+    },
+    "moneyline": {
+     "n": 1688,
+     "brier": 0.20997,
+     "log_loss": 0.60704,
+     "accuracy": 0.6653,
+     "calib_intercept_slope": [
+      -0.0586,
+      1.0863
+     ]
+    },
+    "brier_diff": 0.01037,
+    "brier_ci95_games": [
+     0.00689,
+     0.01367
+    ],
+    "brier_ci95_week_blocks": [
+     0.0071,
+     0.01356
+    ],
+    "logloss_diff": 0.02303,
+    "logloss_ci95": [
+     0.01553,
+     0.03052
+    ],
+    "season_gate": {
+     "passed": false,
+     "seasons_qualifying": 6,
+     "seasons_won": 0,
+     "mean_brier_diff": 0.010368482615916256,
+     "ci95": [
+      0.006886733618893674,
+      0.013671222591735088
+     ],
+     "reason": "not consistent/credible enough"
+    },
+    "per_season": [
+     {
+      "season": 2020,
+      "n": 268,
+      "control": 0.2159,
+      "moneyline": 0.2019
+     },
+     {
+      "season": 2021,
+      "n": 284,
+      "control": 0.2287,
+      "moneyline": 0.2177
+     },
+     {
+      "season": 2022,
+      "n": 282,
+      "control": 0.2176,
+      "moneyline": 0.2093
+     },
+     {
+      "season": 2023,
+      "n": 285,
+      "control": 0.2263,
+      "moneyline": 0.2186
+     },
+     {
+      "season": 2024,
+      "n": 285,
+      "control": 0.2132,
+      "moneyline": 0.201
+     },
+     {
+      "season": 2025,
+      "n": 284,
+      "control": 0.22,
+      "moneyline": 0.2109
+     }
+    ],
+    "note": "negative diff = first model better; identical games for both"
+   },
+   "reliability": [
+    {
+     "lo": 0,
+     "hi": 0.3,
+     "n": 126,
+     "predicted": 0.23546617594593622,
+     "actual": 0.30158730158730157
+    },
+    {
+     "lo": 0.3,
+     "hi": 0.5,
+     "n": 450,
+     "predicted": 0.41834773153131494,
+     "actual": 0.3711111111111111
+    },
+    {
+     "lo": 0.5,
+     "hi": 0.55,
+     "n": 190,
+     "predicted": 0.5256165147107177,
+     "actual": 0.41578947368421054
+    },
+    {
+     "lo": 0.55,
+     "hi": 0.6,
+     "n": 181,
+     "predicted": 0.5757660806693626,
+     "actual": 0.574585635359116
+    },
+    {
+     "lo": 0.6,
+     "hi": 0.65,
+     "n": 170,
+     "predicted": 0.6249378026110958,
+     "actual": 0.5764705882352941
+    },
+    {
+     "lo": 0.65,
+     "hi": 0.7,
+     "n": 164,
+     "predicted": 0.6753626850755137,
+     "actual": 0.6097560975609756
+    },
+    {
+     "lo": 0.7,
+     "hi": 0.75,
+     "n": 141,
+     "predicted": 0.7246334653980575,
+     "actual": 0.7446808510638298
+    },
+    {
+     "lo": 0.75,
+     "hi": 0.8,
+     "n": 127,
+     "predicted": 0.774176962104643,
+     "actual": 0.7637795275590551
+    },
+    {
+     "lo": 0.8,
+     "hi": 1.0,
+     "n": 139,
+     "predicted": 0.8525466126833412,
+     "actual": 0.8776978417266187
+    }
+   ],
+   "home": {
+    "mean_p_control": 0.5675,
+    "home_win_rate": 0.5391,
+    "mean_p_spread_market": 0.5436
+   }
+  }
+ },
+ "audit": {
+  "per_season": {
+   "1999": {
+    "games": 259,
+    "qb_slots": 518,
+    "listed_absent": 0,
+    "listed_not_in_game": 0,
+    "listed_not_labelled_qb": 0,
+    "listed_minor": 27,
+    "team_stats_missing": 2,
+    "moneyline": 0,
+    "spread": 259
+   },
+   "2000": {
+    "games": 259,
+    "qb_slots": 518,
+    "listed_absent": 0,
+    "listed_not_in_game": 0,
+    "listed_not_labelled_qb": 0,
+    "listed_minor": 18,
+    "team_stats_missing": 4,
+    "moneyline": 0,
+    "spread": 259
+   },
+   "2001": {
+    "games": 259,
+    "qb_slots": 518,
+    "listed_absent": 0,
+    "listed_not_in_game": 0,
+    "listed_not_labelled_qb": 0,
+    "listed_minor": 22,
+    "team_stats_missing": 8,
+    "moneyline": 0,
+    "spread": 259
+   },
+   "2002": {
+    "games": 266,
+    "qb_slots": 532,
+    "listed_absent": 0,
+    "listed_not_in_game": 0,
+    "listed_not_labelled_qb": 0,
+    "listed_minor": 20,
+    "team_stats_missing": 8,
+    "moneyline": 0,
+    "spread": 266
+   },
+   "2003": {
+    "games": 267,
+    "qb_slots": 534,
+    "listed_absent": 0,
+    "listed_not_in_game": 0,
+    "listed_not_labelled_qb": 0,
+    "listed_minor": 18,
+    "team_stats_missing": 0,
+    "moneyline": 0,
+    "spread": 267
+   },
+   "2004": {
+    "games": 267,
+    "qb_slots": 534,
+    "listed_absent": 0,
+    "listed_not_in_game": 0,
+    "listed_not_labelled_qb": 0,
+    "listed_minor": 17,
+    "team_stats_missing": 0,
+    "moneyline": 0,
+    "spread": 267
+   },
+   "2005": {
+    "games": 267,
+    "qb_slots": 534,
+    "listed_absent": 0,
+    "listed_not_in_game": 0,
+    "listed_not_labelled_qb": 0,
+    "listed_minor": 22,
+    "team_stats_missing": 0,
+    "moneyline": 0,
+    "spread": 267
+   },
+   "2006": {
+    "games": 267,
+    "qb_slots": 534,
+    "listed_absent": 0,
+    "listed_not_in_game": 0,
+    "listed_not_labelled_qb": 0,
+    "listed_minor": 13,
+    "team_stats_missing": 0,
+    "moneyline": 220,
+    "spread": 267
+   },
+   "2007": {
+    "games": 267,
+    "qb_slots": 534,
+    "listed_absent": 0,
+    "listed_not_in_game": 0,
+    "listed_not_labelled_qb": 0,
+    "listed_minor": 28,
+    "team_stats_missing": 0,
+    "moneyline": 266,
+    "spread": 267
+   },
+   "2008": {
+    "games": 266,
+    "qb_slots": 532,
+    "listed_absent": 0,
+    "listed_not_in_game": 0,
+    "listed_not_labelled_qb": 0,
+    "listed_minor": 15,
+    "team_stats_missing": 0,
+    "moneyline": 193,
+    "spread": 266
+   },
+   "2009": {
+    "games": 267,
+    "qb_slots": 534,
+    "listed_absent": 0,
+    "listed_not_in_game": 0,
+    "listed_not_labelled_qb": 0,
+    "listed_minor": 15,
+    "team_stats_missing": 0,
+    "moneyline": 253,
+    "spread": 267
+   },
+   "2010": {
+    "games": 267,
+    "qb_slots": 534,
+    "listed_absent": 0,
+    "listed_not_in_game": 0,
+    "listed_not_labelled_qb": 0,
+    "listed_minor": 24,
+    "team_stats_missing": 0,
+    "moneyline": 267,
+    "spread": 267
+   },
+   "2011": {
+    "games": 267,
+    "qb_slots": 534,
+    "listed_absent": 0,
+    "listed_not_in_game": 0,
+    "listed_not_labelled_qb": 0,
+    "listed_minor": 11,
+    "team_stats_missing": 0,
+    "moneyline": 267,
+    "spread": 267
+   },
+   "2012": {
+    "games": 266,
+    "qb_slots": 532,
+    "listed_absent": 1,
+    "listed_not_in_game": 0,
+    "listed_not_labelled_qb": 1,
+    "listed_minor": 10,
+    "team_stats_missing": 0,
+    "moneyline": 266,
+    "spread": 266
+   },
+   "2013": {
+    "games": 266,
+    "qb_slots": 532,
+    "listed_absent": 9,
+    "listed_not_in_game": 0,
+    "listed_not_labelled_qb": 9,
+    "listed_minor": 11,
+    "team_stats_missing": 0,
+    "moneyline": 266,
+    "spread": 266
+   },
+   "2014": {
+    "games": 266,
+    "qb_slots": 532,
+    "listed_absent": 0,
+    "listed_not_in_game": 0,
+    "listed_not_labelled_qb": 0,
+    "listed_minor": 15,
+    "team_stats_missing": 0,
+    "moneyline": 266,
+    "spread": 266
+   },
+   "2015": {
+    "games": 267,
+    "qb_slots": 534,
+    "listed_absent": 0,
+    "listed_not_in_game": 0,
+    "listed_not_labelled_qb": 0,
+    "listed_minor": 13,
+    "team_stats_missing": 0,
+    "moneyline": 267,
+    "spread": 267
+   },
+   "2016": {
+    "games": 265,
+    "qb_slots": 530,
+    "listed_absent": 0,
+    "listed_not_in_game": 0,
+    "listed_not_labelled_qb": 0,
+    "listed_minor": 12,
+    "team_stats_missing": 0,
+    "moneyline": 265,
+    "spread": 265
+   },
+   "2017": {
+    "games": 267,
+    "qb_slots": 534,
+    "listed_absent": 0,
+    "listed_not_in_game": 0,
+    "listed_not_labelled_qb": 0,
+    "listed_minor": 13,
+    "team_stats_missing": 0,
+    "moneyline": 266,
+    "spread": 267
+   },
+   "2018": {
+    "games": 265,
+    "qb_slots": 530,
+    "listed_absent": 0,
+    "listed_not_in_game": 0,
+    "listed_not_labelled_qb": 0,
+    "listed_minor": 8,
+    "team_stats_missing": 0,
+    "moneyline": 265,
+    "spread": 265
+   },
+   "2019": {
+    "games": 266,
+    "qb_slots": 532,
+    "listed_absent": 0,
+    "listed_not_in_game": 0,
+    "listed_not_labelled_qb": 0,
+    "listed_minor": 13,
+    "team_stats_missing": 0,
+    "moneyline": 266,
+    "spread": 266
+   },
+   "2020": {
+    "games": 268,
+    "qb_slots": 536,
+    "listed_absent": 5,
+    "listed_not_in_game": 0,
+    "listed_not_labelled_qb": 5,
+    "listed_minor": 10,
+    "team_stats_missing": 0,
+    "moneyline": 268,
+    "spread": 268
+   },
+   "2021": {
+    "games": 284,
+    "qb_slots": 568,
+    "listed_absent": 5,
+    "listed_not_in_game": 0,
+    "listed_not_labelled_qb": 5,
+    "listed_minor": 13,
+    "team_stats_missing": 0,
+    "moneyline": 284,
+    "spread": 284
+   },
+   "2022": {
+    "games": 282,
+    "qb_slots": 564,
+    "listed_absent": 4,
+    "listed_not_in_game": 4,
+    "listed_not_labelled_qb": 0,
+    "listed_minor": 16,
+    "team_stats_missing": 0,
+    "moneyline": 282,
+    "spread": 282
+   },
+   "2023": {
+    "games": 285,
+    "qb_slots": 570,
+    "listed_absent": 0,
+    "listed_not_in_game": 0,
+    "listed_not_labelled_qb": 0,
+    "listed_minor": 17,
+    "team_stats_missing": 0,
+    "moneyline": 285,
+    "spread": 285
+   },
+   "2024": {
+    "games": 285,
+    "qb_slots": 570,
+    "listed_absent": 33,
+    "listed_not_in_game": 33,
+    "listed_not_labelled_qb": 0,
+    "listed_minor": 16,
+    "team_stats_missing": 0,
+    "moneyline": 285,
+    "spread": 285
+   },
+   "2025": {
+    "games": 284,
+    "qb_slots": 568,
+    "listed_absent": 7,
+    "listed_not_in_game": 7,
+    "listed_not_labelled_qb": 0,
+    "listed_minor": 15,
+    "team_stats_missing": 0,
+    "moneyline": 284,
+    "spread": 284
+   }
+  },
+  "listed_absent_examples": [
+   {
+    "game": "2012_17_OAK_SD",
+    "team": "LV",
+    "listed": "Terrelle Pryor",
+    "listed_id": "00-0028825",
+    "actual_primary_id": null
+   },
+   {
+    "game": "2013_01_OAK_IND",
+    "team": "LV",
+    "listed": "Terrelle Pryor",
+    "listed_id": "00-0028825",
+    "actual_primary_id": null
+   },
+   {
+    "game": "2013_02_JAX_OAK",
+    "team": "LV",
+    "listed": "Terrelle Pryor",
+    "listed_id": "00-0028825",
+    "actual_primary_id": null
+   },
+   {
+    "game": "2013_03_OAK_DEN",
+    "team": "LV",
+    "listed": "Terrelle Pryor",
+    "listed_id": "00-0028825",
+    "actual_primary_id": "00-0026349"
+   },
+   {
+    "game": "2013_05_SD_OAK",
+    "team": "LV",
+    "listed": "Terrelle Pryor",
+    "listed_id": "00-0028825",
+    "actual_primary_id": null
+   },
+   {
+    "game": "2013_06_OAK_KC",
+    "team": "LV",
+    "listed": "Terrelle Pryor",
+    "listed_id": "00-0028825",
+    "actual_primary_id": null
+   },
+   {
+    "game": "2013_08_PIT_OAK",
+    "team": "LV",
+    "listed": "Terrelle Pryor",
+    "listed_id": "00-0028825",
+    "actual_primary_id": null
+   },
+   {
+    "game": "2013_09_PHI_OAK",
+    "team": "LV",
+    "listed": "Terrelle Pryor",
+    "listed_id": "00-0028825",
+    "actual_primary_id": "00-0030419"
+   },
+   {
+    "game": "2013_10_OAK_NYG",
+    "team": "LV",
+    "listed": "Terrelle Pryor",
+    "listed_id": "00-0028825",
+    "actual_primary_id": null
+   },
+   {
+    "game": "2013_17_DEN_OAK",
+    "team": "LV",
+    "listed": "Terrelle Pryor",
+    "listed_id": "00-0028825",
+    "actual_primary_id": null
+   },
+   {
+    "game": "2020_11_ATL_NO",
+    "team": "NO",
+    "listed": "Taysom Hill",
+    "listed_id": "00-0033357",
+    "actual_primary_id": null
+   },
+   {
+    "game": "2020_12_NO_DEN",
+    "team": "DEN",
+    "listed": "Kendall Hinton",
+    "listed_id": "00-0035864",
+    "actual_primary_id": null
+   }
+  ],
+  "note": "listed_absent: the starting QB named in games.csv has no QB stats in that game, either because he did not play at all (listed_not_in_game: the listed starter is wrong) or because the stats file labels him with another position (listed_not_labelled_qb, e.g. Taysom Hill as TE), so the control never credits his QB plays; listed_minor: he played but had under half of his team's QB plays (pulled, injured, benched)"
+ },
+ "qb_study": {
+  "all_games": {
+   "n": 7434,
+   "qb_value_only": {
+    "r2": 0.0895,
+    "coef": [
+     0.0831,
+     0.9847
+    ]
+   },
+   "team_pass_rating_only": {
+    "r2": 0.0711,
+    "coef": [
+     0.0186,
+     0.6839
+    ]
+   },
+   "both": {
+    "r2": 0.0921,
+    "coef": [
+     0.0663,
+     0.7711,
+     0.2115
+    ]
+   }
+  },
+  "qb_changes": {
+   "n": 636,
+   "qb_value_only": {
+    "r2": 0.0717,
+    "coef": [
+     0.0641,
+     1.0167
+    ]
+   },
+   "team_pass_rating_only": {
+    "r2": 0.02,
+    "coef": [
+     -0.0086,
+     0.3613
+    ]
+   },
+   "both": {
+    "r2": 0.0723,
+    "coef": [
+     0.0615,
+     0.9696,
+     0.0713
+    ]
+   }
+  },
+  "note": "outcome: that game's pass EPA per dropback; predictors are known before kickoff"
+ },
+ "screen": {
+  "seasons": [
+   2010,
+   2019
+  ],
+  "factors": {
+   "recalibration_only": {
+    "description": "refit the control's own probability on recent seasons (no new information)",
+    "compared_with": "control as is",
+    "n": 2662,
+    "brier_diff": 0.00014,
+    "brier_ci95": [
+     -0.00031,
+     0.00058
+    ],
+    "logloss_diff": 0.00046,
+    "logloss_ci95": [
+     -0.00062,
+     0.00149
+    ]
+   },
+   "recent_home_edge": {
+    "description": "home margin over the last 2 seasons vs all earlier seasons",
+    "compared_with": "control recalibrated (same model without the factor)",
+    "n": 2662,
+    "brier_diff": 0.00038,
+    "brier_ci95": [
+     1e-05,
+     0.00075
+    ],
+    "logloss_diff": 0.0008,
+    "logloss_ci95": [
+     -0.0,
+     0.0016
+    ]
+   },
+   "off_def_epa_per_play": {
+    "description": "offense and defense EPA per play, separately",
+    "compared_with": "control recalibrated (same model without the factor)",
+    "n": 2662,
+    "brier_diff": 0.00018,
+    "brier_ci95": [
+     -0.00045,
+     0.0008
+    ],
+    "logloss_diff": 0.00045,
+    "logloss_ci95": [
+     -0.00092,
+     0.00181
+    ]
+   },
+   "pass_rush_split": {
+    "description": "pass and rush EPA per play, offense and defense",
+    "compared_with": "control recalibrated (same model without the factor)",
+    "n": 2662,
+    "brier_diff": 0.00025,
+    "brier_ci95": [
+     -0.00052,
+     0.001
+    ],
+    "logloss_diff": 0.00059,
+    "logloss_ci95": [
+     -0.00111,
+     0.00226
+    ]
+   },
+   "opponent_adjusted_epa": {
+    "description": "EPA per play relative to what each opponent usually allows / produces",
+    "compared_with": "control recalibrated (same model without the factor)",
+    "n": 2662,
+    "brier_diff": 0.00015,
+    "brier_ci95": [
+     -0.00068,
+     0.00099
+    ],
+    "logloss_diff": 0.00036,
+    "logloss_ci95": [
+     -0.00148,
+     0.00223
+    ]
+   },
+   "turnovers": {
+    "description": "recent turnovers committed and forced",
+    "compared_with": "control recalibrated (same model without the factor)",
+    "n": 2662,
+    "brier_diff": 0.00014,
+    "brier_ci95": [
+     -0.00095,
+     0.00129
+    ],
+    "logloss_diff": 0.00034,
+    "logloss_ci95": [
+     -0.00206,
+     0.00283
+    ]
+   },
+   "season_progress": {
+    "description": "is the control too cautious or too bold as the season goes on (week x logit)",
+    "compared_with": "control recalibrated (same model without the factor)",
+    "n": 2662,
+    "brier_diff": 0.00036,
+    "brier_ci95": [
+     -0.00027,
+     0.00104
+    ],
+    "logloss_diff": 0.00096,
+    "logloss_ci95": [
+     -0.00059,
+     0.00264
+    ]
+   },
+   "divisional_dome": {
+    "description": "divisional game, dome",
+    "compared_with": "control recalibrated (same model without the factor)",
+    "n": 2662,
+    "brier_diff": 5e-05,
+    "brier_ci95": [
+     -0.00076,
+     0.0009
+    ],
+    "logloss_diff": 0.0002,
+    "logloss_ci95": [
+     -0.00159,
+     0.00207
+    ]
+   }
+  },
+  "note": "development seasons only; negative diff = the factor adds information"
+ }
+}

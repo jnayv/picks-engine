@@ -1,0 +1,960 @@
+{
+ "strict": {
+  "sport": "nfl",
+  "label": "strict",
+  "mode": "strict",
+  "seasons": [
+   2014,
+   2026
+  ],
+  "rows": 37899,
+  "changed_rows": 0,
+  "overall": {
+   "p_plays": {
+    "n": 37899,
+    "baseline_brier": 0.12167,
+    "candidate_brier": 0.12167,
+    "played_rate": 0.8783
+   },
+   "playing_time": {
+    "snap_share": {
+     "all": {
+      "baseline": {
+       "n": 37610,
+       "mae": 0.173,
+       "rmse": 0.277,
+       "bias": 0.069
+      },
+      "candidate": {
+       "n": 37610,
+       "mae": 0.173,
+       "rmse": 0.277,
+       "bias": 0.069
+      },
+      "mae_diff": 0.0,
+      "ci95_block": [
+       0.0,
+       0.0
+      ]
+     },
+     "played": {
+      "baseline": {
+       "n": 33027,
+       "mae": 0.112,
+       "rmse": 0.165,
+       "bias": -0.006
+      },
+      "candidate": {
+       "n": 33027,
+       "mae": 0.112,
+       "rmse": 0.165,
+       "bias": -0.006
+      },
+      "mae_diff": 0.0,
+      "ci95_block": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "opportunities": {
+    "targets": {
+     "all": {
+      "baseline": {
+       "n": 31581,
+       "mae": 2.38,
+       "rmse": 3.114,
+       "bias": 0.623
+      },
+      "candidate": {
+       "n": 31581,
+       "mae": 2.38,
+       "rmse": 3.114,
+       "bias": 0.623
+      },
+      "mae_diff": 0.0,
+      "ci95_block": [
+       0.0,
+       0.0
+      ],
+      "cover80_baseline": 0.703,
+      "cover80_candidate": 0.703
+     },
+     "played": {
+      "baseline": {
+       "n": 27719,
+       "mae": 2.111,
+       "rmse": 2.744,
+       "bias": 0.11
+      },
+      "candidate": {
+       "n": 27719,
+       "mae": 2.111,
+       "rmse": 2.744,
+       "bias": 0.11
+      },
+      "mae_diff": 0.0,
+      "ci95_block": [
+       0.0,
+       0.0
+      ],
+      "cover80_baseline": 0.763,
+      "cover80_candidate": 0.763
+     }
+    },
+    "carries": {
+     "all": {
+      "baseline": {
+       "n": 18761,
+       "mae": 3.978,
+       "rmse": 5.513,
+       "bias": 1.08
+      },
+      "candidate": {
+       "n": 18761,
+       "mae": 3.978,
+       "rmse": 5.513,
+       "bias": 1.08
+      },
+      "mae_diff": 0.0,
+      "ci95_block": [
+       0.0,
+       0.0
+      ],
+      "cover80_baseline": 0.703,
+      "cover80_candidate": 0.703
+     },
+     "played": {
+      "baseline": {
+       "n": 16203,
+       "mae": 3.396,
+       "rmse": 4.675,
+       "bias": 0.041
+      },
+      "candidate": {
+       "n": 16203,
+       "mae": 3.396,
+       "rmse": 4.675,
+       "bias": 0.041
+      },
+      "mae_diff": 0.0,
+      "ci95_block": [
+       0.0,
+       0.0
+      ],
+      "cover80_baseline": 0.771,
+      "cover80_candidate": 0.771
+     }
+    },
+    "attempts": {
+     "all": {
+      "baseline": {
+       "n": 6318,
+       "mae": 9.982,
+       "rmse": 13.706,
+       "bias": 3.644
+      },
+      "candidate": {
+       "n": 6318,
+       "mae": 9.982,
+       "rmse": 13.706,
+       "bias": 3.644
+      },
+      "mae_diff": 0.0,
+      "ci95_block": [
+       0.0,
+       0.0
+      ],
+      "cover80_baseline": 0.799,
+      "cover80_candidate": 0.799
+     },
+     "played": {
+      "baseline": {
+       "n": 5569,
+       "mae": 7.302,
+       "rmse": 9.399,
+       "bias": 0.112
+      },
+      "candidate": {
+       "n": 5569,
+       "mae": 7.302,
+       "rmse": 9.399,
+       "bias": 0.112
+      },
+      "mae_diff": 0.0,
+      "ci95_block": [
+       0.0,
+       0.0
+      ],
+      "cover80_baseline": 0.902,
+      "cover80_candidate": 0.902
+     }
+    }
+   },
+   "production": {
+    "receiving_yards": {
+     "all": {
+      "baseline": {
+       "n": 31581,
+       "mae": 23.46,
+       "rmse": 31.758,
+       "bias": 4.658
+      },
+      "candidate": {
+       "n": 31581,
+       "mae": 23.46,
+       "rmse": 31.758,
+       "bias": 4.658
+      },
+      "mae_diff": -0.0,
+      "ci95_block": [
+       -0.0,
+       -0.0
+      ],
+      "cover80_baseline": 0.746,
+      "cover80_candidate": 0.746
+     },
+     "played": {
+      "baseline": {
+       "n": 27719,
+       "mae": 22.397,
+       "rmse": 30.629,
+       "bias": 0.976
+      },
+      "candidate": {
+       "n": 27719,
+       "mae": 22.397,
+       "rmse": 30.629,
+       "bias": 0.976
+      },
+      "mae_diff": -0.0,
+      "ci95_block": [
+       -0.0,
+       -0.0
+      ],
+      "cover80_baseline": 0.769,
+      "cover80_candidate": 0.769
+     }
+    },
+    "rushing_yards": {
+     "all": {
+      "baseline": {
+       "n": 18761,
+       "mae": 21.967,
+       "rmse": 30.516,
+       "bias": 4.704
+      },
+      "candidate": {
+       "n": 18761,
+       "mae": 21.967,
+       "rmse": 30.516,
+       "bias": 4.704
+      },
+      "mae_diff": -0.0,
+      "ci95_block": [
+       -0.0,
+       0.0
+      ],
+      "cover80_baseline": 0.723,
+      "cover80_candidate": 0.723
+     },
+     "played": {
+      "baseline": {
+       "n": 16203,
+       "mae": 20.392,
+       "rmse": 28.766,
+       "bias": 0.405
+      },
+      "candidate": {
+       "n": 16203,
+       "mae": 20.392,
+       "rmse": 28.766,
+       "bias": 0.405
+      },
+      "mae_diff": -0.0,
+      "ci95_block": [
+       -0.0,
+       0.0
+      ],
+      "cover80_baseline": 0.752,
+      "cover80_candidate": 0.752
+     }
+    },
+    "passing_yards": {
+     "all": {
+      "baseline": {
+       "n": 6226,
+       "mae": 80.592,
+       "rmse": 105.936,
+       "bias": 28.237
+      },
+      "candidate": {
+       "n": 6226,
+       "mae": 80.592,
+       "rmse": 105.936,
+       "bias": 28.237
+      },
+      "mae_diff": 0.0,
+      "ci95_block": [
+       -0.0,
+       0.0
+      ],
+      "cover80_baseline": 0.747,
+      "cover80_candidate": 0.747
+     },
+     "played": {
+      "baseline": {
+       "n": 5507,
+       "mae": 62.776,
+       "rmse": 79.383,
+       "bias": 3.586
+      },
+      "candidate": {
+       "n": 5507,
+       "mae": 62.776,
+       "rmse": 79.383,
+       "bias": 3.586
+      },
+      "mae_diff": 0.0,
+      "ci95_block": [
+       -0.0,
+       0.0
+      ],
+      "cover80_baseline": 0.843,
+      "cover80_candidate": 0.843
+     }
+    },
+    "receptions": {
+     "all": {
+      "baseline": {
+       "n": 31581,
+       "mae": 1.803,
+       "rmse": 2.323,
+       "bias": 0.415
+      },
+      "candidate": {
+       "n": 31581,
+       "mae": 1.803,
+       "rmse": 2.323,
+       "bias": 0.415
+      },
+      "mae_diff": 0.0,
+      "ci95_block": [
+       -0.0,
+       0.0
+      ],
+      "cover80_baseline": 0.713,
+      "cover80_candidate": 0.713
+     },
+     "played": {
+      "baseline": {
+       "n": 27719,
+       "mae": 1.658,
+       "rmse": 2.151,
+       "bias": 0.076
+      },
+      "candidate": {
+       "n": 27719,
+       "mae": 1.658,
+       "rmse": 2.151,
+       "bias": 0.076
+      },
+      "mae_diff": 0.0,
+      "ci95_block": [
+       -0.0,
+       0.0
+      ],
+      "cover80_baseline": 0.759,
+      "cover80_candidate": 0.759
+     }
+    }
+   }
+  },
+  "by_status": {
+   "no report": {
+    "n": 37899,
+    "playing_time": {
+     "snap_share": 0.0
+    },
+    "opportunities": {
+     "targets": 0.0,
+     "carries": 0.0,
+     "attempts": 0.0
+    },
+    "production": {
+     "receiving_yards": -0.0,
+     "rushing_yards": -0.0,
+     "passing_yards": 0.0,
+     "receptions": 0.0
+    }
+   }
+  },
+  "teammates_of_absent": {
+   "other": {
+    "n": 37899,
+    "playing_time": {
+     "snap_share": 0.0
+    },
+    "opportunities": {
+     "targets": 0.0,
+     "carries": 0.0,
+     "attempts": 0.0
+    },
+    "production": {
+     "receiving_yards": -0.0,
+     "rushing_yards": -0.0,
+     "passing_yards": 0.0,
+     "receptions": 0.0
+    }
+   }
+  }
+ },
+ "inferred": {
+  "sport": "nfl",
+  "label": "inferred (sensitivity only)",
+  "mode": "inclusive",
+  "seasons": [
+   2014,
+   2026
+  ],
+  "rows": 37899,
+  "changed_rows": 18556,
+  "overall": {
+   "p_plays": {
+    "n": 37899,
+    "baseline_brier": 0.12167,
+    "candidate_brier": 0.08243,
+    "played_rate": 0.8783
+   },
+   "playing_time": {
+    "snap_share": {
+     "all": {
+      "baseline": {
+       "n": 37610,
+       "mae": 0.173,
+       "rmse": 0.277,
+       "bias": 0.069
+      },
+      "candidate": {
+       "n": 37610,
+       "mae": 0.163,
+       "rmse": 0.241,
+       "bias": -0.007
+      },
+      "mae_diff": -0.0101,
+      "ci95_block": [
+       -0.0125,
+       -0.0081
+      ]
+     },
+     "played": {
+      "baseline": {
+       "n": 33027,
+       "mae": 0.112,
+       "rmse": 0.165,
+       "bias": -0.006
+      },
+      "candidate": {
+       "n": 33027,
+       "mae": 0.14,
+       "rmse": 0.193,
+       "bias": -0.054
+      },
+      "mae_diff": 0.0273,
+      "ci95_block": [
+       0.0259,
+       0.0288
+      ]
+     }
+    }
+   },
+   "opportunities": {
+    "targets": {
+     "all": {
+      "baseline": {
+       "n": 31581,
+       "mae": 2.38,
+       "rmse": 3.114,
+       "bias": 0.623
+      },
+      "candidate": {
+       "n": 31581,
+       "mae": 2.337,
+       "rmse": 3.131,
+       "bias": 0.616
+      },
+      "mae_diff": -0.0426,
+      "ci95_block": [
+       -0.0567,
+       -0.0274
+      ],
+      "cover80_baseline": 0.703,
+      "cover80_candidate": 0.704
+     },
+     "played": {
+      "baseline": {
+       "n": 27719,
+       "mae": 2.111,
+       "rmse": 2.744,
+       "bias": 0.11
+      },
+      "candidate": {
+       "n": 27719,
+       "mae": 2.297,
+       "rmse": 3.007,
+       "bias": 0.337
+      },
+      "mae_diff": 0.1861,
+      "ci95_block": [
+       0.171,
+       0.2025
+      ],
+      "cover80_baseline": 0.763,
+      "cover80_candidate": 0.719
+     }
+    },
+    "carries": {
+     "all": {
+      "baseline": {
+       "n": 18761,
+       "mae": 3.978,
+       "rmse": 5.513,
+       "bias": 1.08
+      },
+      "candidate": {
+       "n": 18761,
+       "mae": 3.864,
+       "rmse": 5.422,
+       "bias": 0.931
+      },
+      "mae_diff": -0.1138,
+      "ci95_block": [
+       -0.1541,
+       -0.0711
+      ],
+      "cover80_baseline": 0.703,
+      "cover80_candidate": 0.716
+     },
+     "played": {
+      "baseline": {
+       "n": 16203,
+       "mae": 3.396,
+       "rmse": 4.675,
+       "bias": 0.041
+      },
+      "candidate": {
+       "n": 16203,
+       "mae": 3.663,
+       "rmse": 5.058,
+       "bias": 0.266
+      },
+      "mae_diff": 0.2664,
+      "ci95_block": [
+       0.2318,
+       0.3014
+      ],
+      "cover80_baseline": 0.771,
+      "cover80_candidate": 0.743
+     }
+    },
+    "attempts": {
+     "all": {
+      "baseline": {
+       "n": 6318,
+       "mae": 9.982,
+       "rmse": 13.706,
+       "bias": 3.644
+      },
+      "candidate": {
+       "n": 6318,
+       "mae": 9.404,
+       "rmse": 12.613,
+       "bias": 0.659
+      },
+      "mae_diff": -0.5779,
+      "ci95_block": [
+       -0.746,
+       -0.4242
+      ],
+      "cover80_baseline": 0.799,
+      "cover80_candidate": 0.805
+     },
+     "played": {
+      "baseline": {
+       "n": 5569,
+       "mae": 7.302,
+       "rmse": 9.399,
+       "bias": 0.112
+      },
+      "candidate": {
+       "n": 5569,
+       "mae": 8.112,
+       "rmse": 10.358,
+       "bias": -1.809
+      },
+      "mae_diff": 0.8101,
+      "ci95_block": [
+       0.7074,
+       0.9148
+      ],
+      "cover80_baseline": 0.902,
+      "cover80_candidate": 0.865
+     }
+    }
+   },
+   "production": {
+    "receiving_yards": {
+     "all": {
+      "baseline": {
+       "n": 31581,
+       "mae": 23.46,
+       "rmse": 31.758,
+       "bias": 4.658
+      },
+      "candidate": {
+       "n": 31581,
+       "mae": 22.921,
+       "rmse": 31.928,
+       "bias": 4.581
+      },
+      "mae_diff": -0.5381,
+      "ci95_block": [
+       -0.6577,
+       -0.4158
+      ],
+      "cover80_baseline": 0.746,
+      "cover80_candidate": 0.743
+     },
+     "played": {
+      "baseline": {
+       "n": 27719,
+       "mae": 22.397,
+       "rmse": 30.629,
+       "bias": 0.976
+      },
+      "candidate": {
+       "n": 27719,
+       "mae": 23.525,
+       "rmse": 32.194,
+       "bias": 2.629
+      },
+      "mae_diff": 1.1274,
+      "ci95_block": [
+       0.999,
+       1.2642
+      ],
+      "cover80_baseline": 0.769,
+      "cover80_candidate": 0.74
+     }
+    },
+    "rushing_yards": {
+     "all": {
+      "baseline": {
+       "n": 18761,
+       "mae": 21.967,
+       "rmse": 30.516,
+       "bias": 4.704
+      },
+      "candidate": {
+       "n": 18761,
+       "mae": 21.228,
+       "rmse": 30.133,
+       "bias": 3.985
+      },
+      "mae_diff": -0.7391,
+      "ci95_block": [
+       -0.9078,
+       -0.5863
+      ],
+      "cover80_baseline": 0.723,
+      "cover80_candidate": 0.727
+     },
+     "played": {
+      "baseline": {
+       "n": 16203,
+       "mae": 20.392,
+       "rmse": 28.766,
+       "bias": 0.405
+      },
+      "candidate": {
+       "n": 16203,
+       "mae": 21.255,
+       "rmse": 29.907,
+       "bias": 1.29
+      },
+      "mae_diff": 0.8624,
+      "ci95_block": [
+       0.711,
+       1.003
+      ],
+      "cover80_baseline": 0.752,
+      "cover80_candidate": 0.728
+     }
+    },
+    "passing_yards": {
+     "all": {
+      "baseline": {
+       "n": 6226,
+       "mae": 80.592,
+       "rmse": 105.936,
+       "bias": 28.237
+      },
+      "candidate": {
+       "n": 6226,
+       "mae": 75.318,
+       "rmse": 98.243,
+       "bias": 6.483
+      },
+      "mae_diff": -5.2742,
+      "ci95_block": [
+       -6.6,
+       -4.0803
+      ],
+      "cover80_baseline": 0.747,
+      "cover80_candidate": 0.753
+     },
+     "played": {
+      "baseline": {
+       "n": 5507,
+       "mae": 62.776,
+       "rmse": 79.383,
+       "bias": 3.586
+      },
+      "candidate": {
+       "n": 5507,
+       "mae": 67.42,
+       "rmse": 85.225,
+       "bias": -10.402
+      },
+      "mae_diff": 4.6437,
+      "ci95_block": [
+       3.8338,
+       5.5309
+      ],
+      "cover80_baseline": 0.843,
+      "cover80_candidate": 0.808
+     }
+    },
+    "receptions": {
+     "all": {
+      "baseline": {
+       "n": 31581,
+       "mae": 1.803,
+       "rmse": 2.323,
+       "bias": 0.415
+      },
+      "candidate": {
+       "n": 31581,
+       "mae": 1.768,
+       "rmse": 2.338,
+       "bias": 0.411
+      },
+      "mae_diff": -0.0351,
+      "ci95_block": [
+       -0.0442,
+       -0.0255
+      ],
+      "cover80_baseline": 0.713,
+      "cover80_candidate": 0.715
+     },
+     "played": {
+      "baseline": {
+       "n": 27719,
+       "mae": 1.658,
+       "rmse": 2.151,
+       "bias": 0.076
+      },
+      "candidate": {
+       "n": 27719,
+       "mae": 1.773,
+       "rmse": 2.306,
+       "bias": 0.227
+      },
+      "mae_diff": 0.1151,
+      "ci95_block": [
+       0.1049,
+       0.1259
+      ],
+      "cover80_baseline": 0.759,
+      "cover80_candidate": 0.723
+     }
+    }
+   }
+  },
+  "by_status": {
+   "available": {
+    "n": 5130,
+    "playing_time": {
+     "snap_share": 0.1248
+    },
+    "opportunities": {
+     "targets": 0.0661,
+     "carries": 0.4006,
+     "attempts": 3.6409
+    },
+    "production": {
+     "receiving_yards": -0.5956,
+     "rushing_yards": 0.0896,
+     "passing_yards": 19.8606,
+     "receptions": 0.0242
+    }
+   },
+   "doubtful": {
+    "n": 266,
+    "playing_time": {
+     "snap_share": -0.6276
+    },
+    "opportunities": {
+     "targets": -4.3424,
+     "carries": -7.6745,
+     "attempts": -29.1332
+    },
+    "production": {
+     "receiving_yards": -31.4831,
+     "rushing_yards": -32.8232,
+     "passing_yards": -209.5442,
+     "receptions": -2.85
+    }
+   },
+   "no report": {
+    "n": 117,
+    "playing_time": {
+     "snap_share": 0.0
+    },
+    "opportunities": {
+     "targets": 0.0,
+     "carries": 0.0,
+     "attempts": 0.0
+    },
+    "production": {
+     "receiving_yards": -0.0,
+     "rushing_yards": -0.0,
+     "passing_yards": 0.0,
+     "receptions": -0.0
+    }
+   },
+   "not listed": {
+    "n": 27619,
+    "playing_time": {
+     "snap_share": 0.0
+    },
+    "opportunities": {
+     "targets": 0.2423,
+     "carries": 0.289,
+     "attempts": 0.0
+    },
+    "production": {
+     "receiving_yards": 1.8121,
+     "rushing_yards": 1.2989,
+     "passing_yards": -0.0,
+     "receptions": 0.1584
+    }
+   },
+   "out": {
+    "n": 1423,
+    "playing_time": {
+     "snap_share": -0.6423
+    },
+    "opportunities": {
+     "targets": -4.5436,
+     "carries": -7.7578,
+     "attempts": -29.4362
+    },
+    "production": {
+     "receiving_yards": -33.4653,
+     "rushing_yards": -33.1404,
+     "passing_yards": -217.1325,
+     "receptions": -3.0049
+    }
+   },
+   "probable": {
+    "n": 910,
+    "playing_time": {
+     "snap_share": 0.0115
+    },
+    "opportunities": {
+     "targets": 0.0473,
+     "carries": 0.0327,
+     "attempts": -0.0496
+    },
+    "production": {
+     "receiving_yards": 0.6106,
+     "rushing_yards": 0.7295,
+     "passing_yards": -0.8782,
+     "receptions": 0.036
+    }
+   },
+   "questionable": {
+    "n": 2433,
+    "playing_time": {
+     "snap_share": 0.0185
+    },
+    "opportunities": {
+     "targets": -0.2692,
+     "carries": -0.7272,
+     "attempts": -1.3025
+    },
+    "production": {
+     "receiving_yards": -3.5481,
+     "rushing_yards": -5.1607,
+     "passing_yards": -12.55,
+     "receptions": -0.2244
+    }
+   },
+   "unknown": {
+    "n": 1,
+    "playing_time": {
+     "snap_share": 0.0
+    },
+    "opportunities": {
+     "targets": null,
+     "carries": 0.0,
+     "attempts": 0.0
+    },
+    "production": {
+     "receiving_yards": null,
+     "rushing_yards": 0.0,
+     "passing_yards": 0.0,
+     "receptions": null
+    }
+   }
+  },
+  "teammates_of_absent": {
+   "other": {
+    "n": 30894,
+    "playing_time": {
+     "snap_share": -0.0167
+    },
+    "opportunities": {
+     "targets": -0.1733,
+     "carries": -0.2757,
+     "attempts": -0.7926
+    },
+    "production": {
+     "receiving_yards": -1.5344,
+     "rushing_yards": -1.4808,
+     "passing_yards": -6.7674,
+     "receptions": -0.1229
+    }
+   },
+   "teammate of a likely-absent player": {
+    "n": 7005,
+    "playing_time": {
+     "snap_share": 0.019
+    },
+    "opportunities": {
+     "targets": 0.5403,
+     "carries": 0.5964,
+     "attempts": 0.3195
+    },
+    "production": {
+     "receiving_yards": 3.9047,
+     "rushing_yards": 2.5155,
+     "passing_yards": 0.9669,
+     "receptions": 0.3566
+    }
+   }
+  }
+ }
+}

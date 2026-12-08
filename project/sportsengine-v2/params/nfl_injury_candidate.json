@@ -1,0 +1,32 @@
+{
+ "created_utc": "2026-11-25T22:22:10+00:00",
+ "fit_seasons": [
+  2009,
+  2013
+ ],
+ "input_sha256": "f4a7614d540b354139a18a5c4b543db4277304199496bb9814bf1b1816511a59",
+ "params": {
+  "features": [
+   "value_lost_QB",
+   "value_lost_skill",
+   "starters_out_OL",
+   "starters_out_DL",
+   "starters_out_LB",
+   "starters_out_DB",
+   "same_role_multi"
+  ],
+  "l2": 1.0,
+  "n": 1333,
+  "w": [
+   -0.048839411356456565,
+   -0.04030684350949196,
+   -0.13886212639322867,
+   0.09720105691033719,
+   -0.08612033519870857,
+   -0.10929962164454655,
+   0.0010219012335210954
+  ]
+ },
+ "sport": "nfl",
+ "test_from": 2014
+}

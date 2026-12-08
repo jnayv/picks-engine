@@ -1,0 +1,16 @@
+{
+ "experiment_id": "E2_qb_seasonal_fade_v1",
+ "model_id": "nfl_e2_qb_fade",
+ "status": "closed",
+ "reason": "2020-2025 (previously examined) result inconclusive: Brier -0.00029 [-0.00108, +0.00044], 3 of 6 seasons better; no repeatable improvement. Closed per james's instruction (2026-11-26): no further QB feature expansion, no shadow logging, not promoted.",
+ "development": {
+  "chosen_fade": 0.5,
+  "brier_diff": -0.00026,
+  "ci_week": [
+   -0.00073,
+   0.00018
+  ]
+ },
+ "promoted": false,
+ "shadow": false
+}

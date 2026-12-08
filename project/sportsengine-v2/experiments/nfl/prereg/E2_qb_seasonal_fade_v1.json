@@ -1,0 +1,35 @@
+{
+ "candidate": "nfl_e2.predictions(ctx, fade): control state, features, settings, L2 and walk-forward schedule; control's original QB records and named starters; only change: QB totals x (1 - fade) at each new season",
+ "chosen_by": "lower development log loss 2006-2019; gate: beats control on development log loss and Brier",
+ "code_sha256": {
+  "nfl_e2.py": "d77cf0e588b17dd6e3766c3d1352c4dd42a208a8ce4b3351f1e1c5f6620b01e0",
+  "nfl_experiments.py": "9c7c309b77f3afba630fe700c08314ea5469e8477fcc82b41f496a74f72cb731",
+  "nfl_model.py": "73baed4ba9915dcf963e46fd5aa1aeb6fff7af6ac65dab4b5699244e24bfb397"
+ },
+ "decision": "consistent with an improvement: whole Brier interval below 0 and log-loss interval upper end at or below 0; inconsistent with an improvement: whole Brier interval above 0; otherwise inconclusive",
+ "evidence_label": "previously examined historical evidence (not an untouched confirmation set)",
+ "evidence_status": "previously_examined",
+ "experiment_id": "E2_qb_seasonal_fade_v1",
+ "fade": 0.5,
+ "games": "every 2020-2025 game the control scores; identical games for both models",
+ "hypothesis": "Fading every QB's EPA and play totals by a fixed share at each season boundary improves the control.",
+ "inputs": {
+  "db_sha256": "9c802a90119830a77043a995c93c205286fa96c123c2e08c9830c86b17d7d866",
+  "games_sha256": "88098ba26c041cd1f0978079be50bfb91b138563e45809e431be9f953c290a57",
+  "stats_files": 27
+ },
+ "model_id": "nfl_e2_qb_fade",
+ "practical_threshold": 0.001,
+ "primary": "Brier difference E2 minus control, 95% interval from week-block bootstrap",
+ "promotion": "none from this run; requires 'consistent with an improvement' here AND >= 200 prospective shadow games with Brier difference <= 0 and upper interval < +0.002, calibration not worse, and james's approval",
+ "settings_considered": [
+  0.25,
+  0.5
+ ],
+ "subsets": [
+  "qb_change (|control qb_change| > 0.05)",
+  "other games",
+  "returning_qb (first 4 starts after < 4 games the previous season)"
+ ],
+ "subsets_status": "descriptive only"
+}

@@ -1,0 +1,46 @@
+{
+ "test_from": 2014,
+ "games": 3445,
+ "risk_defaults": {
+  "kelly_fraction": 0.25,
+  "max_bet": 0.02,
+  "max_slate": 0.1,
+  "min_edge": 0.02
+ },
+ "policies": {
+  "full Kelly, model probabilities, no caps": {
+   "start": 1000.0,
+   "end": 0.63,
+   "growth": -0.9994,
+   "bets": 1439,
+   "turnover": 332098.86,
+   "roi_on_turnover": -0.003,
+   "max_drawdown": 1.0,
+   "lowest": 0.63,
+   "slates": 134
+  },
+  "quarter Kelly + caps, model probabilities": {
+   "start": 1000.0,
+   "end": 315.53,
+   "growth": -0.6845,
+   "bets": 2446,
+   "turnover": 24161.52,
+   "roi_on_turnover": -0.0283,
+   "max_drawdown": 0.8449,
+   "lowest": 280.18,
+   "slates": 268
+  },
+  "quarter Kelly + caps, market-blended probabilities (default)": {
+   "start": 1000.0,
+   "end": 1082.2,
+   "growth": 0.0822,
+   "bets": 544,
+   "turnover": 4226.66,
+   "roi_on_turnover": 0.0194,
+   "max_drawdown": 0.1349,
+   "lowest": 973.53,
+   "slates": 268
+  }
+ },
+ "note": "Closing moneylines, start bankroll 1000, one slate = one NFL week. Paper only."
+}

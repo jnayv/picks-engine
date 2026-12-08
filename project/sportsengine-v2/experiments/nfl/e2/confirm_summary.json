@@ -1,0 +1,347 @@
+{
+ "model_id": "nfl_e2_qb_fade",
+ "fade": 0.5,
+ "evidence_status": "previously_examined",
+ "evidence_label": "previously examined historical evidence (not an untouched confirmation set)",
+ "verdict": "inconclusive",
+ "practical": "below the practical threshold (0.001)",
+ "evaluation": {
+  "all": {
+   "e2": {
+    "n": 1688,
+    "brier": 0.22005,
+    "log_loss": 0.62932,
+    "accuracy": 0.6428,
+    "calib_intercept_slope": [
+     -0.1289,
+     0.9883
+    ]
+   },
+   "control": {
+    "n": 1688,
+    "brier": 0.22033,
+    "log_loss": 0.63008,
+    "accuracy": 0.6374,
+    "calib_intercept_slope": [
+     -0.1277,
+     0.9893
+    ]
+   },
+   "brier_diff": -0.00029,
+   "brier_ci95_games": [
+    -0.00104,
+    0.00047
+   ],
+   "brier_ci95_week_blocks": [
+    -0.00108,
+    0.00044
+   ],
+   "logloss_diff": -0.00075,
+   "logloss_ci95": [
+    -0.00241,
+    0.00093
+   ],
+   "season_gate": {
+    "passed": false,
+    "seasons_qualifying": 6,
+    "seasons_won": 3,
+    "mean_brier_diff": -0.0002870351260078983,
+    "ci95": [
+     -0.001035561793456941,
+     0.00046877601187751065
+    ],
+    "reason": "not consistent/credible enough"
+   },
+   "per_season": [
+    {
+     "season": 2020,
+     "n": 268,
+     "e2": 0.2166,
+     "control": 0.2159
+    },
+    {
+     "season": 2021,
+     "n": 284,
+     "e2": 0.2298,
+     "control": 0.2287
+    },
+    {
+     "season": 2022,
+     "n": 282,
+     "e2": 0.2154,
+     "control": 0.2176
+    },
+    {
+     "season": 2023,
+     "n": 285,
+     "e2": 0.2276,
+     "control": 0.2263
+    },
+    {
+     "season": 2024,
+     "n": 285,
+     "e2": 0.2113,
+     "control": 0.2132
+    },
+    {
+     "season": 2025,
+     "n": 284,
+     "e2": 0.2193,
+     "control": 0.22
+    }
+   ],
+   "note": "negative diff = first model better; identical games for both"
+  },
+  "qb_change": {
+   "e2": {
+    "n": 516,
+    "brier": 0.21645,
+    "log_loss": 0.62004,
+    "accuracy": 0.6492,
+    "calib_intercept_slope": [
+     -0.2941,
+     1.0899
+    ]
+   },
+   "control": {
+    "n": 516,
+    "brier": 0.21675,
+    "log_loss": 0.62139,
+    "accuracy": 0.6434,
+    "calib_intercept_slope": [
+     -0.2855,
+     1.0793
+    ]
+   },
+   "brier_diff": -0.0003,
+   "brier_ci95_games": [
+    -0.00184,
+    0.00124
+   ],
+   "brier_ci95_week_blocks": [
+    -0.00192,
+    0.00135
+   ],
+   "logloss_diff": -0.00136,
+   "logloss_ci95": [
+    -0.00498,
+    0.00217
+   ],
+   "season_gate": {
+    "passed": false,
+    "seasons_qualifying": 1,
+    "reason": "only 1 season(s) with n>=100; need 3"
+   },
+   "per_season": [
+    {
+     "season": 2020,
+     "n": 70,
+     "e2": 0.225,
+     "control": 0.2241
+    },
+    {
+     "season": 2021,
+     "n": 105,
+     "e2": 0.2005,
+     "control": 0.1993
+    },
+    {
+     "season": 2022,
+     "n": 81,
+     "e2": 0.2097,
+     "control": 0.2113
+    },
+    {
+     "season": 2023,
+     "n": 84,
+     "e2": 0.2386,
+     "control": 0.2355
+    },
+    {
+     "season": 2024,
+     "n": 90,
+     "e2": 0.2146,
+     "control": 0.2191
+    },
+    {
+     "season": 2025,
+     "n": 86,
+     "e2": 0.2156,
+     "control": 0.2164
+    }
+   ],
+   "note": "negative diff = first model better; identical games for both"
+  },
+  "other_games": {
+   "e2": {
+    "n": 1172,
+    "brier": 0.22163,
+    "log_loss": 0.63341,
+    "accuracy": 0.6399,
+    "calib_intercept_slope": [
+     -0.0587,
+     0.9428
+    ]
+   },
+   "control": {
+    "n": 1172,
+    "brier": 0.22191,
+    "log_loss": 0.6339,
+    "accuracy": 0.6348,
+    "calib_intercept_slope": [
+     -0.0603,
+     0.9482
+    ]
+   },
+   "brier_diff": -0.00028,
+   "brier_ci95_games": [
+    -0.00107,
+    0.00056
+   ],
+   "brier_ci95_week_blocks": [
+    -0.00107,
+    0.00049
+   ],
+   "logloss_diff": -0.00049,
+   "logloss_ci95": [
+    -0.00224,
+    0.00142
+   ],
+   "season_gate": {
+    "passed": false,
+    "seasons_qualifying": 6,
+    "seasons_won": 3,
+    "mean_brier_diff": -0.00028047179026987153,
+    "ci95": [
+     -0.0010726451969832271,
+     0.0005598994608036396
+    ],
+    "reason": "not consistent/credible enough"
+   },
+   "per_season": [
+    {
+     "season": 2020,
+     "n": 198,
+     "e2": 0.2137,
+     "control": 0.213
+    },
+    {
+     "season": 2021,
+     "n": 179,
+     "e2": 0.247,
+     "control": 0.246
+    },
+    {
+     "season": 2022,
+     "n": 201,
+     "e2": 0.2177,
+     "control": 0.2202
+    },
+    {
+     "season": 2023,
+     "n": 201,
+     "e2": 0.223,
+     "control": 0.2225
+    },
+    {
+     "season": 2024,
+     "n": 195,
+     "e2": 0.2098,
+     "control": 0.2105
+    },
+    {
+     "season": 2025,
+     "n": 198,
+     "e2": 0.2209,
+     "control": 0.2215
+    }
+   ],
+   "note": "negative diff = first model better; identical games for both"
+  },
+  "returning_qb": {
+   "e2": {
+    "n": 328,
+    "brier": 0.2066,
+    "log_loss": 0.60101,
+    "accuracy": 0.7043,
+    "calib_intercept_slope": [
+     -0.2038,
+     1.1067
+    ]
+   },
+   "control": {
+    "n": 328,
+    "brier": 0.20803,
+    "log_loss": 0.60441,
+    "accuracy": 0.6921,
+    "calib_intercept_slope": [
+     -0.1896,
+     1.0817
+    ]
+   },
+   "brier_diff": -0.00142,
+   "brier_ci95_games": [
+    -0.00392,
+    0.00124
+   ],
+   "brier_ci95_week_blocks": [
+    -0.00424,
+    0.00148
+   ],
+   "logloss_diff": -0.00341,
+   "logloss_ci95": [
+    -0.00921,
+    0.00261
+   ],
+   "season_gate": {
+    "passed": false,
+    "seasons_qualifying": 0,
+    "reason": "only 0 season(s) with n>=100; need 3"
+   },
+   "per_season": [
+    {
+     "season": 2020,
+     "n": 59,
+     "e2": 0.24,
+     "control": 0.2353
+    },
+    {
+     "season": 2021,
+     "n": 56,
+     "e2": 0.1927,
+     "control": 0.1909
+    },
+    {
+     "season": 2022,
+     "n": 49,
+     "e2": 0.172,
+     "control": 0.1762
+    },
+    {
+     "season": 2023,
+     "n": 66,
+     "e2": 0.2111,
+     "control": 0.2115
+    },
+    {
+     "season": 2024,
+     "n": 50,
+     "e2": 0.2167,
+     "control": 0.2233
+    },
+    {
+     "season": 2025,
+     "n": 48,
+     "e2": 0.2005,
+     "control": 0.2062
+    }
+   ],
+   "note": "negative diff = first model better; identical games for both"
+  },
+  "vs_spread_market": {
+   "n": 1688,
+   "gap_control": 0.01042,
+   "gap_e2": 0.01013
+  }
+ }
+}

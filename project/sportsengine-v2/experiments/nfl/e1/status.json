@@ -1,0 +1,11 @@
+{
+ "experiment_id": "E1_recency_weighting_v1",
+ "model_id": "nfl_e1_recency",
+ "status": "stopped_after_development",
+ "decided_by": "james",
+ "decided_utc": "2026-11-26T18:04:46Z",
+ "development_selected_half_life": "inf (no recency weighting = the control)",
+ "confirmation_run": false,
+ "promoted": false,
+ "note": "Development grid 2006-2019 (experiments/nfl/e1/dev.json): log loss rises as the half-life shrinks; the pre-set rule chose no weighting. james chose to stop E1 without a confirmation look."
+}

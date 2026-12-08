@@ -1,0 +1,1071 @@
+{
+ "model_id": "nfl_e2_qb_fade",
+ "settings": {
+  "0.25": {
+   "all": {
+    "e2": {
+     "n": 3729,
+     "brier": 0.21549,
+     "log_loss": 0.61908,
+     "accuracy": 0.6565,
+     "calib_intercept_slope": [
+      -0.045,
+      1.0244
+     ]
+    },
+    "control": {
+     "n": 3729,
+     "brier": 0.21561,
+     "log_loss": 0.6194,
+     "accuracy": 0.657,
+     "calib_intercept_slope": [
+      -0.0447,
+      1.0251
+     ]
+    },
+    "brier_diff": -0.00012,
+    "brier_ci95_games": [
+     -0.00034,
+     0.0001
+    ],
+    "brier_ci95_week_blocks": [
+     -0.00035,
+     0.00011
+    ],
+    "logloss_diff": -0.00032,
+    "logloss_ci95": [
+     -0.00082,
+     0.00017
+    ],
+    "season_gate": {
+     "passed": false,
+     "seasons_qualifying": 14,
+     "seasons_won": 9,
+     "mean_brier_diff": -0.00011834421590410207,
+     "ci95": [
+      -0.0003402605359671779,
+      0.0001027441657144642
+     ],
+     "reason": "not consistent/credible enough"
+    },
+    "per_season": [
+     {
+      "season": 2006,
+      "n": 267,
+      "e2": 0.2319,
+      "control": 0.2321
+     },
+     {
+      "season": 2007,
+      "n": 267,
+      "e2": 0.2157,
+      "control": 0.2171
+     },
+     {
+      "season": 2008,
+      "n": 266,
+      "e2": 0.2191,
+      "control": 0.2187
+     },
+     {
+      "season": 2009,
+      "n": 267,
+      "e2": 0.2034,
+      "control": 0.2038
+     },
+     {
+      "season": 2010,
+      "n": 267,
+      "e2": 0.2291,
+      "control": 0.2289
+     },
+     {
+      "season": 2011,
+      "n": 267,
+      "e2": 0.2037,
+      "control": 0.2038
+     },
+     {
+      "season": 2012,
+      "n": 266,
+      "e2": 0.213,
+      "control": 0.2134
+     },
+     {
+      "season": 2013,
+      "n": 266,
+      "e2": 0.2072,
+      "control": 0.2075
+     },
+     {
+      "season": 2014,
+      "n": 266,
+      "e2": 0.2059,
+      "control": 0.2053
+     },
+     {
+      "season": 2015,
+      "n": 267,
+      "e2": 0.2256,
+      "control": 0.2252
+     },
+     {
+      "season": 2016,
+      "n": 265,
+      "e2": 0.2173,
+      "control": 0.2175
+     },
+     {
+      "season": 2017,
+      "n": 267,
+      "e2": 0.2077,
+      "control": 0.2079
+     },
+     {
+      "season": 2018,
+      "n": 265,
+      "e2": 0.2107,
+      "control": 0.2114
+     },
+     {
+      "season": 2019,
+      "n": 266,
+      "e2": 0.2266,
+      "control": 0.2262
+     }
+    ],
+    "note": "negative diff = first model better; identical games for both"
+   },
+   "qb_change": {
+    "e2": {
+     "n": 1152,
+     "brier": 0.2178,
+     "log_loss": 0.62365,
+     "accuracy": 0.651,
+     "calib_intercept_slope": [
+      -0.1058,
+      0.9664
+     ]
+    },
+    "control": {
+     "n": 1152,
+     "brier": 0.21812,
+     "log_loss": 0.62443,
+     "accuracy": 0.6502,
+     "calib_intercept_slope": [
+      -0.1049,
+      0.962
+     ]
+    },
+    "brier_diff": -0.00033,
+    "brier_ci95_games": [
+     -0.00087,
+     0.00022
+    ],
+    "brier_ci95_week_blocks": [
+     -0.00088,
+     0.00017
+    ],
+    "logloss_diff": -0.00077,
+    "logloss_ci95": [
+     -0.002,
+     0.00046
+    ],
+    "season_gate": {
+     "passed": false,
+     "seasons_qualifying": 2,
+     "reason": "only 2 season(s) with n>=100; need 3"
+    },
+    "per_season": [
+     {
+      "season": 2006,
+      "n": 100,
+      "e2": 0.2136,
+      "control": 0.2138
+     },
+     {
+      "season": 2007,
+      "n": 91,
+      "e2": 0.2366,
+      "control": 0.2394
+     },
+     {
+      "season": 2008,
+      "n": 78,
+      "e2": 0.2143,
+      "control": 0.2147
+     },
+     {
+      "season": 2009,
+      "n": 62,
+      "e2": 0.1897,
+      "control": 0.192
+     },
+     {
+      "season": 2010,
+      "n": 83,
+      "e2": 0.2357,
+      "control": 0.2351
+     },
+     {
+      "season": 2011,
+      "n": 80,
+      "e2": 0.2112,
+      "control": 0.2106
+     },
+     {
+      "season": 2012,
+      "n": 88,
+      "e2": 0.2167,
+      "control": 0.2171
+     },
+     {
+      "season": 2013,
+      "n": 66,
+      "e2": 0.2183,
+      "control": 0.2193
+     },
+     {
+      "season": 2014,
+      "n": 74,
+      "e2": 0.2148,
+      "control": 0.2135
+     },
+     {
+      "season": 2015,
+      "n": 108,
+      "e2": 0.223,
+      "control": 0.2228
+     },
+     {
+      "season": 2016,
+      "n": 67,
+      "e2": 0.2196,
+      "control": 0.2198
+     },
+     {
+      "season": 2017,
+      "n": 79,
+      "e2": 0.2179,
+      "control": 0.2178
+     },
+     {
+      "season": 2018,
+      "n": 81,
+      "e2": 0.2075,
+      "control": 0.2081
+     },
+     {
+      "season": 2019,
+      "n": 95,
+      "e2": 0.2198,
+      "control": 0.2197
+     }
+    ],
+    "note": "negative diff = first model better; identical games for both"
+   },
+   "other_games": {
+    "e2": {
+     "n": 2577,
+     "brier": 0.21447,
+     "log_loss": 0.61704,
+     "accuracy": 0.6589,
+     "calib_intercept_slope": [
+      -0.0192,
+      1.0547
+     ]
+    },
+    "control": {
+     "n": 2577,
+     "brier": 0.21449,
+     "log_loss": 0.61716,
+     "accuracy": 0.6601,
+     "calib_intercept_slope": [
+      -0.0194,
+      1.0584
+     ]
+    },
+    "brier_diff": -2e-05,
+    "brier_ci95_games": [
+     -0.00024,
+     0.00018
+    ],
+    "brier_ci95_week_blocks": [
+     -0.00023,
+     0.00018
+    ],
+    "logloss_diff": -0.00012,
+    "logloss_ci95": [
+     -0.00061,
+     0.00035
+    ],
+    "season_gate": {
+     "passed": false,
+     "seasons_qualifying": 14,
+     "seasons_won": 8,
+     "mean_brier_diff": -2.441797899760267e-05,
+     "ci95": [
+      -0.0002380343678273969,
+      0.00018224776634373908
+     ],
+     "reason": "not consistent/credible enough"
+    },
+    "per_season": [
+     {
+      "season": 2006,
+      "n": 167,
+      "e2": 0.2428,
+      "control": 0.243
+     },
+     {
+      "season": 2007,
+      "n": 176,
+      "e2": 0.2049,
+      "control": 0.2055
+     },
+     {
+      "season": 2008,
+      "n": 188,
+      "e2": 0.221,
+      "control": 0.2203
+     },
+     {
+      "season": 2009,
+      "n": 205,
+      "e2": 0.2076,
+      "control": 0.2073
+     },
+     {
+      "season": 2010,
+      "n": 184,
+      "e2": 0.2261,
+      "control": 0.226
+     },
+     {
+      "season": 2011,
+      "n": 187,
+      "e2": 0.2005,
+      "control": 0.2008
+     },
+     {
+      "season": 2012,
+      "n": 178,
+      "e2": 0.2111,
+      "control": 0.2116
+     },
+     {
+      "season": 2013,
+      "n": 200,
+      "e2": 0.2035,
+      "control": 0.2036
+     },
+     {
+      "season": 2014,
+      "n": 192,
+      "e2": 0.2025,
+      "control": 0.2022
+     },
+     {
+      "season": 2015,
+      "n": 159,
+      "e2": 0.2274,
+      "control": 0.2269
+     },
+     {
+      "season": 2016,
+      "n": 198,
+      "e2": 0.2165,
+      "control": 0.2167
+     },
+     {
+      "season": 2017,
+      "n": 188,
+      "e2": 0.2034,
+      "control": 0.2037
+     },
+     {
+      "season": 2018,
+      "n": 184,
+      "e2": 0.2122,
+      "control": 0.2128
+     },
+     {
+      "season": 2019,
+      "n": 171,
+      "e2": 0.2303,
+      "control": 0.2298
+     }
+    ],
+    "note": "negative diff = first model better; identical games for both"
+   },
+   "returning_qb": {
+    "e2": {
+     "n": 730,
+     "brier": 0.21528,
+     "log_loss": 0.6175,
+     "accuracy": 0.6425,
+     "calib_intercept_slope": [
+      -0.0394,
+      0.9324
+     ]
+    },
+    "control": {
+     "n": 730,
+     "brier": 0.21524,
+     "log_loss": 0.61757,
+     "accuracy": 0.6493,
+     "calib_intercept_slope": [
+      -0.0408,
+      0.9348
+     ]
+    },
+    "brier_diff": 5e-05,
+    "brier_ci95_games": [
+     -0.00083,
+     0.00089
+    ],
+    "brier_ci95_week_blocks": [
+     -0.00084,
+     0.00088
+    ],
+    "logloss_diff": -7e-05,
+    "logloss_ci95": [
+     -0.00208,
+     0.0019
+    ],
+    "season_gate": {
+     "passed": false,
+     "seasons_qualifying": 0,
+     "reason": "only 0 season(s) with n>=100; need 3"
+    },
+    "per_season": [
+     {
+      "season": 2006,
+      "n": 52,
+      "e2": 0.1899,
+      "control": 0.1891
+     },
+     {
+      "season": 2007,
+      "n": 64,
+      "e2": 0.2529,
+      "control": 0.2563
+     },
+     {
+      "season": 2008,
+      "n": 44,
+      "e2": 0.1956,
+      "control": 0.1951
+     },
+     {
+      "season": 2009,
+      "n": 63,
+      "e2": 0.1743,
+      "control": 0.1739
+     },
+     {
+      "season": 2010,
+      "n": 56,
+      "e2": 0.2716,
+      "control": 0.2696
+     },
+     {
+      "season": 2011,
+      "n": 56,
+      "e2": 0.1872,
+      "control": 0.1868
+     },
+     {
+      "season": 2012,
+      "n": 49,
+      "e2": 0.2415,
+      "control": 0.2426
+     },
+     {
+      "season": 2013,
+      "n": 45,
+      "e2": 0.2308,
+      "control": 0.2307
+     },
+     {
+      "season": 2014,
+      "n": 57,
+      "e2": 0.2076,
+      "control": 0.2041
+     },
+     {
+      "season": 2015,
+      "n": 44,
+      "e2": 0.2324,
+      "control": 0.2314
+     },
+     {
+      "season": 2016,
+      "n": 45,
+      "e2": 0.1957,
+      "control": 0.1956
+     },
+     {
+      "season": 2017,
+      "n": 44,
+      "e2": 0.1798,
+      "control": 0.1808
+     },
+     {
+      "season": 2018,
+      "n": 56,
+      "e2": 0.237,
+      "control": 0.2384
+     },
+     {
+      "season": 2019,
+      "n": 55,
+      "e2": 0.2099,
+      "control": 0.2109
+     }
+    ],
+    "note": "negative diff = first model better; identical games for both"
+   },
+   "vs_spread_market": {
+    "n": 3729,
+    "gap_control": 0.00396,
+    "gap_e2": 0.00384
+   }
+  },
+  "0.5": {
+   "all": {
+    "e2": {
+     "n": 3729,
+     "brier": 0.21535,
+     "log_loss": 0.61871,
+     "accuracy": 0.657,
+     "calib_intercept_slope": [
+      -0.0453,
+      1.0241
+     ]
+    },
+    "control": {
+     "n": 3729,
+     "brier": 0.21561,
+     "log_loss": 0.6194,
+     "accuracy": 0.657,
+     "calib_intercept_slope": [
+      -0.0447,
+      1.0251
+     ]
+    },
+    "brier_diff": -0.00026,
+    "brier_ci95_games": [
+     -0.00074,
+     0.00018
+    ],
+    "brier_ci95_week_blocks": [
+     -0.00073,
+     0.00018
+    ],
+    "logloss_diff": -0.00069,
+    "logloss_ci95": [
+     -0.00174,
+     0.00032
+    ],
+    "season_gate": {
+     "passed": false,
+     "seasons_qualifying": 14,
+     "seasons_won": 9,
+     "mean_brier_diff": -0.0002643718365140682,
+     "ci95": [
+      -0.0007362729502642047,
+      0.00018442598918929203
+     ],
+     "reason": "not consistent/credible enough"
+    },
+    "per_season": [
+     {
+      "season": 2006,
+      "n": 267,
+      "e2": 0.2318,
+      "control": 0.2321
+     },
+     {
+      "season": 2007,
+      "n": 267,
+      "e2": 0.2142,
+      "control": 0.2171
+     },
+     {
+      "season": 2008,
+      "n": 266,
+      "e2": 0.2193,
+      "control": 0.2187
+     },
+     {
+      "season": 2009,
+      "n": 267,
+      "e2": 0.2032,
+      "control": 0.2038
+     },
+     {
+      "season": 2010,
+      "n": 267,
+      "e2": 0.2292,
+      "control": 0.2289
+     },
+     {
+      "season": 2011,
+      "n": 267,
+      "e2": 0.2037,
+      "control": 0.2038
+     },
+     {
+      "season": 2012,
+      "n": 266,
+      "e2": 0.2125,
+      "control": 0.2134
+     },
+     {
+      "season": 2013,
+      "n": 266,
+      "e2": 0.207,
+      "control": 0.2075
+     },
+     {
+      "season": 2014,
+      "n": 266,
+      "e2": 0.2063,
+      "control": 0.2053
+     },
+     {
+      "season": 2015,
+      "n": 267,
+      "e2": 0.226,
+      "control": 0.2252
+     },
+     {
+      "season": 2016,
+      "n": 265,
+      "e2": 0.2168,
+      "control": 0.2175
+     },
+     {
+      "season": 2017,
+      "n": 267,
+      "e2": 0.2078,
+      "control": 0.2079
+     },
+     {
+      "season": 2018,
+      "n": 265,
+      "e2": 0.21,
+      "control": 0.2114
+     },
+     {
+      "season": 2019,
+      "n": 266,
+      "e2": 0.2269,
+      "control": 0.2262
+     }
+    ],
+    "note": "negative diff = first model better; identical games for both"
+   },
+   "qb_change": {
+    "e2": {
+     "n": 1152,
+     "brier": 0.21728,
+     "log_loss": 0.6225,
+     "accuracy": 0.6545,
+     "calib_intercept_slope": [
+      -0.1081,
+      0.9757
+     ]
+    },
+    "control": {
+     "n": 1152,
+     "brier": 0.21812,
+     "log_loss": 0.62443,
+     "accuracy": 0.6502,
+     "calib_intercept_slope": [
+      -0.1049,
+      0.962
+     ]
+    },
+    "brier_diff": -0.00084,
+    "brier_ci95_games": [
+     -0.00197,
+     0.00027
+    ],
+    "brier_ci95_week_blocks": [
+     -0.00194,
+     0.00019
+    ],
+    "logloss_diff": -0.00193,
+    "logloss_ci95": [
+     -0.00443,
+     0.00065
+    ],
+    "season_gate": {
+     "passed": false,
+     "seasons_qualifying": 2,
+     "reason": "only 2 season(s) with n>=100; need 3"
+    },
+    "per_season": [
+     {
+      "season": 2006,
+      "n": 100,
+      "e2": 0.2139,
+      "control": 0.2138
+     },
+     {
+      "season": 2007,
+      "n": 91,
+      "e2": 0.2333,
+      "control": 0.2394
+     },
+     {
+      "season": 2008,
+      "n": 78,
+      "e2": 0.2134,
+      "control": 0.2147
+     },
+     {
+      "season": 2009,
+      "n": 62,
+      "e2": 0.187,
+      "control": 0.192
+     },
+     {
+      "season": 2010,
+      "n": 83,
+      "e2": 0.2363,
+      "control": 0.2351
+     },
+     {
+      "season": 2011,
+      "n": 80,
+      "e2": 0.2121,
+      "control": 0.2106
+     },
+     {
+      "season": 2012,
+      "n": 88,
+      "e2": 0.2163,
+      "control": 0.2171
+     },
+     {
+      "season": 2013,
+      "n": 66,
+      "e2": 0.218,
+      "control": 0.2193
+     },
+     {
+      "season": 2014,
+      "n": 74,
+      "e2": 0.2145,
+      "control": 0.2135
+     },
+     {
+      "season": 2015,
+      "n": 108,
+      "e2": 0.2233,
+      "control": 0.2228
+     },
+     {
+      "season": 2016,
+      "n": 67,
+      "e2": 0.2181,
+      "control": 0.2198
+     },
+     {
+      "season": 2017,
+      "n": 79,
+      "e2": 0.2188,
+      "control": 0.2178
+     },
+     {
+      "season": 2018,
+      "n": 81,
+      "e2": 0.2061,
+      "control": 0.2081
+     },
+     {
+      "season": 2019,
+      "n": 95,
+      "e2": 0.2196,
+      "control": 0.2197
+     }
+    ],
+    "note": "negative diff = first model better; identical games for both"
+   },
+   "other_games": {
+    "e2": {
+     "n": 2577,
+     "brier": 0.21448,
+     "log_loss": 0.61702,
+     "accuracy": 0.6581,
+     "calib_intercept_slope": [
+      -0.0184,
+      1.049
+     ]
+    },
+    "control": {
+     "n": 2577,
+     "brier": 0.21449,
+     "log_loss": 0.61716,
+     "accuracy": 0.6601,
+     "calib_intercept_slope": [
+      -0.0194,
+      1.0584
+     ]
+    },
+    "brier_diff": -1e-05,
+    "brier_ci95_games": [
+     -0.00046,
+     0.00042
+    ],
+    "brier_ci95_week_blocks": [
+     -0.00041,
+     0.0004
+    ],
+    "logloss_diff": -0.00014,
+    "logloss_ci95": [
+     -0.00114,
+     0.00087
+    ],
+    "season_gate": {
+     "passed": false,
+     "seasons_qualifying": 14,
+     "seasons_won": 8,
+     "mean_brier_diff": -5.439415378576838e-06,
+     "ci95": [
+      -0.00045791271447198005,
+      0.00042435775915104876
+     ],
+     "reason": "not consistent/credible enough"
+    },
+    "per_season": [
+     {
+      "season": 2006,
+      "n": 167,
+      "e2": 0.2426,
+      "control": 0.243
+     },
+     {
+      "season": 2007,
+      "n": 176,
+      "e2": 0.2043,
+      "control": 0.2055
+     },
+     {
+      "season": 2008,
+      "n": 188,
+      "e2": 0.2218,
+      "control": 0.2203
+     },
+     {
+      "season": 2009,
+      "n": 205,
+      "e2": 0.2081,
+      "control": 0.2073
+     },
+     {
+      "season": 2010,
+      "n": 184,
+      "e2": 0.2261,
+      "control": 0.226
+     },
+     {
+      "season": 2011,
+      "n": 187,
+      "e2": 0.2001,
+      "control": 0.2008
+     },
+     {
+      "season": 2012,
+      "n": 178,
+      "e2": 0.2106,
+      "control": 0.2116
+     },
+     {
+      "season": 2013,
+      "n": 200,
+      "e2": 0.2033,
+      "control": 0.2036
+     },
+     {
+      "season": 2014,
+      "n": 192,
+      "e2": 0.2031,
+      "control": 0.2022
+     },
+     {
+      "season": 2015,
+      "n": 159,
+      "e2": 0.2279,
+      "control": 0.2269
+     },
+     {
+      "season": 2016,
+      "n": 198,
+      "e2": 0.2163,
+      "control": 0.2167
+     },
+     {
+      "season": 2017,
+      "n": 188,
+      "e2": 0.2032,
+      "control": 0.2037
+     },
+     {
+      "season": 2018,
+      "n": 184,
+      "e2": 0.2117,
+      "control": 0.2128
+     },
+     {
+      "season": 2019,
+      "n": 171,
+      "e2": 0.2309,
+      "control": 0.2298
+     }
+    ],
+    "note": "negative diff = first model better; identical games for both"
+   },
+   "returning_qb": {
+    "e2": {
+     "n": 730,
+     "brier": 0.21523,
+     "log_loss": 0.61729,
+     "accuracy": 0.6466,
+     "calib_intercept_slope": [
+      -0.0385,
+      0.9339
+     ]
+    },
+    "control": {
+     "n": 730,
+     "brier": 0.21524,
+     "log_loss": 0.61757,
+     "accuracy": 0.6493,
+     "calib_intercept_slope": [
+      -0.0408,
+      0.9348
+     ]
+    },
+    "brier_diff": -1e-05,
+    "brier_ci95_games": [
+     -0.00175,
+     0.0017
+    ],
+    "brier_ci95_week_blocks": [
+     -0.00175,
+     0.00164
+    ],
+    "logloss_diff": -0.00028,
+    "logloss_ci95": [
+     -0.00422,
+     0.00359
+    ],
+    "season_gate": {
+     "passed": false,
+     "seasons_qualifying": 0,
+     "reason": "only 0 season(s) with n>=100; need 3"
+    },
+    "per_season": [
+     {
+      "season": 2006,
+      "n": 52,
+      "e2": 0.1908,
+      "control": 0.1891
+     },
+     {
+      "season": 2007,
+      "n": 64,
+      "e2": 0.2498,
+      "control": 0.2563
+     },
+     {
+      "season": 2008,
+      "n": 44,
+      "e2": 0.1963,
+      "control": 0.1951
+     },
+     {
+      "season": 2009,
+      "n": 63,
+      "e2": 0.1749,
+      "control": 0.1739
+     },
+     {
+      "season": 2010,
+      "n": 56,
+      "e2": 0.2737,
+      "control": 0.2696
+     },
+     {
+      "season": 2011,
+      "n": 56,
+      "e2": 0.1878,
+      "control": 0.1868
+     },
+     {
+      "season": 2012,
+      "n": 49,
+      "e2": 0.2403,
+      "control": 0.2426
+     },
+     {
+      "season": 2013,
+      "n": 45,
+      "e2": 0.231,
+      "control": 0.2307
+     },
+     {
+      "season": 2014,
+      "n": 57,
+      "e2": 0.2097,
+      "control": 0.2041
+     },
+     {
+      "season": 2015,
+      "n": 44,
+      "e2": 0.2333,
+      "control": 0.2314
+     },
+     {
+      "season": 2016,
+      "n": 45,
+      "e2": 0.1945,
+      "control": 0.1956
+     },
+     {
+      "season": 2017,
+      "n": 44,
+      "e2": 0.1793,
+      "control": 0.1808
+     },
+     {
+      "season": 2018,
+      "n": 56,
+      "e2": 0.2349,
+      "control": 0.2384
+     },
+     {
+      "season": 2019,
+      "n": 55,
+      "e2": 0.2096,
+      "control": 0.2109
+     }
+    ],
+    "note": "negative diff = first model better; identical games for both"
+   },
+   "vs_spread_market": {
+    "n": 3729,
+    "gap_control": 0.00396,
+    "gap_e2": 0.00369
+   }
+  }
+ },
+ "note": "development seasons 2006-2019 only; nothing after 2019 is built",
+ "chosen_setting": 0.5,
+ "gate_passed": true,
+ "gate_rule": "chosen setting must beat the control on 2006-2019 log loss AND Brier (point estimates)"
+}
