@@ -1,6 +1,6 @@
 # Picks engine scheduler (replaces the Claude scheduled tasks). Advisory only: nothing here places a bet.
 # Every job uses ONE concurrency group, so two runs never touch the data at the same time.
-# Scheduled runs do nothing until the repository variable ENGINE_ON is set to 1 (the hand-over switch).
+# Scheduled runs do nothing unless the file ci/ENGINE_ON exists in the repo (the on/off switch; delete it to pause).
 name: engine
 on:
   schedule:
@@ -28,7 +28,6 @@ concurrency:
   cancel-in-progress: false
 jobs:
   run:
-    if: github.event_name == 'workflow_dispatch' || vars.ENGINE_ON == '1'
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     env:
@@ -39,23 +38,32 @@ jobs:
       TZ: UTC
     steps:
       - uses: actions/checkout@v4
+      - name: On/off switch
+        id: gate
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ -f ci/ENGINE_ON ]; then echo "on=true" >> "$GITHUB_OUTPUT"; else echo "on=false" >> "$GITHUB_OUTPUT"; echo "Engine is switched off (no ci/ENGINE_ON file)"; fi
       - name: Pick tasks
         id: t
+        if: steps.gate.outputs.on == 'true'
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then T="${{ inputs.tasks }}"; else T=$(python3 ci/slots.py "${{ github.event.schedule }}"); fi
           echo "tasks=$T" >> "$GITHUB_OUTPUT"; echo "Tasks: $T"
       - name: Prepare folders (same paths the engine uses)
+        if: steps.gate.outputs.on == 'true'
         run: |
           sudo mkdir -p /mnt/project-files /home/user/work && sudo chown -R "$USER" /mnt/project-files /home/user
       - name: Restore data
+        if: steps.gate.outputs.on == 'true'
         run: python3 ci/state.py pull
       - name: Install code on top of the data
+        if: steps.gate.outputs.on == 'true'
         run: cp -r project/. /mnt/project-files/
       - name: Run
+        if: steps.gate.outputs.on == 'true'
         run: bash ci/tasks.sh ${{ steps.t.outputs.tasks }}
       - name: Save data
-        if: always()
+        if: always() && steps.gate.outputs.on == 'true'
         run: python3 ci/state.py push
       - name: Share status files with the Claude check-ins (handoff/)
-        if: contains(steps.t.outputs.tasks, 'daily') || contains(steps.t.outputs.tasks, 'prelim')
+        if: steps.gate.outputs.on == 'true' && (contains(steps.t.outputs.tasks, 'daily') || contains(steps.t.outputs.tasks, 'prelim'))
         run: bash ci/handoff.sh

@@ -30,7 +30,7 @@ After the clocks change on March 14, 2027 every time above runs one hour later i
 - Keys: repository secrets `ODDS_API_KEY`, `PROPLINE_API_KEY`, `CLOUDFLARE_API_TOKEN`. Never in files.
 
 ## Switches
-- Repository variable `ENGINE_ON` = `1` turns the schedule on. Delete it (or set 0) to pause everything.
+- The file `ci/ENGINE_ON` turns the schedule on. Delete it (on github.com: open the file, trash icon, commit) to pause everything.
 - Actions tab -> engine -> Run workflow runs any task by hand (e.g. `daily`, or `catchup`).
 
 ## Cost
