@@ -4,7 +4,7 @@ STANDARD time (Nov-Mar). One table, so every job has exactly one owner and one t
 usage: python3 ci/slots.py "<cron>"   -> prints space-separated task names"""
 import sys
 SLOTS = {
-    "4 12 * * *":               "daily",            # 7:04 AM ET: grade everything + NFL game-day picks/props + site
+    "4 12 * * *":               "daily prelim",     # 7:04 AM ET: grade everything + NFL game-day picks/props + early NBA preliminary picks + site (james: new day shows in the morning)
     "37 13 * * *":              "nba prelim",       # 8:37 AM ET: NBA results/grades + morning preliminary picks
     "52 13 * * *":              "catchup",          # 8:52 AM ET: late NBA results backfill
     "37 22 * * *":              "nba",              # 5:37 PM ET: final NBA picks (1 credit, NBA budget)
