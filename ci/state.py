@@ -44,11 +44,20 @@ def gz_file(path):
 def gh(*a, check=True):
     return subprocess.run(["gh", *a], check=check, capture_output=True, text=True)
 
+SEED = "seed-data"   # a branch holding a fresh copy of the data (used once at hand-over); adopted by the next run, then deleted
+
 def fetch(dest):
     if LOCAL:
         for f in os.listdir(LOCAL) if os.path.isdir(LOCAL) else []: shutil.copy(os.path.join(LOCAL, f), dest)
-    else:
-        gh("release", "download", TAG, "--dir", dest, "--clobber")
+        return
+    if subprocess.run(["git", "fetch", "-q", "--depth", "1", "origin", f"{SEED}:{SEED}"], capture_output=True).returncode == 0:
+        for a in list(BIG) + ["files.tar.gz"]:
+            with open(os.path.join(dest, a), "wb") as f:
+                f.write(subprocess.run(["git", "show", f"{SEED}:{a}"], check=True, capture_output=True).stdout)
+        open(os.path.join(tempfile.gettempdir(), "state_from_seed"), "w").write("1")
+        print("restored from the seed-data branch")
+        return
+    gh("release", "download", TAG, "--dir", dest, "--clobber")
 
 def upload(paths, tag=TAG):
     if LOCAL:
@@ -76,11 +85,16 @@ def build(out):
     return files
 
 def push(seed=False):
+    pulled = os.path.join(tempfile.gettempdir(), "state_pulled.json")
+    if not seed and not os.path.exists(pulled):
+        sys.exit("data was not restored this run, so nothing is saved (protects the saved data)")
+    from_seed = os.path.exists(os.path.join(tempfile.gettempdir(), "state_from_seed"))
     out = tempfile.mkdtemp(); files = build(out)
-    try: before = json.load(open(os.path.join(tempfile.gettempdir(), "state_pulled.json")))
-    except FileNotFoundError: before = {}
+    before = {} if (seed or from_seed) else json.load(open(pulled))
     changed = [os.path.join(out, a) for a, b in files.items() if seed or before.get(a) != hashlib.sha256(b).hexdigest()]
     if changed: upload(changed)
+    if from_seed and not LOCAL:   # seed adopted and saved to the release: drop the branch so later runs use the release
+        subprocess.run(["git", "push", "-q", "origin", "--delete", SEED], check=False)
     day = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d")
     if not LOCAL:   # daily dated backup of both databases + files, keep the newest 7 days
         names = json.loads(gh("release", "view", BTAG, "--json", "assets", check=False).stdout or '{"assets":[]}')["assets"]
