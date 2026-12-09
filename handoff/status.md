@@ -1,6 +1,6 @@
 # Engine status (written by GitHub Actions)
 
-## Daily grading, 2026-12-08 20:56Z
+## Daily grading, 2026-12-09 13:33Z
 
 Advisory only, no bets placed.
 
@@ -8,7 +8,7 @@ No newly graded picks.
 
 ## Season records
 
-- NBA games: 34-23 (60%), model expected 39.6; TOP tier 10-8
+- NBA games: 36-23 (61%), model expected 40.9; TOP tier 11-8
 - NFL games (2026): 18-11 (62%), model expected 19.6
 - NFL props vs line (2026): 180-210-6 (46%), model expected 240.4
 
@@ -19,7 +19,7 @@ No newly graded picks.
 - NBA closing-line value: {"measured_close": 33, "with_pick_price": 26, "advisory_only": true, "mean_clv_prob": -0.0017, "better": 12, "worse": 13, "graded_with_close": 33, "brier_model": 0.2531, "brier_close": 0.2373}
 
 ## NFL win/loss patterns
-### Why we won, why we lost (2026-12-08)
+### Why we won, why we lost (2026-12-09)
 
 Advisory only. 'Went our way' = the model's side won (over/under for props, the lean for games). 'Expected' is what the model's own probabilities predicted after its overall correction. Patterns only count if they survive the checks: enough picks and games, props of one game counted together, and a false-discovery check because many patterns are tested at once.
 
@@ -116,4 +116,4 @@ Shadow learner so far: 4 graded picks (pre-kickoff: 4); Brier current 0.2433 vs 
 
 ## Shadow recalibration
 - nfl: {"nfl_game": {"logged": 29, "warmup": 29, "latest_fit": {"a": 1.0, "b": 0.0, "n_fit": 17}, "n": 0, "promote": false, "reason": "no graded rows past warmup yet"}, "nfl_prop": {"logged": 401, "warmup": 164, "latest_fit": {"a": 0.25, "b": 0.35, "n_fit": 199}, "n": 228, "events": 14, "current": {"brier": 0.2731, "log_loss": 0.7468}, "shadow": {"brier": 0.2507, "log_loss": 0.6949}, "vs_current": {"brier_ci": [-0.0462, -0.001], "log_loss_ci": [-0.1051, -0.0048]}, "line": {"brier": 0.25, "log_loss": 0.6931}, "vs_line": {"brier_ci": [-0.0082, 0.0106], "log_loss_ci": [-0.0162, 0.0218]}, "prospective_n"
-- nba: {"nba_game": {"logged": 57, "warmup": 53, "latest_fit": {"a": 0.25, "b": 0.15, "n_fit": 55}, "n": 4, "events": 4, "current": {"brier": 0.2433, "log_loss": 0.6758}, "shadow": {"brier": 0.2667, "log_loss": 0.7269}, "vs_current": {"brier_ci": [-0.0899, 0.1416], "log_loss_ci": [-0.1967, 0.3116]}, "line": {"brier": 0.2027, "log_loss": 0.591}, "vs_line": {"brier_ci": [-0.0461, 0.1741], "log_loss_ci": [-0.0934, 0.3651]}, "prospective_n": 4, "promote": false, "reason": "keep in shadow: needs >= 200 graded rows computed before kickoff (has 4) and 95% CIs below 0 vs current and line"}, "note": "Shadow o
+- nba: {"nba_game": {"logged": 59, "warmup": 53, "latest_fit": {"a": 0.25, "b": 0.1, "n_fit": 57}, "n": 4, "events": 4, "current": {"brier": 0.2433, "log_loss": 0.6758}, "shadow": {"brier": 0.2667, "log_loss": 0.7269}, "vs_current": {"brier_ci": [-0.0899, 0.1416], "log_loss_ci": [-0.1967, 0.3116]}, "line": {"brier": 0.2027, "log_loss": 0.591}, "vs_line": {"brier_ci": [-0.0461, 0.1741], "log_loss_ci": [-0.0934, 0.3651]}, "prospective_n": 4, "promote": false, "reason": "keep in shadow: needs >= 200 graded rows computed before kickoff (has 4) and 95% CIs below 0 vs current and line"}, "note": "Shadow on
