@@ -1,0 +1,109 @@
+{
+ "date": "2026-12-10",
+ "made_utc": "2026-12-10T13:45:54+00:00",
+ "games": {
+  "2026_14_MIN_NE": {
+   "kickoff": "2026-12-11T01:15:00Z",
+   "auto": [
+    {
+     "player": "Kyle Williams",
+     "team": "NE",
+     "stat": "receiving_yards",
+     "side": "over",
+     "line": "1.5",
+     "book": "prizepicks"
+    },
+    {
+     "player": "Tai Felton",
+     "team": "MIN",
+     "stat": "receiving_yards",
+     "side": "over",
+     "line": "9.5",
+     "book": "prizepicks"
+    }
+   ],
+   "options": [
+    {
+     "player": "Kyle Williams",
+     "team": "NE",
+     "stat": "receiving_yards",
+     "side": "over",
+     "line": "1.5",
+     "book": "prizepicks",
+     "p_side": "0.857",
+     "projection": "9.9"
+    },
+    {
+     "player": "Eli Raridon",
+     "team": "NE",
+     "stat": "receiving_yards",
+     "side": "over",
+     "line": "18.5",
+     "book": "prizepicks",
+     "p_side": "0.657",
+     "projection": "28.0"
+    },
+    {
+     "player": "Romeo Doubs",
+     "team": "NE",
+     "stat": "receiving_yards",
+     "side": "over",
+     "line": "21.5",
+     "book": "prizepicks",
+     "p_side": "0.643",
+     "projection": "31.3"
+    },
+    {
+     "player": "Hunter Henry",
+     "team": "NE",
+     "stat": "receiving_yards",
+     "side": "over",
+     "line": "20.5",
+     "book": "underdog",
+     "p_side": "0.632",
+     "projection": "28.5"
+    },
+    {
+     "player": "DeMario Douglas",
+     "team": "NE",
+     "stat": "receiving_yards",
+     "side": "over",
+     "line": "24.5",
+     "book": "underdog",
+     "p_side": "0.62",
+     "projection": "33.3"
+    },
+    {
+     "player": "Tai Felton",
+     "team": "MIN",
+     "stat": "receiving_yards",
+     "side": "over",
+     "line": "9.5",
+     "book": "prizepicks",
+     "p_side": "0.617",
+     "projection": "13.0"
+    },
+    {
+     "player": "Corey Kiner",
+     "team": "NE",
+     "stat": "rushing_yards",
+     "side": "over",
+     "line": "19.5",
+     "book": "prizepicks",
+     "p_side": "0.617",
+     "projection": "25.4"
+    },
+    {
+     "player": "Mack Hollins",
+     "team": "NE",
+     "stat": "receptions",
+     "side": "over",
+     "line": "3.0",
+     "book": "prizepicks",
+     "p_side": "0.587",
+     "projection": "3.5"
+    }
+   ]
+  }
+ }
+}
