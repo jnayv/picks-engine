@@ -1,6 +1,6 @@
 # Engine status (written by GitHub Actions)
 
-## Daily grading, 2026-12-10 13:46Z
+## Daily grading, 2026-12-10 15:23Z
 
 Advisory only, no bets placed.
 
@@ -81,13 +81,13 @@ Most confident losses in the last 7 days:
 
 
 ## NBA win/loss patterns
-### Why we won, why we lost (2026-12-09)
+### Why we won, why we lost (2026-12-10)
 
 Advisory only. 'Went our way' = the model's side won (over/under for props, the lean for games). 'Expected' is what the model's own probabilities predicted after its overall correction. Patterns only count if they survive the checks: enough picks and games, props of one game counted together, and a false-discovery check because many patterns are tested at once.
 
 ## NBA games
 - All graded: model side won 36/59 (61%); the model claimed 69% on average.
-- Last 7 days: 13/20 (65%), claimed 71%.
+- Last 7 days: 7/9 (78%), claimed 68%.
 - Overall correction learned so far: keep 30% of the model's opinion, lean shift +0.00 (positive = toward home).
 
 Patterns (biggest differences first):
@@ -102,9 +102,6 @@ Patterns (biggest differences first):
 - No pattern holds up yet, so nothing is being adjusted. That is the honest result at this sample size.
 
 Most confident losses in the last 7 days:
-- BKN @ OKC: lean home at 91%; tags lean_venue=home team, conf=70%+, lean_role=favourite, mkt_gap=5-10 pts, b2b=none, tier=TOP
-- IND @ ATL: lean home at 78%; tags lean_venue=home team, conf=70%+, lean_role=favourite, mkt_gap=10+ pts, b2b=yes, tier=AGREE
-- NY @ MIL: lean away at 76%; tags lean_venue=away team, conf=70%+, lean_role=favourite, mkt_gap=within 5 pts, b2b=yes, tier=TOP
 - MEM @ POR: lean home at 69%; tags lean_venue=home team, conf=60-70%, lean_role=favourite, mkt_gap=5-10 pts, b2b=none, tier=AGREE
 - BOS @ DET: lean home at 54%; tags lean_venue=home team, conf=50-60%, lean_role=underdog, mkt_gap=10+ pts, b2b=none, tier=SPLIT
 
@@ -116,4 +113,4 @@ Shadow learner so far: 6 graded picks (pre-kickoff: 6); Brier current 0.2082 vs 
 
 ## Shadow recalibration
 - nfl: {"nfl_game": {"logged": 30, "warmup": 30, "latest_fit": {"a": 1.0, "b": 0.0, "n_fit": 29}, "n": 0, "promote": false, "reason": "no graded rows past warmup yet"}, "nfl_prop": {"logged": 418, "warmup": 164, "latest_fit": {"a": 0.1, "b": 0.25, "n_fit": 392}, "n": 228, "events": 14, "current": {"brier": 0.2731, "log_loss": 0.7468}, "shadow": {"brier": 0.2507, "log_loss": 0.6949}, "vs_current": {"brier_ci": [-0.0462, -0.001], "log_loss_ci": [-0.1051, -0.0048]}, "line": {"brier": 0.25, "log_loss": 0.6931}, "vs_line": {"brier_ci": [-0.0082, 0.0106], "log_loss_ci": [-0.0162, 0.0218]}, "prospective_n":
-- nba: {"nba_game": {"logged": 59, "warmup": 53, "latest_fit": {"a": 0.25, "b": 0.1, "n_fit": 57}, "n": 6, "events": 6, "current": {"brier": 0.2082, "log_loss": 0.6043}, "shadow": {"brier": 0.258, "log_loss": 0.7094}, "vs_current": {"brier_ci": [-0.033, 0.1257], "log_loss_ci": [-0.0744, 0.2736]}, "line": {"brier": 0.1655, "log_loss": 0.5121}, "vs_line": {"brier_ci": [0.0099, 0.166], "log_loss_ci": [0.0244, 0.3527]}, "prospective_n": 6, "promote": false, "reason": "keep in shadow: needs >= 200 graded rows computed before kickoff (has 6) and 95% CIs below 0 vs current and line"}, "note": "Shadow only: 
+- nba: {"nba_game": {"logged": 65, "warmup": 53, "latest_fit": {"a": 0.3, "b": 0.0, "n_fit": 59}, "n": 6, "events": 6, "current": {"brier": 0.2082, "log_loss": 0.6043}, "shadow": {"brier": 0.258, "log_loss": 0.7094}, "vs_current": {"brier_ci": [-0.033, 0.1257], "log_loss_ci": [-0.0744, 0.2736]}, "line": {"brier": 0.1655, "log_loss": 0.5121}, "vs_line": {"brier_ci": [0.0099, 0.166], "log_loss_ci": [0.0244, 0.3527]}, "prospective_n": 6, "promote": false, "reason": "keep in shadow: needs >= 200 graded rows computed before kickoff (has 6) and 95% CIs below 0 vs current and line"}, "note": "Shadow only: n
