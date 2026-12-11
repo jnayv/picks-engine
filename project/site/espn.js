@@ -92,7 +92,13 @@ const PICKRE = /^(.*?)\s(over|under)\s([\d.]+)\s(.*)$/i;
 
 // Build live.json from picks + ESPN scoreboards. base = the current KV live.json (props, hist carried over).
 export async function buildLive(picks, base, fetchJson, now = Date.now()) {
-  const day = sportsDay(now), ymd = day.replace(/-/g, "");
+  // 2026-12-11: until today's picks are posted, keep last night's slate (finals + box scores = unofficial results on the site)
+  let day = sportsDay(now);
+  if (!picks.some(p => p.date === day && KINDS.includes(p.kind) && ESPN[p.sport])) {
+    const y = sportsDay(now - 24 * 3600e3);
+    if (picks.some(p => p.date === y && KINDS.includes(p.kind) && ESPN[p.sport])) day = y;
+  }
+  const ymd = day.replace(/-/g, "");
   const mine = picks.filter(p => p.date === day && KINDS.includes(p.kind) && ESPN[p.sport]);
   const prev = {};
   for (const g of (base && base.games) || []) prev[g.sport + "|" + g.matchup + "|" + (g.picks || []).join(",")] = g;

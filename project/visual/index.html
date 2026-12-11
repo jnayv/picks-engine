@@ -696,6 +696,9 @@ const srcOf=d=>kindOf(d)==="research"?"RES":d.sport==="NFL"?"NFL":d.sport==="NBA
 const cOf=s=>({NBA:"#e8b77a",NFL:"#9db4ff",RES:"#c9b8ff",MKT:"#ffffff"})[s];
 const pastFinal=d=>{if(!d.date)return false;const et=new Date(new Date().toLocaleString("en-US",{timeZone:"America/New_York"}));const td=et.getFullYear()+"-"+String(et.getMonth()+1).padStart(2,"0")+"-"+String(et.getDate()).padStart(2,"0");return d.date<td||(d.date===td&&et.getHours()*60+et.getMinutes()>=17*60+45)};
 const upg=d=>d.changed&&d.prelim&&d.prelim.pick===d.pick;
+let BOARD_DAY=null;
+/* 2026-12-11: the morning run can land late (GitHub queues it), so the last slate stays up until a run has happened today */
+const ranToday=()=>{const m=/(\d{4}-\d{2}-\d{2})/.exec(($("upd")||{}).textContent||"");return !!m&&m[1]===todayET()};
 function status(d){const b=d.prelim_only?(pastFinal(d)?`<span class="pbad" title="Morning model-only pick. The 5:37 PM final run did not confirm it (no market edge), so treat it as lower confidence.">MORNING ONLY</span>`:`<span class="pbad" title="Model-only morning pick. Final pick with market odds posts at 5:37 PM ET.">PRELIM</span>`):d.changed?(upg(d)?`<span class="pbad up" title="Same side as the morning pick; the final run raised its tier after checking the market.">UPGRADED</span>`:`<span class="pbad chg" title="The final pick differs from the morning preliminary pick.">CHANGED</span>`):"";return b?`<span style="display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px">${b}${status0(d)}</span>`:status0(d)}
 function status0(d){
   if(d.res==="W")return `<span class="st W">✓ hit${d.final?" · "+esc(d.final):""}</span>`;
@@ -747,8 +750,9 @@ function board(){
   if(!list.length){const up=D().filter(d=>d.res==="P"&&d.date>t).map(d=>d.date).sort();if(up.length){day=up[0];list=D().filter(d=>d.date===day)}}
   /* james 2026-12-08: after the morning run the board belongs to today; old slates live in Recap. Fall back to the last slate only before 7:30 AM ET when nothing is posted yet. */
   const allToday=data.filter(d=>keep(d)&&d.date===t),hm=(()=>{const x=new Date(new Date().toLocaleString("en-US",{timeZone:"America/New_York"}));return x.getHours()*60+x.getMinutes()})();
-  if(!list.length&&!allToday.length&&hm<450){const past=D().filter(d=>d.date<t).map(d=>d.date).sort();day=past[past.length-1];list=D().filter(d=>d.date===day)}
+  if(!list.length&&!allToday.length&&(hm<450||!ranToday())){const past=D().filter(d=>d.date<t).map(d=>d.date).sort();day=past[past.length-1];list=D().filter(d=>d.date===day)}
   const emptyMsg=SP!=="All"&&allToday.length?`No ${esc(SP)} picks today. Today's full slate has ${allToday.length} pick${allToday.length===1?"":"s"}: tap ALL to see ${allToday.length===1?"it":"them"}.`:"No picks for today yet. NBA preliminary picks post around 7:10 AM ET and finals at 5:37 PM; NFL picks post the morning of each NFL game day. Past results are in Recap.";
+  BOARD_DAY=day&&day<t?day:null;
   const lbl=day?new Date(day+"T12:00:00").toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"}):"";
   const games=list.filter(d=>kindOf(d)==="game"),res=list.filter(d=>kindOf(d)==="research"),props=list.filter(d=>kindOf(d)==="prop");
   const top=[...games].sort((a,b)=>score(a)-score(b)).slice(0,3),bp=res[0];
@@ -1197,11 +1201,14 @@ function ring(){const set=settled(),w=set.filter(d=>d.res==="W").length,l=set.le
   <div class="rleg"><div><b class="g m">${w}</b><span class="lab">hits</span></div><div><b class="r m">${l}</b><span class="lab">misses</span></div><div><b class="b m">${open}</b><span class="lab">open</span></div></div></div>`}
 function panels(){try{teams()}catch(e){console.error(e)}kpis();ring();field();chart();meters();try{heat();galaxy()}catch(e){console.error(e)}}
 function lastNight(){const el=$("lastnight");if(!el)return;const t=todayET();
-  const days=[...new Set(D().filter(d=>d.date<t&&(d.res==="W"||d.res==="L")).map(d=>d.date))].sort();const day=days[days.length-1];
-  if(!day){el.hidden=true;return}el.hidden=false;
+  const days=[...new Set(D().filter(d=>d.date<t&&!d.prelim_only).map(d=>d.date))].sort();const day=days[days.length-1];
+  if(!day||day===BOARD_DAY){el.hidden=true;return}el.hidden=false;
   const list=D().filter(d=>d.date===day&&!d.prelim_only);
   const push=d=>{if(d.res==="X")return true;if(d.res!=="P")return false;const m=/actual\s+(-?[\d.]+)/.exec(d.final||""),l=/\s(\d+(?:\.\d+)?)\s/.exec(d.pick||"");return !!(m&&l&&+m[1]===+l[1])};
   const st=d=>d.res==="W"?"W":d.res==="L"?"L":push(d)?"X":"P";
+  /* unofficial result from the live feed (final score / final box score) until the official grade lands */
+  const pv=d=>{if(!LIVE)return null;if(kindOf(d)==="game"&&d.team){const g=(LIVE.games||[]).find(g=>Array.isArray(g.picks)&&g.picks.includes(d.id));if(!g||!/final|post/i.test(String(g.status||""))||g.home_score==null||g.away_score==null)return null;const me=d.team.split(" ")[0],a=me===g.home?g.home_score:g.away_score,b=me===g.home?g.away_score:g.home_score;return a>b?"W":"L"}
+    const q=(LIVE.props||[]).find(p=>p.pick===d.id);if(!q||q.status!=="final"||q.current==null||q.current===q.line)return null;return (q.side==="over")===(q.current>q.line)?"W":"L"};
   const rec=a=>{const w=a.filter(d=>st(d)==="W").length,l=a.filter(d=>st(d)==="L").length,x=a.filter(d=>st(d)==="X").length,p=a.filter(d=>st(d)==="P").length;return {w,l,x,p,n:a.length}};
   const G=list.filter(d=>kindOf(d)==="game"),R=list.filter(d=>kindOf(d)==="research"),PR=list.filter(d=>kindOf(d)==="prop");
   const cats=[["NBA games",G.filter(d=>d.sport==="NBA")],["NFL games",G.filter(d=>d.sport==="NFL")],["Best props",R],["Model props",PR]].filter(c=>c[1].length);
@@ -1210,8 +1217,8 @@ function lastNight(){const el=$("lastnight");if(!el)return;const t=todayET();
   const lbl=(day===yd?"Last night":new Date(day+"T12:00:00").toLocaleDateString("en-US",{weekday:"long"}))+" · "+new Date(day+"T12:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric"});
   const pill=([k,a])=>{const r=rec(a);return `<div class="lnp"><span>${esc(k)}</span><b><span class="g">${r.w}</span>–<span class="r">${r.l}</span>${r.x?`<span class="d">–${r.x}</span>`:""}</b>${r.p?`<em>${r.p} grading</em>`:""}</div>`};
   const why=d=>d.sport==="NBA"?"awaiting final":"awaiting stats";
-  const row=d=>{const s=st(d),res=s==="W"?"✓ HIT":s==="L"?"✕ MISS":s==="X"?"PUSH":"GRADING";
-    const out=d.final?esc(d.final):s==="P"?why(d):"";
+  const row=d=>{const s0=st(d),u=s0==="P"?pv(d):null,s=u||s0,res=u?(u==="W"?"✓ WON*":"✕ LOST*"):s==="W"?"✓ HIT":s==="L"?"✕ MISS":s==="X"?"PUSH":"GRADING";
+    const out=d.final?esc(d.final):u?"unofficial · official grade this morning":s==="P"?why(d):"";
     return `<button class="lnr ${s}" data-pid="${esc(d.id)}" style="--tc:${tcol(d)||"transparent"}"><span class="lres">${res}</span><span class="tag ${esc(srcOf(d))}">${esc(d.sport||"")}</span><span class="lpk"><b>${logo(d,"xs")}${esc(d.pick)}</b><small>${esc(d.matchup||"")}</small></span><span class="lout">${out}</span><span class="lpr">${d.prob!=null?fp(d.prob):""}</span></button>`};
   const ord=a=>[...a].sort((x,y)=>({W:0,L:1,X:2,P:3}[st(x)])-({W:0,L:1,X:2,P:3}[st(y)]));
   const chips=cats.map(([k,a])=>{const r=rec(a);return `<span class="lnk">${esc(k)} <b><span class="g">${r.w}</span>-<span class="r">${r.l}</span>${r.x?`-${r.x}`:""}</b>${r.p?` <em>${r.p} pending</em>`:""}</span>`}).join("");
@@ -1221,7 +1228,7 @@ function lastNight(){const el=$("lastnight");if(!el)return;const t=todayET();
   ${PR.length?`<details class="lnd"><summary>Model props (${PR.length})</summary><div class="lnl">${ord(PR).map(row).join("")}</div></details>`:""}
   <a class="more" href="#recap">Full recap ›</a></div>`;
   el.ontoggle=()=>{try{localStorage.setItem("pe-ln-open",el.open?"1":"0")}catch(e){}}}
-function all(){try{toasts()}catch(e){}if(location.hash==="#recap")setTimeout(()=>{try{recap()}catch(e){}},0);try{countdown()}catch(e){}try{lastNight()}catch(e){}board();panels();rows();save();try{slip()}catch(e){}try{if(LIVE)renderLive()}catch(e){}}
+function all(){try{toasts()}catch(e){}if(location.hash==="#recap")setTimeout(()=>{try{recap()}catch(e){}},0);try{countdown()}catch(e){}board();try{lastNight()}catch(e){}panels();rows();save();try{slip()}catch(e){}try{if(LIVE)renderLive()}catch(e){}}
 const flash=t=>{$("msg").textContent=t;setTimeout(()=>$("msg").textContent="",2500)};
 $("seg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;kind=b.dataset.k;$("seg").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));panels()});
 $("rows").addEventListener("change",e=>{const t=e.target.closest("input.mini");if(!t)return;snap();const d=data[+t.dataset.i];d[t.dataset.f]=+t.value||null;all()});

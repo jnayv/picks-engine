@@ -4,6 +4,7 @@
 name: engine
 on:
   schedule:
+    - cron: "4 10 * * *"
     - cron: "4 12 * * *"
     - cron: "37 13 * * *"
     - cron: "52 13 * * *"
