@@ -4,7 +4,9 @@ STANDARD time (Nov-Mar). One table, so every job has exactly one owner and one t
 usage: python3 ci/slots.py "<cron>"   -> prints space-separated task names"""
 import sys
 SLOTS = {
-    "4 12 * * *":               "daily prelim",     # 7:04 AM ET: grade everything + NFL game-day picks/props + early NBA preliminary picks + site (james: new day shows in the morning)
+    # 2026-12-11: GitHub starts scheduled runs 1-2 h late, so the morning run is queued at 5:04 AM ET to land by ~7 AM; 7:04 is a safety catch-up
+    "4 10 * * *":               "daily prelim",     # 5:04 AM ET: grade everything + NFL game-day picks/props + early NBA preliminary picks + site (james: new day shows in the morning)
+    "4 12 * * *":               "catchup",          # 7:04 AM ET: safety catch-up (grades anything still open, refreshes the site)
     "37 13 * * *":              "nba prelim",       # 8:37 AM ET: NBA results/grades + morning preliminary picks
     "52 13 * * *":              "catchup",          # 8:52 AM ET: late NBA results backfill
     "37 22 * * *":              "nba",              # 5:37 PM ET: final NBA picks (1 credit, NBA budget)
