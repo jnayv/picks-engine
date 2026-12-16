@@ -38,3 +38,20 @@ class SharpCheck(unittest.TestCase):
         r = {x["player"]: x for x in csv.DictReader(open(out))}
         self.assertEqual(r["U"]["final_lean"], "none (unders paused)"); self.assertEqual(r["U"]["shadow_under"], "blocked")
         self.assertEqual(r["O"]["final_lean"], "over"); self.assertEqual(r["O"]["shadow_under"], "")
+
+    def test_honest_odds_column(self):
+        import json
+        d = tempfile.mkdtemp(); inp = os.path.join(d, "in.csv"); out = os.path.join(d, "out.csv")
+        with open(inp, "w", newline="") as f:
+            w = csv.writer(f); w.writerow(["game_id", "player", "stat", "line", "p_over"])
+            w.writerow(["g", "O", "receiving_yards", "50.5", "0.8"])
+        SC.annotate(os.path.join(d, "none.db"), inp, out, recalib_dir=d)          # no fit file -> blank
+        self.assertEqual(next(csv.DictReader(open(out)))["p_over_honest"], "")
+        json.dump({"report": {"nfl_prop": {"latest_fit": {"a": 0.2, "b": 0.25, "n_fit": 150}}}}, open(os.path.join(d, "recalib_20261201T0000Z.json"), "w"))
+        SC.annotate(os.path.join(d, "none.db"), inp, out, recalib_dir=d)          # fit too small -> blank
+        self.assertEqual(next(csv.DictReader(open(out)))["p_over_honest"], "")
+        json.dump({"report": {"nfl_prop": {"latest_fit": {"a": 0.2, "b": 0.25, "n_fit": 621}}}}, open(os.path.join(d, "recalib_20261215T0000Z.json"), "w"))
+        SC.annotate(os.path.join(d, "none.db"), inp, out, recalib_dir=d)
+        ph = float(next(csv.DictReader(open(out)))["p_over_honest"])
+        self.assertAlmostEqual(ph, SC.apply_fit((0.2, 0.25), 0.8), places=4)
+        self.assertTrue(0.5 < ph < 0.8)                                            # pulled toward 50%

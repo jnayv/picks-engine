@@ -9,6 +9,9 @@ P=/mnt/project-files; R=$(cd "$(dirname "$0")/.." && pwd); H=$R/handoff; mkdir -
   echo; echo "## Running tests and CLV"; python3 -c "
 import json;d=json.load(open('$P/visual/picks.json')).get('report',{})
 print('\n'.join('- '+t for t in d.get('tests',[])))" 2>/dev/null
+  f=$(ls -t $P/cloud_nfl_2026/runs/sharp_plus_*.json 2>/dev/null | head -1); [ -n "$f" ] && python3 -c "
+import json;d=json.load(open('$f'))
+print('- Sharp + our signals (A): %s graded legs, %s graded with fitted weights (decision at 300); latest weights %s' % (d.get('graded'), d.get('graded_with_weights'), list(d.get('weights_by_week',{}).items())[-1:]))" 2>/dev/null
   for s in nfl nba; do echo; echo "## ${s^^} win/loss patterns"; sed 's/^# /### /' $P/cloud_${s}_2026/why_latest.md 2>/dev/null | head -60; done
   echo; python3 $R/ci/shadow_unders.py $P/cloud_nfl_2026 2>/dev/null
   echo; echo "## Shadow recalibration"; for s in nfl nba; do f=$(ls -t $P/cloud_${s}_2026/runs/recalib_*.json 2>/dev/null | head -1); [ -n "$f" ] && python3 -c "

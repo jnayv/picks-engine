@@ -36,7 +36,7 @@ if [ $OK = 1 ] && [ "${GD:-0}" -gt 0 ]; then
       && echo "SHARP COMPARE: $S/runs/sharp_compare_$T.csv" || echo "sharp compare FAILED or no data; picks unaffected"
     # james 2026-12-03: an UNDER lean stands only if Pinnacle's no-vig price also favours the under (sharp_check.py)
     AD=$(ls -td $S/runs/20*_*/ 2>/dev/null | head -1); if [ -n "$AD" ] && [ -f $AD/props_gated.csv ]; then
-      python3 /mnt/project-files/sportsengine-v2/sharp_check.py annotate --sharp-db $SL --in $AD/props_gated.csv --out $AD/props_checked.csv \
+      python3 /mnt/project-files/sportsengine-v2/sharp_check.py annotate --sharp-db $SL --in $AD/props_gated.csv --out $AD/props_checked.csv --recalib-dir $S/runs \
         && echo "UNDER CHECK: $AD/props_checked.csv (use final_lean)" || echo "under check FAILED"; fi
   else echo "PropLine capture FAILED; picks unaffected"; fi
   # 2026-12-08 (james: no reliance on Claude): AUTO_RESEARCH=1 logs the research pick + runner-up per game by rule

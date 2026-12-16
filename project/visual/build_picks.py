@@ -75,6 +75,20 @@ try:
             picks.append(d); byid[pid] = d
 except Exception as e: print("prelim skipped:", e, file=sys.stderr)
 
+# 2026-12-16 james chose "Honest odds + site badge": a prop shows p_over_honest (walk-forward recalibration written by
+# sharp_check.py) for its side when the run has it; the raw model number stays in prob_raw. Leans are unchanged.
+HONEST = {}
+for f in sorted(glob.glob(f"{P}/cloud_nfl_2026/runs/20*/props_checked.csv")):
+    for r in csv.DictReader(open(f)):
+        if r.get("final_lean") not in ("over", "under") or not r.get("p_over_honest"): continue
+        ov = r["final_lean"] == "over"; ph, po = float(r["p_over_honest"]), float(r["p_over"])
+        HONEST[f"{r['player']} {r['final_lean']} {fl(r['line'])} {r['stat'].replace('_',' ')}"] = (
+            pct(ph if ov else 1 - ph), pct(po if ov else 1 - po))
+def honest(d):
+    m = re.match(r"^(.*?)\s(over|under)\s([\d.]+)\s(.*)$", d["pick"])
+    k = f"{m.group(1)} {m.group(2)} {fl(m.group(3))} {m.group(4)}" if m else d["pick"]
+    if k in HONEST: d.update(prob=HONEST[k][0], prob_raw=HONEST[k][1], honest=True)
+    return d
 # NFL model props: graded rows from daily reports, pending from newest props_checked
 seen = set(); NFL0 = ro(f"{P}/cloud_nfl_2026/engine.db")
 for f in sorted(glob.glob(f"{P}/daily_grading/reports/grade_*.csv")):
@@ -87,6 +101,7 @@ for f in sorted(glob.glob(f"{P}/daily_grading/reports/grade_*.csv")):
                           pick=r["pick"], matchup=r["matchup"], prob=pct(r["p_model"]), market=pct(r["p_market"]), tier=r["tier"],
                           res=r["result"] if r["result"] in ("W", "L") else "P", final=f"actual {r['actual']}" if r["actual"] else "",
                           mult=None, stake=None, src="engine"))
+        honest(picks[-1])
         res0 = r["result"]
         mm = re.match(r"^(.*?)\s(over|under)\s([\d.]+)\s(.*)$", r["pick"])
         if mm and NFL0:   # 2026-12-08: the engine's current result wins over the day-of report (corrections flow through)
@@ -128,6 +143,7 @@ if runs:
         picks.append(dict(id="PR-" + hid((st, txt)), date=etdate(st), start=st, sport="NFL", kind="prop", pick=txt,
                           matchup=r["game_id"].split("_", 2)[-1].replace("_", " @ "), prob=pct(prob), market=None, tier=r["tier"],
                           res=res, final=final, mult=None, stake=None, src="engine", **extra))
+        honest(picks[-1])
         if raw != txt: picks[-1]["aka"] = ["PR-" + hid((st, raw))]
 
 # research picks (hand-style, news-reviewed)
