@@ -1,77 +1,97 @@
 {
- "date": "2026-12-14",
- "made_utc": "2026-12-14T11:51:26+00:00",
+ "date": "2026-12-17",
+ "made_utc": "2026-12-17T10:39:12+00:00",
  "games": {
-  "2026_14_PIT_JAX": {
-   "kickoff": "2026-12-15T01:15:00Z",
+  "2026_15_SF_LAC": {
+   "kickoff": "2026-12-18T01:15:00Z",
    "auto": [
     {
-     "player": "Michael Pittman Jr.",
-     "team": "PIT",
+     "player": "Oronde Gadsden II",
+     "team": "LAC",
      "stat": "receiving_yards",
      "side": "over",
-     "line": "12.5",
+     "line": "5.5",
      "book": "prizepicks"
     },
     {
-     "player": "Trevor Lawrence",
-     "team": "JAX",
-     "stat": "passing_yards",
+     "player": "Keenan Allen",
+     "team": "SF",
+     "stat": "receptions",
      "side": "over",
-     "line": "228.5",
-     "book": "underdog"
+     "line": "3.0",
+     "book": "prizepicks"
     }
    ],
    "options": [
     {
-     "player": "Michael Pittman Jr.",
-     "team": "PIT",
+     "player": "Oronde Gadsden II",
+     "team": "LAC",
      "stat": "receiving_yards",
      "side": "over",
-     "line": "12.5",
+     "line": "5.5",
      "book": "prizepicks",
-     "p_side": "0.728",
-     "projection": "24.7"
+     "p_side": "0.765",
+     "projection": "13.3"
     },
     {
-     "player": "Darnell Washington",
-     "team": "PIT",
+     "player": "Keaton Mitchell",
+     "team": "LAC",
+     "stat": "rushing_yards",
+     "side": "over",
+     "line": "6.5",
+     "book": "prizepicks",
+     "p_side": "0.693",
+     "projection": "10.6"
+    },
+    {
+     "player": "Keenan Allen",
+     "team": "SF",
+     "stat": "receptions",
+     "side": "over",
+     "line": "3.0",
+     "book": "prizepicks",
+     "p_side": "0.646",
+     "projection": "3.9"
+    },
+    {
+     "player": "Keaton Mitchell",
+     "team": "LAC",
      "stat": "receiving_yards",
      "side": "over",
-     "line": "12.5",
+     "line": "3.5",
      "book": "prizepicks",
-     "p_side": "0.701",
-     "projection": "22.2"
+     "p_side": "0.631",
+     "projection": "5.7"
     },
     {
-     "player": "Germie Bernard",
-     "team": "PIT",
+     "player": "Charlie Kolar",
+     "team": "LAC",
      "stat": "receiving_yards",
      "side": "over",
-     "line": "19.5",
+     "line": "8.5",
      "book": "prizepicks",
-     "p_side": "0.637",
-     "projection": "27.9"
+     "p_side": "0.566",
+     "projection": "10.0"
     },
     {
-     "player": "Trevor Lawrence",
-     "team": "JAX",
-     "stat": "passing_yards",
+     "player": "Kaelon Black",
+     "team": "SF",
+     "stat": "rushing_yards",
      "side": "over",
-     "line": "228.5",
-     "book": "underdog",
-     "p_side": "0.636",
-     "projection": "257.5"
+     "line": "29.5",
+     "book": "prizepicks",
+     "p_side": "0.514",
+     "projection": "30.4"
     },
     {
-     "player": "Brian Thomas Jr",
-     "team": "JAX",
+     "player": "Keenan Allen",
+     "team": "SF",
      "stat": "receiving_yards",
      "side": "over",
-     "line": "15.5",
+     "line": "35.5",
      "book": "prizepicks",
-     "p_side": "0.532",
-     "projection": "16.8"
+     "p_side": "0.512",
+     "projection": "36.4"
     }
    ]
   }
