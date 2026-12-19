@@ -1,97 +1,172 @@
 {
- "date": "2026-12-17",
- "made_utc": "2026-12-17T10:39:12+00:00",
+ "date": "2026-12-19",
+ "made_utc": "2026-12-19T10:27:34+00:00",
  "games": {
-  "2026_15_SF_LAC": {
-   "kickoff": "2026-12-18T01:15:00Z",
+  "2026_15_SEA_PHI": {
+   "kickoff": "2026-12-19T22:00:00Z",
    "auto": [
     {
-     "player": "Oronde Gadsden II",
-     "team": "LAC",
-     "stat": "receiving_yards",
+     "player": "Tank Bigsby",
+     "team": "PHI",
+     "stat": "rushing_yards",
      "side": "over",
-     "line": "5.5",
+     "line": "7.5",
      "book": "prizepicks"
     },
     {
-     "player": "Keenan Allen",
-     "team": "SF",
+     "player": "Tory Horton",
+     "team": "SEA",
      "stat": "receptions",
      "side": "over",
-     "line": "3.0",
+     "line": "0.5",
      "book": "prizepicks"
     }
    ],
    "options": [
     {
-     "player": "Oronde Gadsden II",
-     "team": "LAC",
+     "player": "Tank Bigsby",
+     "team": "PHI",
+     "stat": "rushing_yards",
+     "side": "over",
+     "line": "7.5",
+     "book": "prizepicks",
+     "p_side": "0.811",
+     "projection": "18.9"
+    },
+    {
+     "player": "Zach Ertz",
+     "team": "PHI",
+     "stat": "receptions",
+     "side": "over",
+     "line": "1.5",
+     "book": "prizepicks",
+     "p_side": "0.767",
+     "projection": "2.6"
+    },
+    {
+     "player": "Tory Horton",
+     "team": "SEA",
+     "stat": "receptions",
+     "side": "over",
+     "line": "0.5",
+     "book": "prizepicks",
+     "p_side": "0.761",
+     "projection": "1.2"
+    },
+    {
+     "player": "Zach Ertz",
+     "team": "PHI",
+     "stat": "receiving_yards",
+     "side": "over",
+     "line": "9.5",
+     "book": "prizepicks",
+     "p_side": "0.755",
+     "projection": "21.2"
+    },
+    {
+     "player": "Emanuel Wilson",
+     "team": "SEA",
+     "stat": "rushing_yards",
+     "side": "over",
+     "line": "38.0",
+     "book": "prizepicks",
+     "p_side": "0.67",
+     "projection": "56.0"
+    },
+    {
+     "player": "Emanuel Wilson",
+     "team": "SEA",
+     "stat": "receiving_yards",
+     "side": "over",
+     "line": "2.5",
+     "book": "prizepicks",
+     "p_side": "0.66",
+     "projection": "4.9"
+    },
+    {
+     "player": "Cooper Kupp",
+     "team": "SEA",
+     "stat": "receiving_yards",
+     "side": "over",
+     "line": "15.5",
+     "book": "prizepicks",
+     "p_side": "0.564",
+     "projection": "18.1"
+    },
+    {
+     "player": "Makai Lemon",
+     "team": "PHI",
+     "stat": "receiving_yards",
+     "side": "over",
+     "line": "26.5",
+     "book": "underdog",
+     "p_side": "0.544",
+     "projection": "29.4"
+    }
+   ]
+  },
+  "2026_15_CHI_BUF": {
+   "kickoff": "2026-12-20T01:20:00Z",
+   "auto": [
+    {
+     "player": "Tyrell Shavers",
+     "team": "BUF",
+     "stat": "receiving_yards",
+     "side": "over",
+     "line": "5.5",
+     "book": "prizepicks"
+    }
+   ],
+   "options": [
+    {
+     "player": "Tyrell Shavers",
+     "team": "BUF",
      "stat": "receiving_yards",
      "side": "over",
      "line": "5.5",
      "book": "prizepicks",
-     "p_side": "0.765",
-     "projection": "13.3"
+     "p_side": "0.775",
+     "projection": "14.3"
     },
     {
-     "player": "Keaton Mitchell",
-     "team": "LAC",
-     "stat": "rushing_yards",
-     "side": "over",
-     "line": "6.5",
-     "book": "prizepicks",
-     "p_side": "0.693",
-     "projection": "10.6"
-    },
-    {
-     "player": "Keenan Allen",
-     "team": "SF",
+     "player": "Tyrell Shavers",
+     "team": "BUF",
      "stat": "receptions",
      "side": "over",
-     "line": "3.0",
+     "line": "0.5",
      "book": "prizepicks",
-     "p_side": "0.646",
-     "projection": "3.9"
+     "p_side": "0.665",
+     "projection": "0.9"
     },
     {
-     "player": "Keaton Mitchell",
-     "team": "LAC",
+     "player": "Keon Coleman",
+     "team": "BUF",
+     "stat": "receptions",
+     "side": "over",
+     "line": "1.5",
+     "book": "prizepicks",
+     "p_side": "0.553",
+     "projection": "1.7"
+    },
+    {
+     "player": "Keon Coleman",
+     "team": "BUF",
      "stat": "receiving_yards",
      "side": "over",
-     "line": "3.5",
+     "line": "18.5",
      "book": "prizepicks",
-     "p_side": "0.631",
-     "projection": "5.7"
+     "p_side": "0.543",
+     "projection": "20.5"
     },
     {
-     "player": "Charlie Kolar",
-     "team": "LAC",
+     "player": "Ty Johnson",
+     "team": "BUF",
      "stat": "receiving_yards",
      "side": "over",
-     "line": "8.5",
+     "line": "14.5",
      "book": "prizepicks",
-     "p_side": "0.566",
-     "projection": "10.0"
-    },
-    {
-     "player": "Kaelon Black",
-     "team": "SF",
-     "stat": "rushing_yards",
-     "side": "over",
-     "line": "29.5",
-     "book": "prizepicks",
-     "p_side": "0.514",
-     "projection": "30.4"
-    },
-    {
-     "player": "Keenan Allen",
-     "team": "SF",
-     "stat": "receiving_yards",
-     "side": "over",
-     "line": "35.5",
-     "book": "prizepicks",
-     "p_side": "0.512",
-     "projection": "36.4"
+     "p_side": "0.527",
+     "projection": "15.6"
     }
    ]
   }

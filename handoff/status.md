@@ -1,6 +1,6 @@
 # Engine status (written by GitHub Actions)
 
-## Daily grading, 2026-12-18 14:21Z
+## Daily grading, 2026-12-19 10:27Z
 
 Advisory only, no bets placed.
 
@@ -8,7 +8,7 @@ No newly graded picks.
 
 ## Season records
 
-- NBA games: 71-45 (61%), model expected 78.8; TOP tier 24-12
+- NBA games: 78-50 (61%), model expected 87.2; TOP tier 26-15
 - NFL games (2026): 29-16 (64%), model expected 30.3
 - NFL props vs line (2026): 309-341-15 (48%), model expected 397.7
 
@@ -20,7 +20,7 @@ No newly graded picks.
 - Sharp + our signals (A): 1324 graded legs, 795 graded with fitted weights (decision at 300); latest weights [('2026_15', [0.25, 0.0, 0.2])]
 
 ## NFL win/loss patterns
-### Why we won, why we lost (2026-12-18)
+### Why we won, why we lost (2026-12-19)
 
 Advisory only. 'Went our way' = the model's side won (over/under for props, the lean for games). 'Expected' is what the model's own probabilities predicted after its overall correction. Patterns only count if they survive the checks: enough picks and games, props of one game counted together, and a false-discovery check because many patterns are tested at once.
 
@@ -112,9 +112,9 @@ Most confident losses in the last 7 days:
 Shadow learner so far: 63 graded picks (pre-kickoff: 63); Brier current 0.2334 vs learner 0.2387. keep in shadow: needs >= 200 graded rows computed before kickoff (has 63) and 95% CIs below 0 vs current and line.
 
 ## Shadow unders (paused since 2026-12-08; under side W-L)
-- All tracked: kept 48-65-8P (42.5%), 2 pending/void; blocked 63-78-6P (44.7%), 3 pending/void
-- Since pause: kept 30-38-4P (44.1%), 1 pending/void; blocked 30-41-5P (42.3%), 2 pending/void. Restore review when 100 graded since pause and win rate beats 54.2% (james decides). Graded so far: 139
+- All tracked: kept 48-65-8P (42.5%), 12 pending/void; blocked 63-78-6P (44.7%), 13 pending/void
+- Since pause: kept 30-38-4P (44.1%), 11 pending/void; blocked 30-41-5P (42.3%), 12 pending/void. Restore review when 100 graded since pause and win rate beats 54.2% (james decides). Graded so far: 139
 
 ## Shadow recalibration
-- nfl: {"nfl_game": {"logged": 45, "warmup": 45, "latest_fit": {"a": 1.0, "b": 0.0, "n_fit": 44}, "n": 0, "promote": false, "reason": "no graded rows past warmup yet"}, "nfl_prop": {"logged": 681, "warmup": 164, "latest_fit": {"a": 0.15, "b": 0.25, "n_fit": 637}, "n": 489, "events": 30, "current": {"brier": 0.2661, "log_loss": 0.7299}, "shadow": {"brier": 0.2478, "log_loss": 0.6888}, "vs_current": {"brier_ci": [-0.033, -0.0041], "log_loss_ci": [-0.0731, -0.0105]}, "line": {"brier": 0.25, "log_loss": 0.6931}, "vs_line": {"brier_ci": [-0.0085, 0.0042], "log_loss_ci": [-0.017, 0.0086]}, "prospective_n":
-- nba: {"nba_game": {"logged": 116, "warmup": 53, "latest_fit": {"a": 0.45, "b": -0.05, "n_fit": 113}, "n": 63, "events": 63, "current": {"brier": 0.2334, "log_loss": 0.6612}, "shadow": {"brier": 0.2387, "log_loss": 0.6698}, "vs_current": {"brier_ci": [-0.0242, 0.0331], "log_loss_ci": [-0.0636, 0.0755]}, "vs_line": null, "note": "market comparator available on 52/63 rows; promotion needs it on all", "prospective_n": 63, "promote": false, "reason": "keep in shadow: needs >= 200 graded rows computed before kickoff (has 63) and 95% CIs below 0 vs current and line"}, "note": "Shadow only: never used for 
+- nfl: {"nfl_game": {"logged": 47, "warmup": 47, "latest_fit": {"a": 1.0, "b": 0.0, "n_fit": 45}, "n": 0, "promote": false, "reason": "no graded rows past warmup yet"}, "nfl_prop": {"logged": 715, "warmup": 164, "latest_fit": {"a": 0.15, "b": 0.25, "n_fit": 653}, "n": 489, "events": 30, "current": {"brier": 0.2661, "log_loss": 0.7299}, "shadow": {"brier": 0.2478, "log_loss": 0.6888}, "vs_current": {"brier_ci": [-0.033, -0.0041], "log_loss_ci": [-0.0731, -0.0105]}, "line": {"brier": 0.25, "log_loss": 0.6931}, "vs_line": {"brier_ci": [-0.0085, 0.0042], "log_loss_ci": [-0.017, 0.0086]}, "prospective_n":
+- nba: {"nba_game": {"logged": 128, "warmup": 53, "latest_fit": {"a": 0.5, "b": -0.1, "n_fit": 116}, "n": 63, "events": 63, "current": {"brier": 0.2334, "log_loss": 0.6612}, "shadow": {"brier": 0.2387, "log_loss": 0.6698}, "vs_current": {"brier_ci": [-0.0242, 0.0331], "log_loss_ci": [-0.0636, 0.0755]}, "vs_line": null, "note": "market comparator available on 52/63 rows; promotion needs it on all", "prospective_n": 63, "promote": false, "reason": "keep in shadow: needs >= 200 graded rows computed before kickoff (has 63) and 95% CIs below 0 vs current and line"}, "note": "Shadow only: never used for pi
