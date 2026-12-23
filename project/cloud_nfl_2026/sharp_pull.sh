@@ -14,4 +14,4 @@ if echo "$OUT" | grep -q '"captured": 0'; then echo "no games in window; DB unch
 python3 /mnt/project-files/sportsengine-v2/propline.py compare --db $SL --hours 2 --out $S/runs/sharp_compare_$T.csv > $S/runs/sharp_compare_$T.json && echo "compare: $S/runs/sharp_compare_$T.csv"
 # james 2026-12-03: refresh the under check on the latest advisory sheet with these fresher prices
 AD=$(ls -td $S/runs/20*_*/ 2>/dev/null | head -1); if [ -n "$AD" ] && [ -f $AD/props_gated.csv ]; then
-  python3 /mnt/project-files/sportsengine-v2/sharp_check.py annotate --sharp-db $SL --in $AD/props_gated.csv --out $AD/props_checked.csv --recalib-dir $S/runs && echo "under check: $AD/props_checked.csv"; fi
+  python3 /mnt/project-files/sportsengine-v2/sharp_check.py annotate --sharp-db $SL --in $AD/props_gated.csv --out $AD/props_checked.csv --recalib-dir $S/runs --news $S/news.db && echo "under check: $AD/props_checked.csv"; fi

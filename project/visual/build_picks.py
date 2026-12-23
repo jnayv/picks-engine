@@ -80,14 +80,18 @@ except Exception as e: print("prelim skipped:", e, file=sys.stderr)
 HONEST = {}
 for f in sorted(glob.glob(f"{P}/cloud_nfl_2026/runs/20*/props_checked.csv")):
     for r in csv.DictReader(open(f)):
-        if r.get("final_lean") not in ("over", "under") or not r.get("p_over_honest"): continue
-        ov = r["final_lean"] == "over"; ph, po = float(r["p_over_honest"]), float(r["p_over"])
+        if r.get("final_lean") not in ("over", "under"): continue
+        a_ok = bool(r.get("sharp_plus")) and r.get("p_over_a") not in (None, "")   # 2026-12-23 james: "Adopt A, overs only"
+        if not a_ok and not r.get("p_over_honest"): continue
+        ov = r["final_lean"] == "over"; ph, po = float(r["p_over_a"] if a_ok else r["p_over_honest"]), float(r["p_over"])
         HONEST[f"{r['player']} {r['final_lean']} {fl(r['line'])} {r['stat'].replace('_',' ')}"] = (
-            pct(ph if ov else 1 - ph), pct(po if ov else 1 - po))
+            pct(ph if ov else 1 - ph), pct(po if ov else 1 - po), a_ok)
 def honest(d):
     m = re.match(r"^(.*?)\s(over|under)\s([\d.]+)\s(.*)$", d["pick"])
     k = f"{m.group(1)} {m.group(2)} {fl(m.group(3))} {m.group(4)}" if m else d["pick"]
-    if k in HONEST: d.update(prob=HONEST[k][0], prob_raw=HONEST[k][1], honest=True)
+    if k in HONEST:
+        d.update(prob=HONEST[k][0], prob_raw=HONEST[k][1], honest=True)
+        if HONEST[k][2]: d["sharp_plus"] = True
     return d
 # NFL model props: graded rows from daily reports, pending from newest props_checked
 seen = set(); NFL0 = ro(f"{P}/cloud_nfl_2026/engine.db")
