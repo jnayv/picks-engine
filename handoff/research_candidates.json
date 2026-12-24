@@ -1,107 +1,107 @@
 {
- "date": "2026-12-21",
- "made_utc": "2026-12-21T10:48:16+00:00",
+ "date": "2026-12-24",
+ "made_utc": "2026-12-24T10:49:51+00:00",
  "games": {
-  "2026_15_NE_KC": {
-   "kickoff": "2026-12-22T01:15:00Z",
+  "2026_16_HOU_PHI": {
+   "kickoff": "2026-12-25T01:15:00Z",
    "auto": [
     {
-     "player": "Efton Chism III",
-     "team": "NE",
+     "player": "Elijah Moore",
+     "team": "PHI",
      "stat": "receiving_yards",
      "side": "over",
-     "line": "0.5",
+     "line": "7.5",
      "book": "prizepicks"
     },
     {
-     "player": "Emmett Johnson",
-     "team": "KC",
-     "stat": "rushing_yards",
+     "player": "C.J. Stroud",
+     "team": "HOU",
+     "stat": "passing_yards",
      "side": "over",
-     "line": "11.5",
+     "line": "216.5",
      "book": "underdog"
     }
    ],
    "options": [
     {
-     "player": "Efton Chism III",
-     "team": "NE",
+     "player": "Elijah Moore",
+     "team": "PHI",
      "stat": "receiving_yards",
      "side": "over",
-     "line": "0.5",
+     "line": "7.5",
      "book": "prizepicks",
-     "p_side": "0.89",
-     "projection": "13.5"
+     "p_side": "0.689",
+     "projection": "13.2"
     },
     {
-     "player": "Emmett Johnson",
-     "team": "KC",
-     "stat": "rushing_yards",
-     "side": "over",
-     "line": "11.5",
-     "book": "underdog",
-     "p_side": "0.808",
-     "projection": "27.8"
-    },
-    {
-     "player": "Noah Gray",
-     "team": "KC",
-     "stat": "receiving_yards",
-     "side": "over",
-     "line": "10.5",
-     "book": "prizepicks",
-     "p_side": "0.656",
-     "projection": "16.0"
-    },
-    {
-     "player": "Emmett Johnson",
-     "team": "KC",
-     "stat": "receiving_yards",
-     "side": "over",
-     "line": "13.5",
-     "book": "prizepicks",
-     "p_side": "0.651",
-     "projection": "22.3"
-    },
-    {
-     "player": "Xavier Worthy",
-     "team": "KC",
-     "stat": "receiving_yards",
-     "side": "over",
-     "line": "14.5",
-     "book": "prizepicks",
-     "p_side": "0.647",
-     "projection": "21.5"
-    },
-    {
-     "player": "Patrick Mahomes",
-     "team": "KC",
+     "player": "C.J. Stroud",
+     "team": "HOU",
      "stat": "passing_yards",
      "side": "over",
-     "line": "227.5",
-     "book": "prizepicks",
-     "p_side": "0.641",
-     "projection": "257.7"
-    },
-    {
-     "player": "Rashee Rice",
-     "team": "KC",
-     "stat": "receiving_yards",
-     "side": "over",
-     "line": "34.5",
-     "book": "prizepicks",
-     "p_side": "0.601",
-     "projection": "44.2"
-    },
-    {
-     "player": "Romeo Doubs",
-     "team": "NE",
-     "stat": "receiving_yards",
-     "side": "over",
-     "line": "27.5",
+     "line": "216.5",
      "book": "underdog",
-     "p_side": "0.546",
-     "projection": "30.7"
+     "p_side": "0.685",
+     "projection": "257.0"
+    },
+    {
+     "player": "Makai Lemon",
+     "team": "PHI",
+     "stat": "receiving_yards",
+     "side": "over",
+     "line": "26.5",
+     "book": "prizepicks",
+     "p_side": "0.621",
+     "projection": "36.1"
+    },
+    {
+     "player": "DeVonta Smith",
+     "team": "PHI",
+     "stat": "receiving_yards",
+     "side": "over",
+     "line": "55.5",
+     "book": "prizepicks",
+     "p_side": "0.559",
+     "projection": "63.7"
+    },
+    {
+     "player": "Marvin Harrison Jr.",
+     "team": "HOU",
+     "stat": "receiving_yards",
+     "side": "over",
+     "line": "26.5",
+     "book": "underdog",
+     "p_side": "0.539",
+     "projection": "29.1"
+    },
+    {
+     "player": "Marvin Harrison Jr.",
+     "team": "HOU",
+     "stat": "receptions",
+     "side": "over",
+     "line": "2.5",
+     "book": "prizepicks",
+     "p_side": "0.528",
+     "projection": "2.6"
+    },
+    {
+     "player": "Dalton Schultz",
+     "team": "HOU",
+     "stat": "receptions",
+     "side": "over",
+     "line": "2.5",
+     "book": "prizepicks",
+     "p_side": "0.524",
+     "projection": "2.6"
+    },
+    {
+     "player": "Dalton Schultz",
+     "team": "HOU",
+     "stat": "receiving_yards",
+     "side": "over",
+     "line": "22.5",
+     "book": "prizepicks",
+     "p_side": "0.519",
+     "projection": "23.5"
     }
    ]
   }
