@@ -1,6 +1,6 @@
 # Engine status (written by GitHub Actions)
 
-## Daily grading, 2026-12-24 10:52Z
+## Daily grading, 2026-12-24 14:24Z
 
 Advisory only, no bets placed.
 
@@ -16,9 +16,9 @@ Advisory only, no bets placed.
 
 ## Running tests and CLV
 - Pinnacle-vs-app legs (S2): 187 graded, hit 51.3% vs 54.2% breakeven; INTERIM (need 200 graded)
-- NBA availability shadow (N2): 105 graded of 150 needed; Brier 0.2255 vs base 0.2318; test B INTERIM
+- NBA availability shadow (N2): 120 graded of 150 needed; Brier 0.2269 vs base 0.2327; test B INTERIM
 - NFL closing-line value: {"game_picks": {"logged": 61, "measured": 60, "prob": {"n": 60, "mean": 0.0022, "ci95": [-0.0057, 0.01], "better": 32, "same": 1, "worse": 27}, "spread_pts": {"n": 60, "mean": -0.0083, "ci95": [-0.3169, 0.3002], "better": 13, "same": 31, "worse": 16}, "pending": 1}, "props": {"logged_with_line": 951
-- NBA closing-line value: {"measured_close": 126, "with_pick_price": 62, "advisory_only": true, "mean_clv_prob": 0.0021, "better": 26, "worse": 26, "graded_with_close": 126, "brier_model": 0.2402, "brier_close": 0.2282}
+- NBA closing-line value: {"measured_close": 141, "with_pick_price": 71, "advisory_only": true, "mean_clv_prob": 0.0024, "better": 31, "worse": 28, "graded_with_close": 141, "brier_model": 0.2395, "brier_close": 0.2274}
 - Sharp + our signals (A): 2005 graded legs, 1476 graded with fitted weights (decision at 300); latest weights [('2026_16', [0.4, 0.0, 0.1])]
 
 ## NFL win/loss patterns
@@ -84,34 +84,34 @@ Most confident losses in the last 7 days:
 - Jahmyr Gibbs receiving_yards: over 26.5 at 77%, actual 19.0 (proj 50.1); tags side=over, gap=large (20+ pts), venue=away
 
 ## NBA win/loss patterns
-### Why we won, why we lost (2026-12-23)
+### Why we won, why we lost (2026-12-24)
 
 Advisory only. 'Went our way' = the model's side won (over/under for props, the lean for games). 'Expected' is what the model's own probabilities predicted after its overall correction. Patterns only count if they survive the checks: enough picks and games, props of one game counted together, and a false-discovery check because many patterns are tested at once.
 
 ## NBA games
-- All graded: model side won 95/155 (61%); the model claimed 68% on average.
-- Last 7 days: 36/55 (65%), claimed 67%.
-- Overall correction learned so far: keep 50% of the model's opinion, lean shift -0.10 (positive = toward home).
+- All graded: model side won 105/170 (62%); the model claimed 68% on average.
+- Last 7 days: 36/57 (63%), claimed 67%.
+- Overall correction learned so far: keep 55% of the model's opinion, lean shift -0.15 (positive = toward home).
 
 Patterns (biggest differences first):
-- **confidence 60-70%**: 30 of 45 went our way vs 25.9 expected (+4.1, 45 games). probably noise (fails the multiple-testing check).
-- **confidence 70%+**: 35 of 59 went our way vs 38.9 expected (-3.9, 59 games). probably noise (fails the multiple-testing check).
-- **back-to-back yes**: 26 of 38 went our way vs 23.0 expected (+3.0, 38 games). too few picks or games to judge yet.
-- **confidence 50-60%**: 30 of 51 went our way vs 27.1 expected (+2.9, 51 games). probably noise (fails the multiple-testing check).
-- **lean favourite**: 85 of 138 went our way vs 82.6 expected (+2.4, 138 games). probably noise (fails the multiple-testing check).
-- **lean home team**: 57 of 94 went our way vs 55.0 expected (+2.0, 94 games). probably noise (fails the multiple-testing check).
-- **model vs market 5-10 pts**: 20 of 30 went our way vs 18.3 expected (+1.7, 30 games). too few picks or games to judge yet.
-- **tier AGREE**: 30 of 50 went our way vs 28.4 expected (+1.6, 50 games). probably noise (fails the multiple-testing check).
+- **back-to-back yes**: 32 of 44 went our way vs 26.7 expected (+5.3, 44 games). probably noise (fails the multiple-testing check).
+- **confidence 70%+**: 38 of 64 went our way vs 42.8 expected (-4.8, 64 games). probably noise (fails the multiple-testing check).
+- **confidence 60-70%**: 35 of 53 went our way vs 30.8 expected (+4.2, 53 games). probably noise (fails the multiple-testing check).
+- **confidence 50-60%**: 32 of 53 went our way vs 28.2 expected (+3.8, 53 games). probably noise (fails the multiple-testing check).
+- **back-to-back none**: 73 of 126 went our way vs 75.2 expected (-2.2, 126 games). probably noise (fails the multiple-testing check).
+- **lean away team**: 44 of 67 went our way vs 42.0 expected (+2.0, 67 games). probably noise (fails the multiple-testing check).
+- **model vs market within 5 pts**: 36 of 56 went our way vs 34.0 expected (+2.0, 56 games). probably noise (fails the multiple-testing check).
+- **lean favourite**: 94 of 152 went our way vs 92.1 expected (+1.9, 152 games). probably noise (fails the multiple-testing check).
 - No pattern holds up yet, so nothing is being adjusted. That is the honest result at this sample size.
 
 Most confident losses in the last 7 days:
 - CHI @ SA: lean home at 87%; tags lean_venue=home team, conf=70%+, lean_role=favourite, mkt_gap=within 5 pts, b2b=none, tier=TOP
+- UTAH @ NY: lean home at 83%; tags lean_venue=home team, conf=70%+, lean_role=favourite, mkt_gap=10+ pts, b2b=none, tier=TOP
 - NY @ WSH: lean away at 79%; tags lean_venue=away team, conf=70%+, lean_role=favourite, mkt_gap=within 5 pts, b2b=none, tier=TOP
 - PHX @ MIN: lean home at 75%; tags lean_venue=home team, conf=70%+, lean_role=favourite, mkt_gap=within 5 pts, b2b=yes, tier=TOP
 - POR @ BKN: lean away at 75%; tags lean_venue=away team, conf=70%+, lean_role=favourite, mkt_gap=within 5 pts, b2b=yes, tier=TOP
-- SAC @ NO: lean home at 73%; tags lean_venue=home team, conf=70%+, lean_role=favourite, mkt_gap=within 5 pts, b2b=none, tier=TOP
 
-Shadow learner so far: 102 graded picks (pre-kickoff: 102); Brier current 0.234 vs learner 0.2366. keep in shadow: needs >= 200 graded rows computed before kickoff (has 102) and 95% CIs below 0 vs current and line.
+Shadow learner so far: 117 graded picks (pre-kickoff: 117); Brier current 0.2339 vs learner 0.2347. keep in shadow: needs >= 200 graded rows computed before kickoff (has 117) and 95% CIs below 0 vs current and line.
 
 ## Shadow unders (paused since 2026-12-08; under side W-L)
 - All tracked: kept 85-92-10P (48.0%), 7 pending/void; blocked 99-113-8P (46.7%), 5 pending/void
@@ -124,4 +124,4 @@ Shadow learner so far: 102 graded picks (pre-kickoff: 102); Brier current 0.234 
 
 ## Shadow recalibration
 - nfl: {"nfl_game": {"logged": 61, "warmup": 59, "latest_fit": {"a": 0.9, "b": -0.05, "n_fit": 59}, "n": 1, "events": 1, "current": {"brier": 0.5751, "log_loss": 1.4204}, "shadow": {"brier": 0.5751, "log_loss": 1.4204}, "vs_current": {"brier_ci": [0.0, 0.0], "log_loss_ci": [0.0, 0.0]}, "line": {"brier": 0.6783, "log_loss": 1.735}, "vs_line": {"brier_ci": [-0.1032, -0.1032], "log_loss_ci": [-0.3147, -0.3147]}, "prospective_n": 1, "promote": false, "reason": "keep in shadow: needs >= 200 graded rows computed before kickoff (has 1) and 95% CIs below 0 vs current and line"}, "nfl_prop": {"logged": 946, "
-- nba: {"nba_game": {"logged": 170, "warmup": 53, "latest_fit": {"a": 0.5, "b": -0.1, "n_fit": 155}, "n": 102, "events": 102, "current": {"brier": 0.234, "log_loss": 0.6625}, "shadow": {"brier": 0.2366, "log_loss": 0.6656}, "vs_current": {"brier_ci": [-0.0195, 0.0224], "log_loss_ci": [-0.0508, 0.0517]}, "vs_line": null, "note": "market comparator available on 83/102 rows; promotion needs it on all", "prospective_n": 102, "promote": false, "reason": "keep in shadow: needs >= 200 graded rows computed before kickoff (has 102) and 95% CIs below 0 vs current and line"}, "note": "Shadow only: never used fo
+- nba: {"nba_game": {"logged": 170, "warmup": 53, "latest_fit": {"a": 0.5, "b": -0.1, "n_fit": 155}, "n": 117, "events": 117, "current": {"brier": 0.2339, "log_loss": 0.6631}, "shadow": {"brier": 0.2347, "log_loss": 0.6617}, "vs_current": {"brier_ci": [-0.0196, 0.0199], "log_loss_ci": [-0.0518, 0.0458]}, "vs_line": null, "note": "market comparator available on 98/117 rows; promotion needs it on all", "prospective_n": 117, "promote": false, "reason": "keep in shadow: needs >= 200 graded rows computed before kickoff (has 117) and 95% CIs below 0 vs current and line"}, "note": "Shadow only: never used f
