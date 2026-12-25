@@ -1,91 +1,71 @@
 {
- "date": "2026-12-24",
- "made_utc": "2026-12-24T10:49:51+00:00",
+ "date": "2026-12-25",
+ "made_utc": "2026-12-25T10:42:11+00:00",
  "games": {
-  "2026_16_HOU_PHI": {
-   "kickoff": "2026-12-25T01:15:00Z",
+  "2026_16_GB_CHI": {
+   "kickoff": "2026-12-25T18:00:00Z",
    "auto": [
     {
-     "player": "Elijah Moore",
-     "team": "PHI",
-     "stat": "receiving_yards",
+     "player": "Chris Brooks",
+     "team": "GB",
+     "stat": "rushing_yards",
      "side": "over",
-     "line": "7.5",
+     "line": "6.5",
      "book": "prizepicks"
     },
     {
-     "player": "C.J. Stroud",
-     "team": "HOU",
-     "stat": "passing_yards",
+     "player": "Zavion Thomas",
+     "team": "CHI",
+     "stat": "receiving_yards",
      "side": "over",
-     "line": "216.5",
-     "book": "underdog"
+     "line": "6.5",
+     "book": "prizepicks"
     }
    ],
    "options": [
     {
-     "player": "Elijah Moore",
-     "team": "PHI",
-     "stat": "receiving_yards",
+     "player": "Chris Brooks",
+     "team": "GB",
+     "stat": "rushing_yards",
      "side": "over",
-     "line": "7.5",
+     "line": "6.5",
      "book": "prizepicks",
-     "p_side": "0.689",
-     "projection": "13.2"
+     "p_side": "0.72",
+     "projection": "11.5"
     },
     {
-     "player": "C.J. Stroud",
-     "team": "HOU",
+     "player": "Zavion Thomas",
+     "team": "CHI",
+     "stat": "receiving_yards",
+     "side": "over",
+     "line": "6.5",
+     "book": "prizepicks",
+     "p_side": "0.709",
+     "projection": "12.4"
+    },
+    {
+     "player": "Caleb Williams",
+     "team": "CHI",
      "stat": "passing_yards",
      "side": "over",
-     "line": "216.5",
+     "line": "233.5",
      "book": "underdog",
-     "p_side": "0.685",
-     "projection": "257.0"
+     "p_side": "0.602",
+     "projection": "254.7"
     },
     {
-     "player": "Makai Lemon",
-     "team": "PHI",
-     "stat": "receiving_yards",
+     "player": "Kyle Monangai",
+     "team": "CHI",
+     "stat": "rushing_yards",
      "side": "over",
-     "line": "26.5",
+     "line": "45.5",
      "book": "prizepicks",
-     "p_side": "0.621",
-     "projection": "36.1"
-    },
-    {
-     "player": "DeVonta Smith",
-     "team": "PHI",
-     "stat": "receiving_yards",
-     "side": "over",
-     "line": "55.5",
-     "book": "prizepicks",
-     "p_side": "0.559",
-     "projection": "63.7"
-    },
-    {
-     "player": "Marvin Harrison Jr.",
-     "team": "HOU",
-     "stat": "receiving_yards",
-     "side": "over",
-     "line": "26.5",
-     "book": "underdog",
      "p_side": "0.539",
-     "projection": "29.1"
+     "projection": "49.4"
     },
     {
-     "player": "Marvin Harrison Jr.",
-     "team": "HOU",
-     "stat": "receptions",
-     "side": "over",
-     "line": "2.5",
-     "book": "prizepicks",
-     "p_side": "0.528",
-     "projection": "2.6"
-    },
-    {
-     "player": "Dalton Schultz",
-     "team": "HOU",
+     "player": "Kalif Raymond",
+     "team": "CHI",
      "stat": "receptions",
      "side": "over",
      "line": "2.5",
@@ -94,14 +74,220 @@
      "projection": "2.6"
     },
     {
-     "player": "Dalton Schultz",
-     "team": "HOU",
+     "player": "Kyle Monangai",
+     "team": "CHI",
+     "stat": "receiving_yards",
+     "side": "over",
+     "line": "6.5",
+     "book": "prizepicks",
+     "p_side": "0.521",
+     "projection": "6.9"
+    },
+    {
+     "player": "Kalif Raymond",
+     "team": "CHI",
      "stat": "receiving_yards",
      "side": "over",
      "line": "22.5",
      "book": "prizepicks",
      "p_side": "0.519",
      "projection": "23.5"
+    },
+    {
+     "player": "Rome Odunze",
+     "team": "CHI",
+     "stat": "receiving_yards",
+     "side": "over",
+     "line": "56.5",
+     "book": "underdog",
+     "p_side": "0.519",
+     "projection": "58.9"
+    }
+   ]
+  },
+  "2026_16_BUF_DEN": {
+   "kickoff": "2026-12-25T21:30:00Z",
+   "auto": [
+    {
+     "player": "Troy Franklin",
+     "team": "DEN",
+     "stat": "receiving_yards",
+     "side": "over",
+     "line": "7.5",
+     "book": "prizepicks"
+    },
+    {
+     "player": "Keon Coleman",
+     "team": "BUF",
+     "stat": "receptions",
+     "side": "over",
+     "line": "1.5",
+     "book": "prizepicks"
+    }
+   ],
+   "options": [
+    {
+     "player": "Troy Franklin",
+     "team": "DEN",
+     "stat": "receiving_yards",
+     "side": "over",
+     "line": "7.5",
+     "book": "prizepicks",
+     "p_side": "0.722",
+     "projection": "14.9"
+    },
+    {
+     "player": "Adam Trautman",
+     "team": "DEN",
+     "stat": "receiving_yards",
+     "side": "over",
+     "line": "7.5",
+     "book": "prizepicks",
+     "p_side": "0.718",
+     "projection": "14.6"
+    },
+    {
+     "player": "Jonah Coleman",
+     "team": "DEN",
+     "stat": "receiving_yards",
+     "side": "over",
+     "line": "10.5",
+     "book": "prizepicks",
+     "p_side": "0.625",
+     "projection": "15.8"
+    },
+    {
+     "player": "Keon Coleman",
+     "team": "BUF",
+     "stat": "receptions",
+     "side": "over",
+     "line": "1.5",
+     "book": "prizepicks",
+     "p_side": "0.572",
+     "projection": "1.8"
+    },
+    {
+     "player": "Evan Engram",
+     "team": "DEN",
+     "stat": "receiving_yards",
+     "side": "over",
+     "line": "15.5",
+     "book": "prizepicks",
+     "p_side": "0.547",
+     "projection": "17.3"
+    },
+    {
+     "player": "Ty Johnson",
+     "team": "BUF",
+     "stat": "receiving_yards",
+     "side": "over",
+     "line": "14.5",
+     "book": "prizepicks",
+     "p_side": "0.532",
+     "projection": "15.9"
+    },
+    {
+     "player": "Keon Coleman",
+     "team": "BUF",
+     "stat": "receiving_yards",
+     "side": "over",
+     "line": "17.5",
+     "book": "prizepicks",
+     "p_side": "0.522",
+     "projection": "18.4"
+    },
+    {
+     "player": "Josh Allen",
+     "team": "BUF",
+     "stat": "passing_yards",
+     "side": "over",
+     "line": "236.5",
+     "book": "underdog",
+     "p_side": "0.507",
+     "projection": "238.0"
+    }
+   ]
+  },
+  "2026_16_LA_SEA": {
+   "kickoff": "2026-12-26T01:15:00Z",
+   "auto": [
+    {
+     "player": "Xavier Smith",
+     "team": "LA",
+     "stat": "receiving_yards",
+     "side": "over",
+     "line": "2.5",
+     "book": "prizepicks"
+    },
+    {
+     "player": "Tory Horton",
+     "team": "SEA",
+     "stat": "receiving_yards",
+     "side": "over",
+     "line": "4.5",
+     "book": "prizepicks"
+    }
+   ],
+   "options": [
+    {
+     "player": "Xavier Smith",
+     "team": "LA",
+     "stat": "receiving_yards",
+     "side": "over",
+     "line": "2.5",
+     "book": "prizepicks",
+     "p_side": "0.83",
+     "projection": "10.6"
+    },
+    {
+     "player": "Tory Horton",
+     "team": "SEA",
+     "stat": "receiving_yards",
+     "side": "over",
+     "line": "4.5",
+     "book": "prizepicks",
+     "p_side": "0.78",
+     "projection": "12.3"
+    },
+    {
+     "player": "Kyren Williams",
+     "team": "LA",
+     "stat": "rushing_yards",
+     "side": "over",
+     "line": "20.5",
+     "book": "prizepicks",
+     "p_side": "0.711",
+     "projection": "33.8"
+    },
+    {
+     "player": "Tutu Atwell",
+     "team": "LA",
+     "stat": "receiving_yards",
+     "side": "over",
+     "line": "9.5",
+     "book": "prizepicks",
+     "p_side": "0.696",
+     "projection": "16.9"
+    },
+    {
+     "player": "CJ Daniels",
+     "team": "LA",
+     "stat": "receiving_yards",
+     "side": "over",
+     "line": "5.5",
+     "book": "underdog",
+     "p_side": "0.694",
+     "projection": "10.0"
+    },
+    {
+     "player": "Matthew Stafford",
+     "team": "LA",
+     "stat": "passing_yards",
+     "side": "over",
+     "line": "197.5",
+     "book": "prizepicks",
+     "p_side": "0.536",
+     "projection": "204.4"
     }
    ]
   }

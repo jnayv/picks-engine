@@ -1,6 +1,6 @@
 # Engine status (written by GitHub Actions)
 
-## Daily grading, 2026-12-24 14:24Z
+## Daily grading, 2026-12-25 10:44Z
 
 Advisory only, no bets placed.
 
@@ -11,40 +11,40 @@ Advisory only, no bets placed.
 ## Season records
 
 - NBA games: 105-65 (62%), model expected 115.4; TOP tier 39-20
-- NFL games (2026): 37-22 (63%), model expected 39.4
-- NFL props vs line (2026): 447-448-19 (50%), model expected 543.6
+- NFL games (2026): 38-22 (63%), model expected 40.1
+- NFL props vs line (2026): 454-454-20 (50%), model expected 551.6
 
 ## Running tests and CLV
-- Pinnacle-vs-app legs (S2): 187 graded, hit 51.3% vs 54.2% breakeven; INTERIM (need 200 graded)
+- Pinnacle-vs-app legs (S2): 196 graded, hit 53.1% vs 54.2% breakeven; INTERIM (need 200 graded)
 - NBA availability shadow (N2): 120 graded of 150 needed; Brier 0.2269 vs base 0.2327; test B INTERIM
-- NFL closing-line value: {"game_picks": {"logged": 61, "measured": 60, "prob": {"n": 60, "mean": 0.0022, "ci95": [-0.0057, 0.01], "better": 32, "same": 1, "worse": 27}, "spread_pts": {"n": 60, "mean": -0.0083, "ci95": [-0.3169, 0.3002], "better": 13, "same": 31, "worse": 16}, "pending": 1}, "props": {"logged_with_line": 951
+- NFL closing-line value: {"game_picks": {"logged": 64, "measured": 61, "prob": {"n": 61, "mean": 0.0017, "ci95": [-0.0061, 0.0095], "better": 32, "same": 1, "worse": 28}, "spread_pts": {"n": 61, "mean": -0.0164, "ci95": [-0.3203, 0.2875], "better": 13, "same": 31, "worse": 17}, "pending": 3}, "props": {"logged_with_line": 1
 - NBA closing-line value: {"measured_close": 141, "with_pick_price": 71, "advisory_only": true, "mean_clv_prob": 0.0024, "better": 31, "worse": 28, "graded_with_close": 141, "brier_model": 0.2395, "brier_close": 0.2274}
-- Sharp + our signals (A): 2005 graded legs, 1476 graded with fitted weights (decision at 300); latest weights [('2026_16', [0.4, 0.0, 0.1])]
+- Sharp + our signals (A): 2060 graded legs, 1531 graded with fitted weights (decision at 300); latest weights [('2026_16', [0.4, 0.0, 0.1])]
 
 ## NFL win/loss patterns
-### Why we won, why we lost (2026-12-24)
+### Why we won, why we lost (2026-12-25)
 
 Advisory only. 'Went our way' = the model's side won (over/under for props, the lean for games). 'Expected' is what the model's own probabilities predicted after its overall correction. Patterns only count if they survive the checks: enough picks and games, props of one game counted together, and a false-discovery check because many patterns are tested at once.
 
 ## NFL games
-- All graded: model side won 37/59 (63%); the model claimed 67% on average.
-- Last 7 days: 9/15 (60%), claimed 66%.
-- Overall correction learned so far: keep 90% of the model's opinion, lean shift -0.05 (positive = toward home).
+- All graded: model side won 38/60 (63%); the model claimed 67% on average.
+- Last 7 days: 9/15 (60%), claimed 65%.
+- Overall correction learned so far: keep 95% of the model's opinion, lean shift -0.10 (positive = toward home).
 
 Patterns (biggest differences first):
-- **confidence 50-60%**: 9 of 19 went our way vs 10.5 expected (-1.5, 19 games). too few picks or games to judge yet.
-- **model vs market within 5 pts**: 25 of 39 went our way vs 26.1 expected (-1.1, 39 games). too few picks or games to judge yet.
-- **lean underdog**: 3 of 7 went our way vs 3.9 expected (-0.9, 7 games). too few picks or games to judge yet.
-- **lean home team**: 21 of 33 went our way vs 21.8 expected (-0.8, 33 games). too few picks or games to judge yet.
-- **lean away team**: 16 of 26 went our way vs 16.7 expected (-0.7, 26 games). too few picks or games to judge yet.
-- **lean favourite**: 34 of 52 went our way vs 34.6 expected (-0.6, 52 games). probably noise (fails the multiple-testing check).
-- **confidence 70%+**: 16 of 22 went our way vs 16.6 expected (-0.6, 22 games). too few picks or games to judge yet.
-- **model vs market 5-10 pts**: 6 of 10 went our way vs 6.6 expected (-0.6, 10 games). too few picks or games to judge yet.
+- **confidence 50-60%**: 9 of 19 went our way vs 10.6 expected (-1.6, 19 games). too few picks or games to judge yet.
+- **model vs market within 5 pts**: 25 of 39 went our way vs 26.4 expected (-1.4, 39 games). too few picks or games to judge yet.
+- **lean underdog**: 3 of 7 went our way vs 4.0 expected (-1.0, 7 games). too few picks or games to judge yet.
+- **lean away team**: 17 of 27 went our way vs 17.8 expected (-0.8, 27 games). too few picks or games to judge yet.
+- **confidence 60-70%**: 13 of 19 went our way vs 12.2 expected (+0.8, 19 games). too few picks or games to judge yet.
+- **confidence 70%+**: 16 of 22 went our way vs 16.8 expected (-0.8, 22 games). too few picks or games to judge yet.
+- **lean home team**: 21 of 33 went our way vs 21.7 expected (-0.7, 33 games). too few picks or games to judge yet.
+- **lean favourite**: 35 of 53 went our way vs 35.6 expected (-0.6, 53 games). probably noise (fails the multiple-testing check).
 - No pattern holds up yet, so nothing is being adjusted. That is the honest result at this sample size.
 
 After-the-fact explanations (known only after kickoff, so never used to adjust):
 - closing line: flat: won 11/17 (65%)
-- closing line: moved against our lean: won 14/20 (70%)
+- closing line: moved against our lean: won 15/21 (71%)
 - closing line: moved toward our lean: won 11/20 (55%)
 
 Most confident losses in the last 7 days:
@@ -54,34 +54,34 @@ Most confident losses in the last 7 days:
 - CIN @ CAR: lean away at 56%; tags lean_venue=away team, conf=50-60%, lean_role=favourite, mkt_gap=within 5 pts
 - DET @ MIN: lean home at 55%; tags lean_venue=home team, conf=50-60%, lean_role=favourite, mkt_gap=10+ pts
 
-Shadow learner so far: 1 graded picks (pre-kickoff: 1); Brier current 0.5751 vs learner 0.5751. keep in shadow: needs >= 200 graded rows computed before kickoff (has 1) and 95% CIs below 0 vs current and line.
+Shadow learner so far: 2 graded picks (pre-kickoff: 2); Brier current 0.3445 vs learner 0.3459. keep in shadow: needs >= 200 graded rows computed before kickoff (has 2) and 95% CIs below 0 vs current and line.
 
 ## NFL player props
-- All graded: model side won 448/898 (50%); the model claimed 61% on average.
-- Last 7 days: 148/261 (57%), claimed 60%.
+- All graded: model side won 455/911 (50%); the model claimed 61% on average.
+- Last 7 days: 145/258 (56%), claimed 60%.
 - Overall correction learned so far: keep 25% of the model's opinion, lean shift +0.20 (positive = toward over).
 
 Patterns (biggest differences first):
-- **model vs line small (<10 pts)**: 225 of 490 went our way vs 248.2 expected (-23.2, 56 games). probably noise (fails the multiple-testing check).
-- **stat receiving_yards**: 220 of 453 went our way vs 237.6 expected (-17.6, 56 games). probably noise (fails the multiple-testing check).
-- **tier RESEARCH_ONLY**: 248 of 501 went our way vs 260.7 expected (-12.7, 47 games). probably noise (fails the multiple-testing check).
-- **player's team away**: 221 of 446 went our way vs 233.4 expected (-12.4, 56 games). probably noise (fails the multiple-testing check).
-- **model side under**: 232 of 508 went our way vs 243.2 expected (-11.2, 56 games). probably noise (fails the multiple-testing check).
-- **model side over**: 216 of 390 went our way vs 225.2 expected (-9.2, 56 games). probably noise (fails the multiple-testing check).
-- **player's team home**: 227 of 452 went our way vs 235.0 expected (-8.0, 56 games). probably noise (fails the multiple-testing check).
-- **tier NO_BET**: 200 of 397 went our way vs 207.7 expected (-7.7, 45 games). probably noise (fails the multiple-testing check).
+- **model vs line small (<10 pts)**: 227 of 496 went our way vs 251.3 expected (-24.3, 57 games). probably noise (fails the multiple-testing check).
+- **stat receiving_yards**: 225 of 461 went our way vs 241.9 expected (-16.9, 57 games). probably noise (fails the multiple-testing check).
+- **tier RESEARCH_ONLY**: 251 of 508 went our way vs 264.6 expected (-13.6, 48 games). probably noise (fails the multiple-testing check).
+- **player's team away**: 224 of 453 went our way vs 237.2 expected (-13.2, 57 games). probably noise (fails the multiple-testing check).
+- **model side over**: 219 of 397 went our way vs 229.2 expected (-10.2, 57 games). probably noise (fails the multiple-testing check).
+- **model side under**: 236 of 514 went our way vs 246.1 expected (-10.1, 57 games). probably noise (fails the multiple-testing check).
+- **player's team home**: 231 of 458 went our way vs 238.1 expected (-7.1, 57 games). probably noise (fails the multiple-testing check).
+- **tier NO_BET**: 204 of 403 went our way vs 210.8 expected (-6.8, 46 games). probably noise (fails the multiple-testing check).
 - No pattern holds up yet, so nothing is being adjusted. That is the honest result at this sample size.
 
 After-the-fact explanations (known only after kickoff, so never used to adjust):
-- result vs line: blowout (60%+ off the line): won 171/350 (49%)
-- result vs line: clear: won 148/303 (49%)
-- result vs line: close to the line: won 129/245 (53%)
+- result vs line: blowout (60%+ off the line): won 175/357 (49%)
+- result vs line: clear: won 150/306 (49%)
+- result vs line: close to the line: won 130/248 (52%)
 
 Most confident losses in the last 7 days:
 - Jakobi Meyers receiving_yards: over 29.5 at 93%, actual 0.0 (proj 66.6); tags side=over, gap=large (20+ pts), venue=away
-- Kaelon Black receiving_yards: over 0.5 at 83%, actual 0.0 (proj 4.7); tags side=over, gap=large (20+ pts), venue=away
-- Christian McCaffrey rushing_yards: over 46.5 at 81%, actual 39.0 (proj 68.4); tags side=over, gap=large (20+ pts), venue=away
 - Jahmyr Gibbs receiving_yards: over 26.5 at 77%, actual 19.0 (proj 50.1); tags side=over, gap=large (20+ pts), venue=away
+- Travis Etienne receiving_yards: over 9.5 at 76%, actual 8.0 (proj 20.6); tags side=over, gap=large (20+ pts), venue=away
+- Geno Smith passing_yards: under 229.5 at 76%, actual 261.0 (proj 191.1); tags side=under, gap=large (20+ pts), venue=away
 
 ## NBA win/loss patterns
 ### Why we won, why we lost (2026-12-24)
@@ -114,14 +114,14 @@ Most confident losses in the last 7 days:
 Shadow learner so far: 117 graded picks (pre-kickoff: 117); Brier current 0.2339 vs learner 0.2347. keep in shadow: needs >= 200 graded rows computed before kickoff (has 117) and 95% CIs below 0 vs current and line.
 
 ## Shadow unders (paused since 2026-12-08; under side W-L)
-- All tracked: kept 85-92-10P (48.0%), 7 pending/void; blocked 99-113-8P (46.7%), 5 pending/void
-- Since pause: kept 67-65-6P (50.8%), 6 pending/void; blocked 66-76-7P (46.5%), 4 pending/void. Restore review when 100 graded since pause and win rate beats 54.2% (james decides). Graded so far: 274
+- All tracked: kept 88-92-10P (48.9%), 24 pending/void; blocked 100-115-9P (46.5%), 20 pending/void
+- Since pause: kept 70-65-6P (51.9%), 23 pending/void; blocked 67-78-8P (46.2%), 19 pending/void. Restore review when 100 graded since pause and win rate beats 54.2% (james decides). Graded so far: 280
 
 ## Sharp+ prop overs (test A adopted 2026-12-23; forward, first capture per prop)
-- All Sharp+ overs: 0-0, 6 pending/void
-- Rated 54.2%+ by A: 0-0
-- Review at 300 graded: keep if the one-sided 95% lower bound beats 54.2%, else james decides on reverting. Graded so far: 0
+- All Sharp+ overs: 4-4-1P (50.0%), 22 pending/void
+- Rated 54.2%+ by A: 4-1 (80.0%)
+- Review at 300 graded: keep if the one-sided 95% lower bound beats 54.2%, else james decides on reverting. Graded so far: 8; lower bound now 20.9%
 
 ## Shadow recalibration
-- nfl: {"nfl_game": {"logged": 61, "warmup": 59, "latest_fit": {"a": 0.9, "b": -0.05, "n_fit": 59}, "n": 1, "events": 1, "current": {"brier": 0.5751, "log_loss": 1.4204}, "shadow": {"brier": 0.5751, "log_loss": 1.4204}, "vs_current": {"brier_ci": [0.0, 0.0], "log_loss_ci": [0.0, 0.0]}, "line": {"brier": 0.6783, "log_loss": 1.735}, "vs_line": {"brier_ci": [-0.1032, -0.1032], "log_loss_ci": [-0.3147, -0.3147]}, "prospective_n": 1, "promote": false, "reason": "keep in shadow: needs >= 200 graded rows computed before kickoff (has 1) and 95% CIs below 0 vs current and line"}, "nfl_prop": {"logged": 946, "
+- nfl: {"nfl_game": {"logged": 64, "warmup": 59, "latest_fit": {"a": 0.95, "b": -0.1, "n_fit": 60}, "n": 2, "events": 2, "current": {"brier": 0.3445, "log_loss": 0.9161}, "shadow": {"brier": 0.3459, "log_loss": 0.919}, "vs_current": {"brier_ci": [0.0, 0.0027], "log_loss_ci": [0.0, 0.0059]}, "line": {"brier": 0.3725, "log_loss": 1.017}, "vs_line": {"brier_ci": [-0.1032, 0.0498], "log_loss_ci": [-0.3147, 0.1188]}, "prospective_n": 2, "promote": false, "reason": "keep in shadow: needs >= 200 graded rows computed before kickoff (has 2) and 95% CIs below 0 vs current and line"}, "nfl_prop": {"logged": 100
 - nba: {"nba_game": {"logged": 170, "warmup": 53, "latest_fit": {"a": 0.5, "b": -0.1, "n_fit": 155}, "n": 117, "events": 117, "current": {"brier": 0.2339, "log_loss": 0.6631}, "shadow": {"brier": 0.2347, "log_loss": 0.6617}, "vs_current": {"brier_ci": [-0.0196, 0.0199], "log_loss_ci": [-0.0518, 0.0458]}, "vs_line": null, "note": "market comparator available on 98/117 rows; promotion needs it on all", "prospective_n": 117, "promote": false, "reason": "keep in shadow: needs >= 200 graded rows computed before kickoff (has 117) and 95% CIs below 0 vs current and line"}, "note": "Shadow only: never used f
