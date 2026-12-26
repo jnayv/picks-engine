@@ -1,293 +1,190 @@
 {
- "date": "2026-12-25",
- "made_utc": "2026-12-25T10:42:11+00:00",
+ "date": "2026-12-26",
+ "made_utc": "2026-12-26T10:30:01+00:00",
  "games": {
-  "2026_16_GB_CHI": {
-   "kickoff": "2026-12-25T18:00:00Z",
+  "2026_16_CIN_IND": {
+   "kickoff": "2026-12-26T21:30:00Z",
    "auto": [
     {
-     "player": "Chris Brooks",
-     "team": "GB",
-     "stat": "rushing_yards",
-     "side": "over",
-     "line": "6.5",
-     "book": "prizepicks"
-    },
-    {
-     "player": "Zavion Thomas",
-     "team": "CHI",
-     "stat": "receiving_yards",
-     "side": "over",
-     "line": "6.5",
-     "book": "prizepicks"
-    }
-   ],
-   "options": [
-    {
-     "player": "Chris Brooks",
-     "team": "GB",
-     "stat": "rushing_yards",
-     "side": "over",
-     "line": "6.5",
-     "book": "prizepicks",
-     "p_side": "0.72",
-     "projection": "11.5"
-    },
-    {
-     "player": "Zavion Thomas",
-     "team": "CHI",
-     "stat": "receiving_yards",
-     "side": "over",
-     "line": "6.5",
-     "book": "prizepicks",
-     "p_side": "0.709",
-     "projection": "12.4"
-    },
-    {
-     "player": "Caleb Williams",
-     "team": "CHI",
-     "stat": "passing_yards",
-     "side": "over",
-     "line": "233.5",
-     "book": "underdog",
-     "p_side": "0.602",
-     "projection": "254.7"
-    },
-    {
-     "player": "Kyle Monangai",
-     "team": "CHI",
-     "stat": "rushing_yards",
-     "side": "over",
-     "line": "45.5",
-     "book": "prizepicks",
-     "p_side": "0.539",
-     "projection": "49.4"
-    },
-    {
-     "player": "Kalif Raymond",
-     "team": "CHI",
-     "stat": "receptions",
-     "side": "over",
-     "line": "2.5",
-     "book": "prizepicks",
-     "p_side": "0.524",
-     "projection": "2.6"
-    },
-    {
-     "player": "Kyle Monangai",
-     "team": "CHI",
-     "stat": "receiving_yards",
-     "side": "over",
-     "line": "6.5",
-     "book": "prizepicks",
-     "p_side": "0.521",
-     "projection": "6.9"
-    },
-    {
-     "player": "Kalif Raymond",
-     "team": "CHI",
-     "stat": "receiving_yards",
-     "side": "over",
-     "line": "22.5",
-     "book": "prizepicks",
-     "p_side": "0.519",
-     "projection": "23.5"
-    },
-    {
-     "player": "Rome Odunze",
-     "team": "CHI",
-     "stat": "receiving_yards",
-     "side": "over",
-     "line": "56.5",
-     "book": "underdog",
-     "p_side": "0.519",
-     "projection": "58.9"
-    }
-   ]
-  },
-  "2026_16_BUF_DEN": {
-   "kickoff": "2026-12-25T21:30:00Z",
-   "auto": [
-    {
-     "player": "Troy Franklin",
-     "team": "DEN",
-     "stat": "receiving_yards",
-     "side": "over",
-     "line": "7.5",
-     "book": "prizepicks"
-    },
-    {
-     "player": "Keon Coleman",
-     "team": "BUF",
-     "stat": "receptions",
-     "side": "over",
-     "line": "1.5",
-     "book": "prizepicks"
-    }
-   ],
-   "options": [
-    {
-     "player": "Troy Franklin",
-     "team": "DEN",
-     "stat": "receiving_yards",
-     "side": "over",
-     "line": "7.5",
-     "book": "prizepicks",
-     "p_side": "0.722",
-     "projection": "14.9"
-    },
-    {
-     "player": "Adam Trautman",
-     "team": "DEN",
-     "stat": "receiving_yards",
-     "side": "over",
-     "line": "7.5",
-     "book": "prizepicks",
-     "p_side": "0.718",
-     "projection": "14.6"
-    },
-    {
-     "player": "Jonah Coleman",
-     "team": "DEN",
+     "player": "Andrei Iosivas",
+     "team": "CIN",
      "stat": "receiving_yards",
      "side": "over",
      "line": "10.5",
-     "book": "prizepicks",
-     "p_side": "0.625",
-     "projection": "15.8"
+     "book": "underdog"
     },
     {
-     "player": "Keon Coleman",
-     "team": "BUF",
-     "stat": "receptions",
+     "player": "Seth McGowan",
+     "team": "IND",
+     "stat": "rushing_yards",
      "side": "over",
-     "line": "1.5",
-     "book": "prizepicks",
-     "p_side": "0.572",
-     "projection": "1.8"
-    },
-    {
-     "player": "Evan Engram",
-     "team": "DEN",
-     "stat": "receiving_yards",
-     "side": "over",
-     "line": "15.5",
-     "book": "prizepicks",
-     "p_side": "0.547",
-     "projection": "17.3"
-    },
-    {
-     "player": "Ty Johnson",
-     "team": "BUF",
-     "stat": "receiving_yards",
-     "side": "over",
-     "line": "14.5",
-     "book": "prizepicks",
-     "p_side": "0.532",
-     "projection": "15.9"
-    },
-    {
-     "player": "Keon Coleman",
-     "team": "BUF",
-     "stat": "receiving_yards",
-     "side": "over",
-     "line": "17.5",
-     "book": "prizepicks",
-     "p_side": "0.522",
-     "projection": "18.4"
-    },
-    {
-     "player": "Josh Allen",
-     "team": "BUF",
-     "stat": "passing_yards",
-     "side": "over",
-     "line": "236.5",
-     "book": "underdog",
-     "p_side": "0.507",
-     "projection": "238.0"
-    }
-   ]
-  },
-  "2026_16_LA_SEA": {
-   "kickoff": "2026-12-26T01:15:00Z",
-   "auto": [
-    {
-     "player": "Xavier Smith",
-     "team": "LA",
-     "stat": "receiving_yards",
-     "side": "over",
-     "line": "2.5",
-     "book": "prizepicks"
-    },
-    {
-     "player": "Tory Horton",
-     "team": "SEA",
-     "stat": "receiving_yards",
-     "side": "over",
-     "line": "4.5",
-     "book": "prizepicks"
+     "line": "21.5",
+     "book": "underdog"
     }
    ],
    "options": [
     {
-     "player": "Xavier Smith",
-     "team": "LA",
+     "player": "Andrei Iosivas",
+     "team": "CIN",
      "stat": "receiving_yards",
      "side": "over",
-     "line": "2.5",
-     "book": "prizepicks",
-     "p_side": "0.83",
-     "projection": "10.6"
+     "line": "10.5",
+     "book": "underdog",
+     "p_side": "0.727",
+     "projection": "20.8"
     },
     {
-     "player": "Tory Horton",
-     "team": "SEA",
+     "player": "Dohnte Meyers",
+     "team": "CIN",
+     "stat": "receiving_yards",
+     "side": "over",
+     "line": "7.5",
+     "book": "prizepicks",
+     "p_side": "0.696",
+     "projection": "13.5"
+    },
+    {
+     "player": "Seth McGowan",
+     "team": "IND",
+     "stat": "rushing_yards",
+     "side": "over",
+     "line": "21.5",
+     "book": "underdog",
+     "p_side": "0.611",
+     "projection": "27.6"
+    },
+    {
+     "player": "Deion Burks",
+     "team": "IND",
      "stat": "receiving_yards",
      "side": "over",
      "line": "4.5",
      "book": "prizepicks",
-     "p_side": "0.78",
-     "projection": "12.3"
+     "p_side": "0.607",
+     "projection": "6.1"
     },
     {
-     "player": "Kyren Williams",
-     "team": "LA",
-     "stat": "rushing_yards",
-     "side": "over",
-     "line": "20.5",
-     "book": "prizepicks",
-     "p_side": "0.711",
-     "projection": "33.8"
-    },
-    {
-     "player": "Tutu Atwell",
-     "team": "LA",
+     "player": "Samaje Perine",
+     "team": "CIN",
      "stat": "receiving_yards",
      "side": "over",
-     "line": "9.5",
+     "line": "7.5",
      "book": "prizepicks",
-     "p_side": "0.696",
-     "projection": "16.9"
+     "p_side": "0.576",
+     "projection": "9.5"
     },
     {
-     "player": "CJ Daniels",
-     "team": "LA",
+     "player": "Drew Sample",
+     "team": "CIN",
+     "stat": "receiving_yards",
+     "side": "over",
+     "line": "8.5",
+     "book": "prizepicks",
+     "p_side": "0.502",
+     "projection": "8.5"
+    }
+   ]
+  },
+  "2026_16_WAS_MIN": {
+   "kickoff": "2026-12-27T01:00:00Z",
+   "auto": [
+    {
+     "player": "Rachaad White",
+     "team": "WAS",
+     "stat": "rushing_yards",
+     "side": "over",
+     "line": "4.5",
+     "book": "prizepicks"
+    },
+    {
+     "player": "Kirk Cousins",
+     "team": "MIN",
+     "stat": "passing_yards",
+     "side": "over",
+     "line": "241.5",
+     "book": "underdog"
+    }
+   ],
+   "options": [
+    {
+     "player": "Rachaad White",
+     "team": "WAS",
+     "stat": "rushing_yards",
+     "side": "over",
+     "line": "4.5",
+     "book": "prizepicks",
+     "p_side": "0.866",
+     "projection": "17.0"
+    },
+    {
+     "player": "Van Jefferson",
+     "team": "WAS",
+     "stat": "receiving_yards",
+     "side": "over",
+     "line": "8.5",
+     "book": "underdog",
+     "p_side": "0.691",
+     "projection": "14.9"
+    },
+    {
+     "player": "Rachaad White",
+     "team": "WAS",
      "stat": "receiving_yards",
      "side": "over",
      "line": "5.5",
-     "book": "underdog",
-     "p_side": "0.694",
-     "projection": "10.0"
+     "book": "prizepicks",
+     "p_side": "0.622",
+     "projection": "8.4"
     },
     {
-     "player": "Matthew Stafford",
-     "team": "LA",
+     "player": "Kirk Cousins",
+     "team": "MIN",
      "stat": "passing_yards",
      "side": "over",
-     "line": "197.5",
+     "line": "241.5",
+     "book": "underdog",
+     "p_side": "0.607",
+     "projection": "264.5"
+    },
+    {
+     "player": "Austin Ekeler",
+     "team": "WAS",
+     "stat": "rushing_yards",
+     "side": "over",
+     "line": "15.5",
      "book": "prizepicks",
-     "p_side": "0.536",
-     "projection": "204.4"
+     "p_side": "0.594",
+     "projection": "19.2"
+    },
+    {
+     "player": "Stefon Diggs",
+     "team": "WAS",
+     "stat": "receiving_yards",
+     "side": "over",
+     "line": "39.5",
+     "book": "underdog",
+     "p_side": "0.545",
+     "projection": "43.9"
+    },
+    {
+     "player": "Stefon Diggs",
+     "team": "WAS",
+     "stat": "receptions",
+     "side": "over",
+     "line": "4.0",
+     "book": "prizepicks",
+     "p_side": "0.531",
+     "projection": "4.2"
+    },
+    {
+     "player": "Aaron Jones",
+     "team": "MIN",
+     "stat": "rushing_yards",
+     "side": "over",
+     "line": "33.5",
+     "book": "underdog",
+     "p_side": "0.521",
+     "projection": "35.1"
     }
    ]
   }
