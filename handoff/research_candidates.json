@@ -1,67 +1,69 @@
 {
- "date": "2026-12-28",
- "made_utc": "2026-12-28T10:50:49+00:00",
+ "date": "2026-12-31",
+ "made_utc": "2026-12-31T10:47:01+00:00",
  "games": {
-  "2026_16_NYG_DET": {
-   "kickoff": "2026-12-29T01:15:00Z",
+  "2026_17_BAL_CIN": {
+   "kickoff": "2027-01-01T01:16:00Z",
    "auto": [
     {
-     "player": "Tyrone Tracy Jr.",
-     "team": "NYG",
+     "player": "Matthew Hibner",
+     "team": "BAL",
      "stat": "receiving_yards",
      "side": "over",
-     "line": "7.5",
-     "book": "prizepicks"
-    },
-    {
-     "player": "Jared Goff",
-     "team": "DET",
-     "stat": "passing_yards",
-     "side": "over",
-     "line": "257.5",
-     "book": "prizepicks"
+     "line": "13.5",
+     "book": "underdog"
     }
    ],
    "options": [
     {
-     "player": "Tyrone Tracy Jr.",
-     "team": "NYG",
+     "player": "Matthew Hibner",
+     "team": "BAL",
      "stat": "receiving_yards",
      "side": "over",
-     "line": "7.5",
-     "book": "prizepicks",
-     "p_side": "0.597",
-     "projection": "10.2"
+     "line": "13.5",
+     "book": "underdog",
+     "p_side": "0.572",
+     "projection": "16.1"
     },
     {
-     "player": "Cam Skattebo",
-     "team": "NYG",
-     "stat": "receiving_yards",
-     "side": "over",
-     "line": "9.5",
-     "book": "prizepicks",
-     "p_side": "0.567",
-     "projection": "11.6"
-    },
-    {
-     "player": "Jared Goff",
-     "team": "DET",
+     "player": "Jacoby Brissett",
+     "team": "BAL",
      "stat": "passing_yards",
      "side": "over",
-     "line": "257.5",
+     "line": "236.5",
      "book": "prizepicks",
-     "p_side": "0.525",
-     "projection": "263.8"
+     "p_side": "0.529",
+     "projection": "243.2"
     },
     {
-     "player": "Cam Skattebo",
-     "team": "NYG",
+     "player": "Derrick Henry",
+     "team": "BAL",
      "stat": "rushing_yards",
      "side": "over",
-     "line": "46.5",
-     "book": "underdog",
+     "line": "42.5",
+     "book": "prizepicks",
+     "p_side": "0.529",
+     "projection": "45.1"
+    },
+    {
+     "player": "Matthew Hibner",
+     "team": "BAL",
+     "stat": "receptions",
+     "side": "over",
+     "line": "1.5",
+     "book": "prizepicks",
      "p_side": "0.518",
-     "projection": "48.3"
+     "projection": "1.6"
+    },
+    {
+     "player": "Mark Andrews",
+     "team": "BAL",
+     "stat": "receptions",
+     "side": "over",
+     "line": "3.0",
+     "book": "prizepicks",
+     "p_side": "0.517",
+     "projection": "3.1"
     }
    ]
   }
