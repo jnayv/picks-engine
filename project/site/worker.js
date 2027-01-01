@@ -16,10 +16,10 @@ async function authed(req, env) {
   return eq(sig, await sign(env.SITE_SECRET, "ok." + exp));
 }
 const loginPage = (err) => new Response(`<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Picks Engine</title>
-<style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(60% 60% at 62% 30%,#3a465c,transparent),radial-gradient(50% 50% at 20% 90%,#222c3d,transparent),#090c12;color:#f6f8fb;font:16px Inter,-apple-system,"Segoe UI",system-ui,sans-serif;color-scheme:dark}
-form{width:min(380px,90vw);padding:30px;border-radius:34px;background:linear-gradient(155deg,#ffffff29,#ffffff0f 32%,#ffffff09 64%,#ffffff17);box-shadow:inset 0 1px .5px #ffffff6b,inset 1px 0 .5px #ffffff24,inset 0 -1px .5px #ffffff2b,0 40px 80px -20px #000000b3}h1{margin:0 0 6px;font-size:34px;letter-spacing:-.03em}p{margin:0 0 22px;color:#adb5c2}
-input,button{width:100%;height:50px;border:0;border-radius:99px;font:inherit}input{padding:0 20px;background:#0000003d;color:#fff;margin-bottom:12px;box-shadow:inset 0 1px 3px #00000080,inset 0 -1px .5px #ffffff29}input:focus{outline:2px solid #b9cdf3}
-button{background:linear-gradient(#fff,#dfe5ee);color:#0b0f16;font-weight:600;cursor:pointer}button:active{transform:scale(.97)}.e{color:#ff7d74}</style></head>
+<style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;align-items:flex-end;padding:6vmin;background:#0a0a0a;color:#f4f1ea;font:16px Inter,-apple-system,"Segoe UI",system-ui,sans-serif;color-scheme:dark}
+form{width:100%}h1{margin:0 0 4vmin;font:800 min(21vw,46vh)/.8 Archivo,"Arial Narrow",Impact,sans-serif;text-transform:uppercase;letter-spacing:-.02em}p{margin:0 0 14px;color:#b3b0a8}
+input,button{height:52px;border:0;border-radius:6px;font:inherit;vertical-align:top}input{width:min(320px,100%);padding:0 16px;background:#1c1c1b;color:#fff;margin:0 8px 8px 0}input:focus{outline:2px solid #f4f1ea}
+button{padding:0 28px;background:#f4f1ea;color:#0a0a0a;font-weight:600;cursor:pointer}button:active{transform:scale(.98)}.e{color:#ff5f4a}</style></head>
 <body><form method="post" action="/login"><h1>Picks Engine</h1><p class="${err ? "e" : ""}">${err ? "Wrong password. Try again." : "Private. Enter your password."}</p>
 <input type="password" name="password" autocomplete="current-password" autofocus required aria-label="Password"><button>Enter</button></form></body></html>`,
   { status: err ? 401 : 200, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
