@@ -16,11 +16,10 @@ async function authed(req, env) {
   return eq(sig, await sign(env.SITE_SECRET, "ok." + exp));
 }
 const loginPage = (err) => new Response(`<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Picks Engine</title>
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(900px 500px at 70% -10%,#1a1626,transparent 60%),#050507;color:#ecebf3;font:16px Inter,system-ui,sans-serif}
-form{width:min(340px,90vw);padding:28px;background:#0e0e13;border:1px solid #25252f;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
-h1{margin:0 0 6px;font-size:26px;background:linear-gradient(135deg,#fff,#c9b8ff 45%,#9db4ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-p{margin:0 0 18px;color:#8d8b9c;font-size:14px}input{width:100%;box-sizing:border-box;padding:12px;font-size:16px;background:#08080b;color:#fff;border:1px solid #33333f;margin-bottom:12px}
-button{width:100%;padding:12px;font-weight:700;border:0;background:linear-gradient(90deg,#c9b8ff,#9db4ff);color:#08080b;cursor:pointer}.e{color:#ff4d5e}</style></head>
+<style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#000;color:#f5f5f7;font:16px Inter,-apple-system,"Segoe UI",system-ui,sans-serif;color-scheme:dark}
+form{width:min(340px,88vw)}h1{margin:0 0 6px;font-size:34px;letter-spacing:-.03em}p{margin:0 0 22px;color:#a1a1a8}
+input,button{width:100%;height:50px;border:0;font:inherit}input{padding:0 16px;border-radius:14px;background:#1a1a1e;color:#fff;margin-bottom:12px}input:focus{outline:2px solid #b8a9ff}
+button{border-radius:99px;background:#f5f5f7;color:#000;font-weight:600;cursor:pointer}button:active{transform:scale(.98)}.e{color:#ff5a52}</style></head>
 <body><form method="post" action="/login"><h1>Picks Engine</h1><p class="${err ? "e" : ""}">${err ? "Wrong password. Try again." : "Private. Enter your password."}</p>
 <input type="password" name="password" autocomplete="current-password" autofocus required aria-label="Password"><button>Enter</button></form></body></html>`,
   { status: err ? 401 : 200, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
@@ -62,7 +61,8 @@ export default {
       if (v) return new Response(v, { headers: { "content-type": "application/json", "cache-control": "no-store" } });
     }
     const res = await env.ASSETS.fetch(req);
-    const h = new Headers(res.headers); h.set("cache-control", "no-store"); h.set("X-Robots-Tag", "noindex");
+    const h = new Headers(res.headers); h.set("cache-control", res.ok && /^\/(logos|fonts)\//.test(url.pathname) ? "private, max-age=2592000" : "no-store"); // logos and the font never change, so the browser keeps them
+     h.set("X-Robots-Tag", "noindex");
     return new Response(res.body, { status: res.status, headers: h });
   }
 };

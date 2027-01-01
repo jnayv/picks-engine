@@ -5,7 +5,7 @@ set -euo pipefail
 D=/mnt/project-files/site; V=/mnt/project-files/visual; W="npx -y wrangler@4.162.0"
 : "${CLOUDFLARE_API_TOKEN:?set CLOUDFLARE_API_TOKEN}"
 API=https://api.cloudflare.com/client/v4; H=(-H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "Content-Type: application/json")
-B=/tmp/pe_site; rm -rf "$B"; mkdir -p "$B/public"; cp "$D/worker.js" "$D/espn.js" "$B/"; cp "$V/index.html" "$B/public/index.html"; cp "$D"/static/* "$B/public/"
+B=/tmp/pe_site; rm -rf "$B"; mkdir -p "$B/public"; cp "$D/worker.js" "$D/espn.js" "$B/"; cp "$V/index.html" "$B/public/index.html"; cp -r "$D"/static/* "$B/public/"
 FIRST=0
 if [ ! -f "$D/config.json" ]; then
   FIRST=1

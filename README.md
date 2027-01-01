@@ -26,6 +26,8 @@ After the clocks change on March 14, 2027 every time above runs one hour later i
 ## Website design changes
 Any change to `project/visual/index.html` or `project/site/` that lands on `main` publishes itself within a couple of minutes
 (`.github/workflows/publish-site.yml`). It only replaces the page; picks, scores and saved data are never touched by it.
+Team logos and the font are separate files in `project/site/static/` so the page opens fast. Browsers keep them for 30 days,
+so give a changed logo or font a new file name. The page draws only the tab that is open (see `PAINT` in `index.html`).
 
 ## Where things live
 - `project/` the engine code (copy of the Claude project's code). `ci/` the scheduler scripts.
