@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Picks Engine</title>
 <link rel="manifest" href="manifest.json" crossorigin="use-credentials"><meta name="theme-color" content="#0a0a0a"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Picks">
-<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/dots.ttf" as="font" type="font/ttf" crossorigin>
 <script>window.__P=fetch("picks.json",{cache:"no-store"}).then(r=>r.ok?r.text():null).catch(()=>null);try{history.scrollRestoration="manual";if(!matchMedia("(prefers-reduced-motion:reduce)").matches&&!sessionStorage.getItem("pe-open")&&(!location.hash||location.hash==="#tonight")){sessionStorage.setItem("pe-open","1");document.documentElement.className="pre"}}catch(e){}</script>
 <style>
 /* ===== v38 (2027-01-01): one calm system. Black glass, one typeface, one accent, rounded surfaces, no glow. ===== */
@@ -340,6 +340,61 @@ main{max-width:none;padding:10px 40px 60px}section{margin-bottom:36px}
  .pgh h2{font-size:clamp(84px,29vw,130px)}.kpi:nth-child(odd){padding-left:0}.kpi .v{font-size:54px}.hd{padding:14px 0 0}.bd{padding:12px 0 24px}.tline,.duelw{padding:18px 0}.lns{padding:14px 30px 14px 0}.lns::after{right:4px}.bento,.rcg{gap:8px}.slipg{gap:26px}.mprops{padding:0}.tgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
  .drawer{top:auto;left:0;right:0;width:auto;padding:0 20px calc(24px + env(safe-area-inset-bottom,0px));border-radius:14px 14px 0 0;transform:translateY(102%)}.drawer #dbody::before{margin:0 -20px;height:104px}.grab{top:0;margin:0 -20px -26px;z-index:3}.grab::after{background:#0a0a0a}.drawer .tlogo.dlg{width:92px;height:92px;margin-top:-58px}.dpk{font-size:54px}.dx{margin-right:-6px}}
 @media(max-width:820px),(orientation:portrait){.terr{background:color-mix(in srgb,var(--tc) 72%,#0a0a0a);border-top:0}.slt h2{font-size:clamp(64px,22vw,120px)}.nop .slt h2{font-size:46px}.slt .pct{font-size:104px}}
+
+/* ===== v43: same flat black, quieter. One rule runs through it: numbers, chances and logos are all drawn in dots, like a scoreboard. Each logo sits at center court or midfield. ===== */
+@font-face{font-family:"PE Dots";src:url(fonts/dots.ttf) format("truetype");font-display:block}
+:root{--n:"PE Dots","Archivo",sans-serif;--hair:rgba(244,241,234,.13);--dot:radial-gradient(circle at 3.5px 50%,#000 2.3px,transparent 2.9px) 0 50%/7px 100%}
+.disp,.pgh h2,.bign,.dn,.slt h2,.dpk,.rbig,.word{font-family:"Archivo",sans-serif;font-stretch:114%;font-weight:600;letter-spacing:-.035em;text-transform:none}
+.bigp,.kpi .v,.sring b,.slt .pct,.tm b,.dgrid b,.stk b,.sp2 .tp .m,.bsc .big,.rcr b.gl{font-family:var(--n);font-stretch:100%;font-weight:400;letter-spacing:0}
+.prow .pc,.leg>.m,.lnbig,.ptv b{font-family:"Archivo",sans-serif;font-stretch:100%;font-weight:600;letter-spacing:-.03em}
+.word{font-size:15px;letter-spacing:-.02em}.tabs .ink::after{height:2px}
+/* Tonight */
+.orbbox{height:max(480px,calc(100dvh - 206px));overflow:hidden}
+.court{position:absolute;left:50%;top:42%;width:calc(var(--R,200px)*10);height:calc(var(--R,200px)*6);transform:translate(-50%,-50%);overflow:visible;pointer-events:none;-webkit-mask:radial-gradient(closest-side,#000 30%,transparent 96%);mask:radial-gradient(closest-side,#000 30%,transparent 96%)}
+.court .fl{fill:none;stroke:#f4f1ea;stroke-width:1.3;vector-effect:non-scaling-stroke;stroke-opacity:0;transition:stroke-opacity .6s}
+.court text{fill:#f4f1ea;fill-opacity:0;font:700 .46px "Archivo",sans-serif;text-anchor:middle;transition:fill-opacity .5s}
+.court[data-s=NBA] .nba .fl,.court[data-s=NFL] .nfl .fl{stroke-opacity:.26}.court[data-s=NFL] text{fill-opacity:.2}
+.ring{position:absolute;left:50%;top:42%;width:calc(var(--R,200px)*2.64);height:calc(var(--R,200px)*2.64);transform:translate(-50%,-50%);pointer-events:none;overflow:visible}
+.ring circle{fill:#f4f1ea;fill-opacity:.17;transition:fill .35s,fill-opacity .35s;transition-delay:calc(var(--k)*7ms)}.ring .lit{fill:var(--c);fill-opacity:1}
+.ring .mk{fill:none;stroke:#f4f1ea;stroke-width:.014;transition:none}
+#orb{inset:0;width:100%;height:100%;right:auto}
+.bigw{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;text-transform:none;padding:0 0 6px}.bigl2{min-width:0}
+.bk{margin:0 0 6px;font-size:15px;color:var(--mute)}.bigr{text-align:right;flex:none}.bigr .bk{margin:12px 0 0}
+.bign{font-size:clamp(48px,5.6vw,92px);line-height:1.06;height:auto;padding:0;overflow:visible;margin-left:-.04em}
+.bigp{font-size:clamp(72px,8.4vw,136px);line-height:.88;padding:0;overflow:visible;width:auto;max-width:none;color:var(--c)}.bigr .bigp:not(.wd){margin-right:-.12em}.bigp.wd{font-family:"Archivo",sans-serif;font-size:36px;line-height:1.1;font-weight:600}
+.bigm{margin-top:8px;color:var(--mute);font-weight:400}.bigm .up,.bigm .dn{margin-left:10px;font-weight:600}
+.hero{justify-content:space-between}.form{display:flex;align-items:center;gap:14px;font-size:15px;color:var(--mute)}.form b{color:var(--ink);font-weight:600}.fd{display:flex;gap:6px}.fd i{width:9px;height:9px;border-radius:50%;background:var(--c);transition:background .4s}.fd i.l{background:none;box-shadow:inset 0 0 0 1.5px var(--dim)}
+/* the list: each row's line is its chance, in dots */
+.plist .ph{padding-bottom:4px}.prow,.prow.top{background:none!important;min-height:clamp(64px,calc((100dvh - 236px)/7.4),88px);padding:6px 0 12px;gap:16px;margin:0}
+.prow::before,.prow.top::before,.prow::after{content:"";position:absolute;left:0;top:auto;bottom:4px;height:7px;right:0;width:auto;transform:none;border-radius:0;background:#f4f1ea;opacity:.14;-webkit-mask:var(--dot);mask:var(--dot);transition:opacity .35s}
+.prow::after{right:auto;width:var(--w);background:var(--vc);opacity:.5}.prow.on::before{transform:none}.prow.on::after{opacity:1;bottom:4px;background:var(--vc);height:7px;transform:none;animation:fillw .7s var(--out)}@keyframes fillw{from{width:0}}
+.plist.auto .prow.on::after{animation:fillw .7s var(--out)}
+.prow.on{color:var(--ink)}.prow .nm,.prow .pc{transition:color .3s}.prow:not(.on) .nm,.prow:not(.on) .pc{color:#cfccc4}.prow.on .pc{color:var(--vc)}.prow.on .pc small{color:var(--mute)!important;opacity:1}.prow.on .pc small.up{color:var(--G)!important}.prow.on .pc small.dn{color:var(--R)!important}.prow.on .wh{color:var(--mute)!important;opacity:1}
+.prow.on .tlogo{background:none;box-shadow:none}.prow.on .tlogo img{inset:0;width:100%;height:100%}.prow .rg{transition:transform .5s var(--out)}.prow.on .rg{transform:scale(1.16)}
+.prow .pc,.prow.top .pc{font-size:23px;line-height:1.15}.prow .pc small{font-size:12.5px;letter-spacing:0}.plist .all{padding:0}
+/* other pages */
+.pgh{margin:14px 0 30px}.pgh h2{font-size:clamp(44px,4.8vw,76px);line-height:1;letter-spacing:-.045em;margin-left:-.03em}.pgh p{margin-top:12px}.pgh h2::after{content:"";display:inline-block;width:.15em;height:.15em;border-radius:50%;background:var(--c);margin-left:.07em}
+.enter .pgh h2{animation-duration:.6s}
+.kpi .v{font-size:clamp(30px,2.75vw,54px);line-height:1;margin:16px 0 14px}.kpi .lab{letter-spacing:0}
+.drawer .dbar,.mrow .t,.bar2,.gbar,.day .dbar,.ptb,.pip{height:7px;background:none}
+.gbar,.bar2,.pip,.ptb,.day .dbar{-webkit-mask:var(--dot);mask:var(--dot);background:var(--s3)}
+.drawer .dbar,.mrow .t{position:relative}.drawer .dbar::before,.mrow .t::before{content:"";position:absolute;inset:0;background:var(--s3);-webkit-mask:var(--dot);mask:var(--dot)}.drawer .dbar i,.mrow .t i{-webkit-mask:var(--dot);mask:var(--dot);height:100%}
+.heat{gap:5px}.heat div{border-radius:50%;aspect-ratio:1;height:auto;max-height:none}.b-heat .heat{max-width:380px}
+.stk b{font-size:28px;margin-bottom:6px}.sp2 .tp .m{font-size:34px}
+.tgrid,.tt{border:0}.tt{padding:16px 6px}
+.lg{box-shadow:none;border-radius:10px;background:#131312!important}.lg{padding-top:20px}.tm b{font-size:30px;line-height:1}
+.swc,.bsc,.pt{border-radius:10px}.dgrid>div{background:none;padding-left:0}.tlb{border-radius:99px}
+.dn{font-size:28px;line-height:1.1;letter-spacing:-.03em}.leg>.m{font-size:19px}.leg.on{background:#1a1a18!important;color:var(--ink)}.leg.on small{color:var(--mute)}.leg.on::before{background-color:var(--ink);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22' fill='none' stroke='%230a0a0a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6.5 11.4 3 3 6-6.6'/%3E%3C/svg%3E")}.leg.on .tlogo{background:none;box-shadow:none}
+.sring b{font-size:46px;line-height:1}.sring svg{-webkit-mask:repeating-conic-gradient(#000 0 1.9deg,transparent 2.3deg 3.3deg,#000 3.6deg);mask:repeating-conic-gradient(#000 0 1.9deg,transparent 2.3deg 3.3deg,#000 3.6deg)}.bigm .up,.bigm .dn{white-space:nowrap}.lnbig{font-size:26px}.rbig{font-size:34px}.rcr b.gl{font-size:22px}
+/* details: a field of dots in the team's colour instead of a solid block */
+.drawer #dbody::before{-webkit-mask:radial-gradient(circle,#000 2.6px,transparent 3.2px) 0 0/10px 10px,linear-gradient(#000,transparent);mask:radial-gradient(circle,#000 2.6px,transparent 3.2px) 0 0/10px 10px,linear-gradient(#000,transparent);-webkit-mask-composite:source-in;mask-composite:intersect;opacity:.75}
+.drawer .tlogo.dlg{background:#121211;box-shadow:0 0 0 12px #121211;margin:-84px 0 22px;width:96px;height:96px}.dpk{font-size:38px;line-height:1.05}.dgrid b{font-size:32px;margin-bottom:8px}
+/* full screen: the team colour comes in as dots at the edge */
+.terr{background:color-mix(in srgb,var(--tc) 46%,#0a0a0a)}.slt h2{font-size:clamp(48px,5.6vw,104px);line-height:1;letter-spacing:-.045em}.nop .slt h2{font-size:clamp(36px,4.4vw,72px)}.slt .pct{font-size:clamp(84px,10.5vw,170px);line-height:1;margin:22px 0 26px}.end h2{font-size:clamp(40px,5vw,80px)!important}
+@media(max-width:1180px){.orbbox{height:min(640px,70dvh)}}
+@media(max-width:820px){.orbbox{height:min(452px,57dvh);margin:0 -16px}.bigw{padding:0 16px 2px;gap:10px}.court,.ring{top:37%}.bign{font-size:46px}.bigp{font-size:68px}.bk{font-size:14px}.bigm{font-size:14px;margin-top:4px}.hero{gap:16px}.hero .pri{flex:1 1 100%}.form{order:-1;flex-basis:100%;justify-content:space-between}
+ .pgh h2{font-size:52px}.kpi .v{font-size:33px;margin:12px 0 10px}.dn{font-size:26px}.dpk{font-size:34px}.drawer .tlogo.dlg{margin-top:-64px;width:84px;height:84px}.slt h2{font-size:52px!important}.slt .pct{font-size:88px}.nop .slt h2{font-size:36px!important}}
+@media(hover:hover){.prow:hover,.prow.top:hover{background:none!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.shp .now u{animation:none;transform:none}}
 </style>
 <div class="shell"><header class="mbar" id="top">
@@ -359,8 +414,8 @@ main{max-width:none;padding:10px 40px 60px}section{margin-bottom:36px}
   <div class="greet"><h1 id="hello">Good evening, james.</h1><p id="summary" class="sum">Getting tonight's picks.</p><div class="cd" id="cd"></div></div>
   <div class="flipban" id="flipban" hidden></div>
   <div class="stage">
-    <div class="orbbox"><canvas id="orb"></canvas><div class="bigw" aria-hidden="true"><div class="bigp" id="bigP"></div><div class="bign" id="bigN"></div></div></div>
-    <div class="hero"><button class="pri" id="playBtn"><svg width="12" height="13" viewBox="0 0 11 12" aria-hidden="true"><path d="M1 .8 10.4 6 1 11.2Z" fill="currentColor"/></svg><span id="playTxt">Play tonight's picks</span></button><div class="bigm" id="bigM"></div></div>
+    <div class="orbbox"><svg class="court" id="court" viewBox="-5 -3 10 6" aria-hidden="true"><g class="nba"><path class="fl" pathLength="1" d="M0 -3V-1.34"/><path class="fl" pathLength="1" d="M0 1.34V3"/><circle class="fl" pathLength="1" r="1.37"/><g transform="scale(1 1)"><path class="fl" pathLength="1" d="M5 -2.3H3.9A2.35 2.35 0 0 0 3.9 2.3H5"/><path class="fl" pathLength="1" d="M5 -.8H3.3V.8H5"/><path class="fl" pathLength="1" d="M3.3 -.8A.8 .8 0 0 0 3.3 .8"/></g><g transform="scale(-1 1)"><path class="fl" pathLength="1" d="M5 -2.3H3.9A2.35 2.35 0 0 0 3.9 2.3H5"/><path class="fl" pathLength="1" d="M5 -.8H3.3V.8H5"/><path class="fl" pathLength="1" d="M3.3 -.8A.8 .8 0 0 0 3.3 .8"/></g></g><g class="nfl"><path class="fl" pathLength="1" d="M-5 -3V3"/><path class="fl" pathLength="1" d="M-3.75 -3V3"/><path class="fl" pathLength="1" d="M-2.5 -3V3"/><path class="fl" pathLength="1" d="M2.5 -3V3"/><path class="fl" pathLength="1" d="M3.75 -3V3"/><path class="fl" pathLength="1" d="M5 -3V3"/><path class="fl" pathLength="1" d="M0 -3V-1.5"/><path class="fl" pathLength="1" d="M0 1.5V3"/><path class="fl" pathLength="1" d="M-1.25 -3V-1.1"/><path class="fl" pathLength="1" d="M-1.25 1.1V3"/><path class="fl" pathLength="1" d="M1.25 -3V-1.1"/><path class="fl" pathLength="1" d="M1.25 1.1V3"/><path class="fl" pathLength="1" d="M-4.75 -0.72v.13"/><path class="fl" pathLength="1" d="M-4.75 0.59v.13"/><path class="fl" pathLength="1" d="M-4.5 -0.72v.13"/><path class="fl" pathLength="1" d="M-4.5 0.59v.13"/><path class="fl" pathLength="1" d="M-4.25 -0.72v.13"/><path class="fl" pathLength="1" d="M-4.25 0.59v.13"/><path class="fl" pathLength="1" d="M-4 -0.72v.13"/><path class="fl" pathLength="1" d="M-4 0.59v.13"/><path class="fl" pathLength="1" d="M-3.5 -0.72v.13"/><path class="fl" pathLength="1" d="M-3.5 0.59v.13"/><path class="fl" pathLength="1" d="M-3.25 -0.72v.13"/><path class="fl" pathLength="1" d="M-3.25 0.59v.13"/><path class="fl" pathLength="1" d="M-3 -0.72v.13"/><path class="fl" pathLength="1" d="M-3 0.59v.13"/><path class="fl" pathLength="1" d="M-2.75 -0.72v.13"/><path class="fl" pathLength="1" d="M-2.75 0.59v.13"/><path class="fl" pathLength="1" d="M-2.25 -0.72v.13"/><path class="fl" pathLength="1" d="M-2.25 0.59v.13"/><path class="fl" pathLength="1" d="M-2 -0.72v.13"/><path class="fl" pathLength="1" d="M-2 0.59v.13"/><path class="fl" pathLength="1" d="M-1.75 -0.72v.13"/><path class="fl" pathLength="1" d="M-1.75 0.59v.13"/><path class="fl" pathLength="1" d="M-1.5 -0.72v.13"/><path class="fl" pathLength="1" d="M-1.5 0.59v.13"/><path class="fl" pathLength="1" d="M1.5 -0.72v.13"/><path class="fl" pathLength="1" d="M1.5 0.59v.13"/><path class="fl" pathLength="1" d="M1.75 -0.72v.13"/><path class="fl" pathLength="1" d="M1.75 0.59v.13"/><path class="fl" pathLength="1" d="M2 -0.72v.13"/><path class="fl" pathLength="1" d="M2 0.59v.13"/><path class="fl" pathLength="1" d="M2.25 -0.72v.13"/><path class="fl" pathLength="1" d="M2.25 0.59v.13"/><path class="fl" pathLength="1" d="M2.75 -0.72v.13"/><path class="fl" pathLength="1" d="M2.75 0.59v.13"/><path class="fl" pathLength="1" d="M3 -0.72v.13"/><path class="fl" pathLength="1" d="M3 0.59v.13"/><path class="fl" pathLength="1" d="M3.25 -0.72v.13"/><path class="fl" pathLength="1" d="M3.25 0.59v.13"/><path class="fl" pathLength="1" d="M3.5 -0.72v.13"/><path class="fl" pathLength="1" d="M3.5 0.59v.13"/><path class="fl" pathLength="1" d="M4 -0.72v.13"/><path class="fl" pathLength="1" d="M4 0.59v.13"/><path class="fl" pathLength="1" d="M4.25 -0.72v.13"/><path class="fl" pathLength="1" d="M4.25 0.59v.13"/><path class="fl" pathLength="1" d="M4.5 -0.72v.13"/><path class="fl" pathLength="1" d="M4.5 0.59v.13"/><path class="fl" pathLength="1" d="M4.75 -0.72v.13"/><path class="fl" pathLength="1" d="M4.75 0.59v.13"/><text x="-2.5" y="2.1">4 0</text><text x="2.5" y="2.1" transform="rotate(180)">4 0</text><text x="2.5" y="2.1">4 0</text><text x="-2.5" y="2.1" transform="rotate(180)">4 0</text></g></svg><svg class="ring" id="ring" viewBox="-1.32 -1.32 2.64 2.64" aria-hidden="true"></svg><canvas id="orb"></canvas><div class="bigw"><div class="bigl2"><p class="bk" id="bigK"></p><div class="bign" id="bigN"></div><div class="bigm" id="bigM"></div></div><div class="bigr"><div class="bigp" id="bigP"></div><p class="bk" id="bigV"></p></div></div></div>
+    <div class="hero"><button class="pri" id="playBtn"><svg width="12" height="13" viewBox="0 0 11 12" aria-hidden="true"><path d="M1 .8 10.4 6 1 11.2Z" fill="currentColor"/></svg><span id="playTxt">Play tonight's picks</span></button><div class="form" id="bigF"></div></div>
     <div class="box plist" id="plist"></div>
   </div>
 </section>
@@ -565,9 +620,9 @@ function board(){
   $("moreWrap").hidden=!props.length;$("moreSum").textContent=`Model props, ${props.length}`;
   $("moreRows").innerHTML=props.map(d=>`<tr data-pid="${esc(d.id)}"><td class="pk">${esc(d.pick)}${beB(d)}</td><td class="r">${fp(d.prob)}</td><td>${status(d)}</td></tr>`).join("")}
 function rng(s){return()=>(s=s*16807%2147483647)/2147483647}
-/* v42 stage: one pick at a time, as a poster. The team's logo is drawn with dots, and the dots fly into the next logo when the pick changes. */
+/* v43 stage: one pick at a time, with the logo at center court (NBA) or midfield (NFL) and 100 dots around it, lit up to our chance. The team's logo is drawn with dots, and the dots fly into the next logo when the pick changes. */
 let T1="#f4f1ea",orbPicks=[],ORBN=0,orbOn=true,G0=1,GO=1,oTick=0,LOCK=null,TN=null,CUR=null;
-const orbPal=()=>{},placeSats=()=>{},oc=$("orb"),ox=oc.getContext("2d");let OW=0,OH=0;
+const orbPal=()=>{},placeSats=()=>{},oc=$("orb"),ox=oc.getContext("2d");let OW=0,OH=0,OR=1,OY=.42;
 const NP=3400;
 /* black or cream text, whichever reads better on a team colour */
 const _on={};function onc(c){if(_on[c])return _on[c];let r,g,b;const m=/hsl\((\d+) (\d+)% (\d+)%/.exec(c);if(m){const h=+m[1],s=m[2]/100,l=m[3]/100,a=s*Math.min(l,1-l),f=n=>{const k=(n+h/30)%12;return l-a*Math.max(-1,Math.min(k-3,9-k,1))};r=f(0);g=f(8);b=f(4)}else{const n=parseInt(c.slice(1),16);r=(n>>16&255)/255;g=(n>>8&255)/255;b=(n&255)/255}
@@ -589,7 +644,7 @@ function toLogo(d){DT.want=d.id;if(!tabbr(d))return;logoPts(d,L=>{if(DT.want!==d
   for(let i=0;i<NP;i++){const e=ease3(DT.k*1.5-DT.s[i]*.5);DT.fx[i]+=(DT.tx[i]-DT.fx[i])*e;DT.fy[i]+=(DT.ty[i]-DT.fy[i])*e;DT.c0[i]=DT.c1[i];const q=L.p[i];DT.tx[i]=q[0];DT.ty[i]=q[1];DT.c1[i]=q[2]}
   DT.st=L.st;DT.k=RM?1:0;DT.on=true;if(RM)drawOrb(0)})}
 const MS={x:0,y:0,a:0,on:false};
-function drawOrb(now){if(!OW)return;ox.clearRect(0,0,OW,OH);if(!DT.on)return;const R=Math.min(OW,OH)*.475,cx=OW-R*1.04,cy=OH*.5,k=DT.k,cell=DT.st*R,T=now*.0013;let lc="";
+function drawOrb(now){if(!OW)return;ox.clearRect(0,0,OW,OH);if(!DT.on)return;const R=OR,cx=OW/2,cy=OH*OY,k=DT.k,cell=DT.st*R,T=now*.0013;let lc="";
   for(let i=0;i<NP;i++){const s=DT.s[i],e=k>=1?1:ease3(k*1.5-s*.5),m=k>=1?0:Math.sin(e*Math.PI);let x=DT.fx[i]+(DT.tx[i]-DT.fx[i])*e+Math.cos(s*40)*m*.2,y=DT.fy[i]+(DT.ty[i]-DT.fy[i])*e+Math.sin(s*40)*m*.2;
     let w=cell*.86*(1-.5*m);if(!RM){const v=Math.sin(x*2.6+y*1.9-T);if(v>.55)w*=1-(v-.55)*.5}
     let sx=cx+x*R,sy=cy+y*R;
@@ -600,19 +655,27 @@ new IntersectionObserver(es=>{orbOn=es[0].isIntersecting}).observe(oc);if(!RM)re
 if(matchMedia("(hover:hover)").matches){const b=oc.parentNode;b.addEventListener("pointermove",e=>{const r=oc.getBoundingClientRect();MS.x=e.clientX-r.left;MS.y=e.clientY-r.top;MS.on=true},{passive:true});b.addEventListener("pointerleave",()=>{MS.on=false})}
 /* the big words */
 const split=t=>[...t].map(ch=>`<span>${ch===" "?"&nbsp;":esc(ch)}</span>`).join("");
-function fit(){const el=$("bigN"),W=el.parentNode.clientWidth;if(!W||!el.firstChild)return;el.style.fontSize="100px";const a=el.firstChild.getBoundingClientRect().left,b=el.lastChild.getBoundingClientRect().right,small=innerWidth<=820;el.style.fontSize=Math.floor(Math.min((W-4)/Math.max(1,b-a)*100,small?150:innerHeight*.3))+"px"}
-function words(el,t,anim){if(el.dataset.t===t)return;el.dataset.t=t;el.innerHTML=split(t);if(el.id==="bigN")fit();if(anim&&!RM)[...el.children].forEach((s,i)=>s.animate([{transform:"translateY(105%)"},{transform:"none"}],{duration:620,delay:Math.min(i,12)*26,easing:"cubic-bezier(.22,1,.36,1)",fill:"backwards"}))}
+function fit(){const el=$("bigN");if(!el.firstChild)return;el.style.fontSize="";const box=el.closest(".bigw"),W=box.clientWidth-box.querySelector(".bigr").offsetWidth-(innerWidth<=820?44:24),w=el.scrollWidth;const f=el.firstChild.getBoundingClientRect().left,b=el.lastChild.getBoundingClientRect().right-f;if(b>W&&W>0)el.style.fontSize=Math.floor(parseFloat(getComputedStyle(el).fontSize)*W/b)+"px"}
+function words(el,t,anim){if(el.dataset.t===t)return;el.dataset.t=t;el.innerHTML=split(t);if(anim&&!RM)[...el.children].forEach((s,i)=>s.animate(el.id==="bigP"?[{opacity:.12},{opacity:1,offset:.3},{opacity:.3,offset:.5},{opacity:1}]:[{opacity:0,transform:"translateY(.22em)"},{opacity:1,transform:"none"}],{duration:el.id==="bigP"?460:520,delay:Math.min(i,12)*(el.id==="bigP"?90:18),easing:"cubic-bezier(.22,1,.36,1)",fill:"backwards"}))}
+/* 100 dots around the logo. The lit ones are our chance, the outlined one is the market. */
+$("ring").innerHTML=Array.from({length:100},(_,i)=>{const a=(i+.5)/100*6.2832-1.5708;return `<circle style="--k:${i}" cx="${(Math.cos(a)*1.22).toFixed(3)}" cy="${(Math.sin(a)*1.22).toFixed(3)}" r=".021"/>`}).join("")+'<circle class="mk" r=".042"/>';
+function ring(d){const c=[...$("ring").children],m=c.pop(),n=Math.round(d&&d.prob||0);c.forEach((e,i)=>e.classList.toggle("lit",i<n));if(d&&d.market!=null){const a=(Math.round(d.market)-.5)/100*6.2832-1.5708;m.setAttribute("cx",Math.cos(a)*1.22);m.setAttribute("cy",Math.sin(a)*1.22);m.style.display=""}else m.style.display="none"}
+/* how we've done on this team */
+function form(d){const el=$("bigF");if(!d||!isG(d)){el.innerHTML="";return}const t=tcanon(d.sport,tabbr(d)),L=data.filter(x=>x.id!==d.id&&kindOf(x)==="game"&&x.sport===d.sport&&(x.res==="W"||x.res==="L")&&tcanon(x.sport,tabbr(x))===t).sort((a,b)=>a.date<b.date?-1:1),w=L.filter(x=>x.res==="W").length,n=esc(nick(d.sport,tabbr(d)));
+  el.innerHTML=L.length?`<span><b>${w}-${L.length-w}</b> picking the ${n}</span><span class="fd" role="img" aria-label="Last ${Math.min(10,L.length)}, oldest first: ${L.slice(-10).map(x=>x.res==="W"?"hit":"miss").join(", ")}">${L.slice(-10).map(x=>`<i class="${x.res==="W"?"":"l"}"></i>`).join("")}</span>`:`<span>First time picking the ${n}</span>`}
 const isG=d=>kindOf(d)==="game"&&d.sport!=="Parlay";
-function paintCur(anim){const d=CUR;if(!d){words($("bigP"),"No picks",anim);words($("bigN"),"yet",anim);$("bigM").textContent="";return}
-  const sh=short(d).split(" ");words($("bigP"),d.prob!=null?fp(d.prob):isG(d)?"Pick":sh.slice(1).join(" "),anim);words($("bigN"),isG(d)?nick(d.sport,tabbr(d)):sh[0],anim);
-  const lv=liveOf(d),s=d.res==="W"?'<span class="up">Hit</span>':d.res==="L"?'<span class="dn">Missed</span>':lv&&(lv.on||lv.fin)?`<span class="${lv.me>=lv.op?"up":"dn"}">${lv.me}-${lv.op} ${esc(gameState(lv.g))}</span>`:d.market!=null?`<span>market ${fp(d.market)}</span>`:"";
-  const h=`${d===LOCK||LOCK&&d.id===LOCK.id?"Best bet, ":""}${esc(vsOf(d))}${d.start?", "+esc(tET(d.start)):""}${s}`;if($("bigM").innerHTML!==h)$("bigM").innerHTML=h;
+function paintCur(anim){const d=CUR;ring(d);form(d);$("court").dataset.s=d?d.sport:SP==="NFL"?"NFL":"NBA";if(!d){words($("bigP"),"",anim);words($("bigN"),"No picks yet",anim);$("bigM").textContent=$("bigK").textContent=$("bigV").textContent="";fit();return}
+  const sh=short(d).split(" "),p=d.prob!=null?fp(d.prob):isG(d)?"Pick":sh.slice(1).join(" ");$("bigP").classList.toggle("wd",d.prob==null);words($("bigP"),p,anim);words($("bigN"),isG(d)?nick(d.sport,tabbr(d)):sh[0],anim);
+  $("bigK").textContent=LOCK&&d.id===LOCK.id?"Best bet":isG(d)?"To win":"Research prop";
+  $("bigV").textContent=d.prob==null?"":d.market!=null?`market says ${fp(d.market)}`:"our chance";
+  const lv=liveOf(d),s=d.res==="W"?'<span class="up">Hit</span>':d.res==="L"?'<span class="dn">Missed</span>':lv&&(lv.on||lv.fin)?`<span class="${lv.me>=lv.op?"up":"dn"}">${lv.me}-${lv.op} ${esc(gameState(lv.g))}</span>`:"";
+  const h=`${esc(vsOf(d))}${d.start?", "+esc(tET(d.start)):""}${s}`;if($("bigM").innerHTML!==h)$("bigM").innerHTML=h;fit();
   const c=vcol(d),r=document.documentElement.style;r.setProperty("--c",c);r.setProperty("--on",onc(c));document.querySelectorAll(".prow").forEach(x=>x.classList.toggle("on",x.dataset.pid===d.id))}
 function setCur(d,anim=true){if(!d||CUR&&d.id===CUR.id){CUR=d||CUR;paintCur(false);return}CUR=d;paintCur(anim);toLogo(d)}
 const coreReset=()=>{const L=orbPicks,same=CUR&&TN&&[...TN.games,...TN.res].find(x=>x.id===CUR.id);if(same){CUR=same;paintCur(false)}else{const d=LOCK||L[0]||null;if(d){CUR=null;setCur(d,!document.documentElement.classList.contains("pre"))}else{CUR=null;DT.on=false;paintCur(false);if(OW)drawOrb(0)}}};
 const liveSats=()=>{if(CUR)paintCur(false)};
 function pageLight(){const r=document.documentElement.style,d=CURV==="tonight"?CUR||LOCK:LOCK||CUR;if(d){const c=vcol(d);r.setProperty("--c",c);r.setProperty("--on",onc(c))}}
-function sizeOrb(){const b=oc.getBoundingClientRect(),dpr=Math.min(1.5,devicePixelRatio||1);if(!b.width)return;OW=b.width;OH=b.height;oc.width=OW*dpr;oc.height=OH*dpr;ox.setTransform(dpr,0,0,dpr,0,0);fit();drawOrb(performance.now())}
+function sizeOrb(){const b=oc.getBoundingClientRect(),dpr=Math.min(1.5,devicePixelRatio||1);if(!b.width)return;OW=b.width;OH=b.height;OY=innerWidth<=820?.37:.42;OR=Math.min(OW*.32,OH*(innerWidth<=820?.27:.3));oc.parentNode.style.setProperty("--R",OR+"px");oc.width=OW*dpr;oc.height=OH*dpr;ox.setTransform(dpr,0,0,dpr,0,0);fit();drawOrb(performance.now())}
 document.fonts&&document.fonts.ready.then(fit);
 /* on its own it moves to the next pick every few seconds; pointing at a pick takes over */
 let tourT=0,held=false;function tour(){clearTimeout(tourT);const pl=$("plist");if(RM||held){pl.classList.remove("auto");return}

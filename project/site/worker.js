@@ -17,7 +17,7 @@ async function authed(req, env) {
 }
 const loginPage = (err) => new Response(`<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Picks Engine</title>
 <style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;align-items:flex-end;padding:6vmin;background:#0a0a0a;color:#f4f1ea;font:16px Inter,-apple-system,"Segoe UI",system-ui,sans-serif;color-scheme:dark}
-form{width:100%}h1{margin:0 0 4vmin;font:800 min(21vw,46vh)/.8 Archivo,"Arial Narrow",Impact,sans-serif;text-transform:uppercase;letter-spacing:-.02em}p{margin:0 0 14px;color:#b3b0a8}
+form{width:100%}h1{margin:0 0 16px;font:600 clamp(40px,7vw,76px)/1 Inter,-apple-system,"Segoe UI",system-ui,sans-serif;letter-spacing:-.045em}p{margin:0 0 14px;color:#b3b0a8}
 input,button{height:52px;border:0;border-radius:6px;font:inherit;vertical-align:top}input{width:min(320px,100%);padding:0 16px;background:#1c1c1b;color:#fff;margin:0 8px 8px 0}input:focus{outline:2px solid #f4f1ea}
 button{padding:0 28px;background:#f4f1ea;color:#0a0a0a;font-weight:600;cursor:pointer}button:active{transform:scale(.98)}.e{color:#ff5f4a}</style></head>
 <body><form method="post" action="/login"><h1>Picks Engine</h1><p class="${err ? "e" : ""}">${err ? "Wrong password. Try again." : "Private. Enter your password."}</p>
