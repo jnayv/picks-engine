@@ -57,6 +57,26 @@ def games(db, sport, label):
 games(f"{P}/cloud_nba_2026/engine.db", "nba", "NBA")
 games(f"{P}/cloud_nfl_2026/engine.db", "nfl", "NFL")
 
+# 2027-01-01: an NFL tie has no winner, so the engine never grades it and the moneyline pick sat "open" forever (BAL @ PIT 13-13,
+# week 15). Show a tie as a push with its score. ties.json is also read by ci/catchup.sh so it stops re-grading the same game.
+def nfl_ties():
+    import urllib.request
+    f = os.path.join(os.path.dirname(out_path), "ties.json"); known = {}
+    try: known = json.load(open(f))
+    except Exception: pass
+    old = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=10)).isoformat()
+    stuck = [d for d in picks if d["sport"] == "NFL" and d["id"].startswith("NFL-") and d["res"] == "P" and (d.get("start") or "9") < old]
+    if any(d["id"][4:] not in known for d in stuck):
+        try:
+            with urllib.request.urlopen("https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv", timeout=60) as r:
+                for g in csv.DictReader(r.read().decode().splitlines()):
+                    if g["season"] == "2026" and g["home_score"] and g["home_score"] == g["away_score"]: known[g["game_id"]] = f"{g['away_team']} {g['away_score']} - {g['home_team']} {g['home_score']}"
+            json.dump(known, open(f, "w"))
+        except Exception as e: print("tie check skipped:", e, file=sys.stderr)
+    for d in stuck:
+        if d["id"][4:] in known: d.update(final=f"push · tie, {known[d['id'][4:]]}", push=True)
+nfl_ties()
+
 # NBA preliminary picks (model-only, 8:37 AM ET; never graded). Shown until the final pick for that game exists.
 try:
     today = dt.datetime.now(ET).date().isoformat(); byid = {d["id"]: d for d in picks}
@@ -71,7 +91,7 @@ try:
                 continue
             d = dict(id=pid, date=etdate(r["tipoff_utc"]), start=r["tipoff_utc"], sport="NBA", kind="game", pick=pre["pick"],
                      matchup=r["matchup"], prob=pre["prob"], market=None, tier=r["tier"], res="P", final="", mult=None, stake=None,
-                     src="prelim", prelim_only=True, note="Preliminary model-only pick from the morning run. The final pick with market odds posts at 5:37 PM ET and replaces this.")
+                     src="prelim", prelim_only=True, note="Preliminary model-only pick from the morning run. The final pick with market odds replaces this around 6:15 PM ET.")
             picks.append(d); byid[pid] = d
 except Exception as e: print("prelim skipped:", e, file=sys.stderr)
 
@@ -298,21 +318,31 @@ try:
     T = []
     f = newest(f"{P}/cloud_nfl_2026/runs/sharp_grade_*.json")
     if f:
-        g = json.load(open(f)); T.append(f"Pinnacle-vs-app legs (S2): {g.get('graded')} graded, hit {100*(g.get('hit_rate') or 0):.1f}% vs 54.2% breakeven; {g.get('verdict')}")
+        g = json.load(open(f)); T.append(f"Pinnacle vs app lines: {g.get('graded')} graded, hit {100*(g.get('hit_rate') or 0):.1f}%; needs 54.2% to break even. {str(g.get('verdict') or '').capitalize()}")
     f = newest(f"{P}/cloud_nba_2026/runs/avail_*.json")
     if f:
         txt = open(f).read(); i = txt.find("}\n{")
         try:
             g = json.loads(txt[i + 2:] if i >= 0 else txt); b2 = g.get("test_B_vs_early_line", {})
-            T.append(f"NBA availability shadow (N2): {g.get('graded')} graded of 150 needed; Brier {g.get('brier_avail')} vs base {g.get('brier_base')}; test B {b2.get('verdict', '')}")
+            T.append(f"NBA player availability: {g.get('graded')} games graded (review at 150). Error score {g.get('brier_avail')} with it, {g.get('brier_base')} without; lower is better")
         except Exception: pass
     for sp in ("nfl", "nba"):
         f = newest(f"{P}/cloud_{sp}_2026/runs/clv_*.json")
         if f:
-            g = json.load(open(f)); T.append(f"{sp.upper()} closing-line value: " + json.dumps({k: v for k, v in g.items() if k != "note"})[:300])
+            g = json.load(open(f)); q = (g.get("game_picks") or {}).get("prob") or g
+            n, m = q.get("n", g.get("with_pick_price")), q.get("mean", g.get("mean_clv_prob"))
+            if n and m is not None: T.append(f"{sp.upper()} picks vs the closing line: {n} measured, {m*100:+.1f} points on average ({q.get('better')} better, {q.get('worse')} worse)")
+    sp = [d for d in picks if d.get("sharp_plus") and d["kind"] == "prop" and d["res"] in ("W", "L")]
+    if sp:
+        w = sum(d["res"] == "W" for d in sp); T.insert(0, f"Sharp+ props on this site: {w}-{len(sp)-w} ({100*w/len(sp):.0f}%) so far; needs 54.2% to break even, review at 300 graded")
     rep["tests"] = T
 except Exception as e: print("report skipped:", e, file=sys.stderr)
-doc = dict(updated=dt.datetime.now(ET).strftime("%Y-%m-%d %I:%M %p ET"), picks=picks, report=rep)
+# when the evening NBA run (final picks with market odds) last finished, so the page knows instead of guessing from the clock
+nba_final = None
+for f in sorted(glob.glob(f"{P}/cloud_nba_2026/picks/picks_20*.csv")):
+    t = dt.datetime.strptime(os.path.basename(f)[6:19], "%Y%m%dT%H%M").replace(tzinfo=dt.timezone.utc).astimezone(ET)
+    if t.hour >= 17: nba_final = t.isoformat(timespec="minutes")
+doc = dict(updated=dt.datetime.now(ET).strftime("%Y-%m-%d %I:%M %p ET"), picks=picks, report=rep, nba_final=nba_final)
 tmpf = out_path + ".tmp"; json.dump(doc, open(tmpf, "w"), indent=0); os.replace(tmpf, out_path)
 print(json.dumps(dict(out=out_path, total=len(picks), pending=sum(p["res"] == "P" for p in picks),
                       by_kind={k: sum(p["kind"] == k for p in picks) for k in {p["kind"] for p in picks}})))

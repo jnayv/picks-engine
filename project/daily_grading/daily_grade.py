@@ -109,6 +109,9 @@ def main(argv=None):
     graded = [r for r in allrows if r["result"] is not None]
     new = [r for r in graded if r["key"] not in done]
     pend = [r for r in allrows if r["result"] is None and ts(r["start"]) < NOW - timedelta(hours=6)]
+    try: ties = set(json.load(open("/mnt/project-files/visual/ties.json")))   # ties are pushes, not "waiting"
+    except Exception: ties = set()
+    pend = [r for r in pend if r["event"].split(":", 1)[1] not in ties]
     if a.seed:
         state["reported"] = sorted(done | {r["key"] for r in graded}); state["updated_utc"] = NOW.isoformat()
         json.dump(state, open(a.state, "w"), indent=1); print(f"seeded {len(graded)} graded picks"); return

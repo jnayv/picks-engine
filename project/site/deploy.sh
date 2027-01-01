@@ -27,4 +27,4 @@ if [ "$FIRST" = 1 ]; then
   echo "SITE PASSWORD (shown once, not saved): $PW"
 fi
 sha1sum "$V/index.html" | cut -d" " -f1 > "$D/deployed.sha"
-bash "$D/push.sh" both
+[ -n "${PAGE_ONLY:-}" ] || bash "$D/push.sh" picks   # live.json is kept by the Worker (ESPN); never overwrite it with an old file

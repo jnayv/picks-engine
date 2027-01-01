@@ -1,0 +1,31 @@
+# Publishes the website as soon as a design change lands on main (james 2027-01-01: publish design updates automatically).
+# Page only: it reads the site's address from the saved state, and never writes picks, scores or the saved state.
+name: publish-site
+on:
+  push:
+    branches: [main]
+    paths: ["project/visual/index.html", "project/site/**", ".github/workflows/publish-site.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: publish-site
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      PAGE_ONLY: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Put the page and site code where deploy.sh expects them
+        run: |
+          sudo mkdir -p /mnt/project-files && sudo chown -R "$USER" /mnt/project-files
+          cp -r project/site project/visual /mnt/project-files/
+          gh release download state --pattern files.tar.gz --dir "$RUNNER_TEMP"
+          tar xzf "$RUNNER_TEMP/files.tar.gz" -C /mnt/project-files site/config.json
+      - name: Deploy the page
+        run: bash /mnt/project-files/site/deploy.sh
