@@ -23,6 +23,10 @@ Credit rules are enforced in code, unchanged: NFL keeps a 150-credit floor; NBA 
 All jobs share one lock (`concurrency: engine-state`), so two runs never touch the data at once.
 After the clocks change on March 14, 2027 every time above runs one hour later in ET.
 
+## Website design changes
+Any change to `project/visual/index.html` or `project/site/` that lands on `main` publishes itself within a couple of minutes
+(`.github/workflows/publish-site.yml`). It only replaces the page; picks, scores and saved data are never touched by it.
+
 ## Where things live
 - `project/` the engine code (copy of the Claude project's code). `ci/` the scheduler scripts.
 - Data (databases, logs, picks feed): assets of the release named `state` (restored at the start of each run,

@@ -4,10 +4,12 @@
 # NBA: free PropLine scores (0 Odds API credits) for picks that tipped 3+ h ago without a result.
 P=/mnt/project-files; S=$P/cloud_nfl_2026
 NEED=$(python3 - <<'PY'
-import sqlite3, datetime as dt
+import json, sqlite3, datetime as dt
+try: ties = set(json.load(open("/mnt/project-files/visual/ties.json")))   # NFL ties never get a winner: don't re-grade them every run
+except Exception: ties = set()
 t = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=10)).strftime("%Y-%m-%dT%H:%M:%S+00:00")
 c = sqlite3.connect("file:/mnt/project-files/cloud_nfl_2026/engine.db?mode=ro", uri=True)
-g = c.execute("SELECT count(*) FROM picks p JOIN events e USING(event_id) LEFT JOIN results r USING(event_id) WHERE e.sport='nfl' AND r.event_id IS NULL AND e.commence_utc<?", (t,)).fetchone()[0]
+g = sum(r[0].split(":", 1)[1] not in ties for r in c.execute("SELECT e.event_id FROM picks p JOIN events e USING(event_id) LEFT JOIN results r USING(event_id) WHERE e.sport='nfl' AND r.event_id IS NULL AND e.commence_utc<?", (t,)))
 pr = c.execute("SELECT count(*) FROM prop_forecasts f JOIN events e USING(event_id) LEFT JOIN prop_results x USING(event_id,player,stat) WHERE f.sport='nfl' AND f.line IS NOT NULL AND x.event_id IS NULL AND e.commence_utc<?", (t,)).fetchone()[0]
 print(g + pr)
 PY
