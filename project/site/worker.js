@@ -16,10 +16,10 @@ async function authed(req, env) {
   return eq(sig, await sign(env.SITE_SECRET, "ok." + exp));
 }
 const loginPage = (err) => new Response(`<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Picks Engine</title>
-<style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#000;color:#f5f5f7;font:16px Inter,-apple-system,"Segoe UI",system-ui,sans-serif;color-scheme:dark}
-form{width:min(340px,88vw)}h1{margin:0 0 6px;font-size:34px;letter-spacing:-.03em}p{margin:0 0 22px;color:#a1a1a8}
-input,button{width:100%;height:50px;border:0;font:inherit}input{padding:0 16px;border-radius:14px;background:#1a1a1e;color:#fff;margin-bottom:12px}input:focus{outline:2px solid #b8a9ff}
-button{border-radius:99px;background:#f5f5f7;color:#000;font-weight:600;cursor:pointer}button:active{transform:scale(.98)}.e{color:#ff5a52}</style></head>
+<style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(60% 50% at 82% 0,#fff,transparent),radial-gradient(120% 42% at 20% 112%,#6fd043 0 60%,transparent 60.4%),radial-gradient(120% 40% at 90% 112%,#27a53a 0 60%,transparent 60.4%),linear-gradient(#4fc0fb,#c9f1ff 70%,#effcff);color:#08294a;font:16px Inter,-apple-system,"Segoe UI",system-ui,sans-serif;color-scheme:light}
+form{width:min(380px,90vw);padding:30px;border-radius:26px;background:linear-gradient(#fffffff2,#ffffffc7 30%,#def7ffe0);box-shadow:inset 0 0 0 1.5px #fff,0 24px 50px -14px #06528c80}h1{margin:0 0 6px;font-size:34px;letter-spacing:-.03em}p{margin:0 0 22px;color:#305877}
+input,button{width:100%;height:50px;border:0;font:inherit}input{padding:0 16px;border-radius:14px;background:#fff;color:#08294a;margin-bottom:12px;box-shadow:inset 0 1px 3px #084c8247}input:focus{outline:2px solid #0066c0}
+button{border-radius:99px;background:linear-gradient(#58cdfb,#1795e4 49%,#0677cd 50%,#0f96e2 82%,#55d6ff);color:#fff;text-shadow:0 1px 2px #00326ea6;box-shadow:inset 0 1.5px 0 #ffffffe6,0 8px 18px -5px #006ec8a6;font-weight:600;cursor:pointer}button:active{transform:scale(.98)}.e{color:#cc271f}</style></head>
 <body><form method="post" action="/login"><h1>Picks Engine</h1><p class="${err ? "e" : ""}">${err ? "Wrong password. Try again." : "Private. Enter your password."}</p>
 <input type="password" name="password" autocomplete="current-password" autofocus required aria-label="Password"><button>Enter</button></form></body></html>`,
   { status: err ? 401 : 200, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
