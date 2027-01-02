@@ -299,7 +299,7 @@ html{--pc:#1d3f73}
 .lg{background:linear-gradient(150deg,color-mix(in srgb,var(--tf) 94%,#07090f),color-mix(in srgb,var(--tf) 46%,#0b0e16) 80%)!important}.lg .tm,.lg .lgs,.lg .tag,.lg .lgp,.lg .lpl2{color:#d6ddee}.lg .tm.mine{color:#fff}.lg.on .lgs{color:#fff}.lg .gbar{background:rgba(255,255,255,.18)}.lg .gbar i{background:#fff}.lg .lgp{border-color:rgba(255,255,255,.16)}.lg .chip2{padding:3px 11px;border-radius:99px;background:var(--s);color:#06110b}.pulse{background:#ff8d80}
 .tlb,.tlb.live{background:linear-gradient(90deg,var(--vc),color-mix(in srgb,var(--vc) 62%,#16203a))}.tlb span{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.45)}.tlogo img{max-width:none}
 /* Slip */
-.leg{background:linear-gradient(100deg,color-mix(in srgb,var(--tf) 60%,#0b0e16),color-mix(in srgb,var(--tf) 22%,#10141f) 76%);margin:0 0 6px}.leg.on{background:linear-gradient(100deg,var(--tf),color-mix(in srgb,var(--tf) 62%,#0b0e16) 82%)}.leg small{color:#cbd4e8}
+.leg{background:linear-gradient(100deg,color-mix(in srgb,var(--tf) 60%,#0b0e16),color-mix(in srgb,var(--tf) 22%,#10141f) 76%);margin:0 0 6px}.leg.on{background:linear-gradient(100deg,var(--tf),color-mix(in srgb,var(--tf) 62%,#0b0e16) 82%)}.leg small{color:#cbd4e8}.legw .leg.leg:hover{background:linear-gradient(100deg,color-mix(in srgb,var(--tf) 78%,#0b0e16),color-mix(in srgb,var(--tf) 36%,#10141f) 76%)}.legw .leg.leg.on:hover{background:var(--tf)}
 .leg::before{box-shadow:inset 0 0 0 1.8px rgba(255,255,255,.5)}.leg.on::before{background-color:#fff}
 #slip .slipr{background:linear-gradient(170deg,#0c5a58,#122038 52%)}#slip .sring circle:first-child{stroke:rgba(255,255,255,.14)}.pri2{background:#35d6a8;color:#04211a}.pri2:not(:disabled):hover{background:#5be6bf!important}
 .bsc{background:linear-gradient(150deg,#1b3d94,#16264a 80%)}.bsc:nth-child(2){background:linear-gradient(150deg,#0b6b63,#123048 80%)}.bsc h5,.bsc .lab,.bsc li .m{color:#cfd9f0}
@@ -674,6 +674,7 @@ function showTab(h){const id=(h||location.hash||"#tonight").slice(1),v=id==="sig
   clearTimeout(enT);SECS.forEach(s=>s.classList.toggle("enter",!RM&&!s.hidden&&v!=="tonight"));reveal(v);enT=setTimeout(()=>{SECS.forEach(s=>s.classList.remove("enter"));document.documentElement.style.setProperty("--dx","0px")},700);
   if(moved&&!RM&&v==="tonight")SECS.forEach(s=>{if(!s.hidden)s.animate([{opacity:0,transform:`translateX(${dir*36}px)`},{opacity:1,transform:"none"}],{duration:420,easing:"cubic-bezier(.22,1,.36,1)"})})}
 addEventListener("scroll",()=>$("top").classList.toggle("sc",scrollY>8),{passive:true});
+if(window.ResizeObserver){const ro=new ResizeObserver(()=>navInk());document.querySelectorAll(".tabs a").forEach(x=>ro.observe(x))}
 function navInk(){const n=document.querySelector(".tabs"),a=n&&n.querySelector("a.on");if(!a)return;let k=n.querySelector(".ink");if(!k){k=document.createElement("i");k.className="ink";k.setAttribute("aria-hidden","true");n.prepend(k)}k.style.transform=`translate(${a.offsetLeft}px,${a.offsetTop}px)`;k.style.width=a.offsetWidth+"px";k.style.height=a.offsetHeight+"px"}
 addEventListener("resize",navInk);addEventListener("hashchange",()=>showTab());document.fonts&&document.fonts.ready.then(navInk);
 
