@@ -16,10 +16,10 @@ async function authed(req, env) {
   return eq(sig, await sign(env.SITE_SECRET, "ok." + exp));
 }
 const loginPage = (err) => new Response(`<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Picks Engine</title>
-<style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;align-items:flex-end;padding:6vmin;background:#0a0a0a;color:#f4f1ea;font:16px Inter,-apple-system,"Segoe UI",system-ui,sans-serif;color-scheme:dark}
-form{width:100%}h1{margin:0 0 16px;font:600 clamp(40px,7vw,76px)/1 Inter,-apple-system,"Segoe UI",system-ui,sans-serif;letter-spacing:-.045em}p{margin:0 0 14px;color:#b3b0a8}
-input,button{height:52px;border:0;border-radius:6px;font:inherit;vertical-align:top}input{width:min(320px,100%);padding:0 16px;background:#1c1c1b;color:#fff;margin:0 8px 8px 0}input:focus{outline:2px solid #f4f1ea}
-button{padding:0 28px;background:#f4f1ea;color:#0a0a0a;font-weight:600;cursor:pointer}button:active{transform:scale(.98)}.e{color:#ff5f4a}</style></head>
+<style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:#0b0b0d;color:#f5f5f7;font:16px Inter,-apple-system,"Segoe UI",system-ui,sans-serif;color-scheme:dark}
+form{width:100%;max-width:380px;padding:30px 26px 26px;border-radius:26px;background:#17171a}h1{margin:0 0 6px;font:650 32px/1.1 Inter,-apple-system,"Segoe UI",system-ui,sans-serif;letter-spacing:-.035em}p{margin:0 0 18px;color:#a1a1a8}
+input,button{width:100%;height:52px;border:0;border-radius:16px;font:inherit;vertical-align:top}input{padding:0 16px;background:#222226;color:#fff;margin:0 0 10px}input:focus{outline:2px solid #f5f5f7}
+button{padding:0 28px;background:#f5f5f7;color:#000;font-weight:600;cursor:pointer}button:active{transform:scale(.98)}.e{color:#ff5a52}</style></head>
 <body><form method="post" action="/login"><h1>Picks Engine</h1><p class="${err ? "e" : ""}">${err ? "Wrong password. Try again." : "Private. Enter your password."}</p>
 <input type="password" name="password" autocomplete="current-password" autofocus required aria-label="Password"><button>Enter</button></form></body></html>`,
   { status: err ? 401 : 200, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
