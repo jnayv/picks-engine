@@ -4,7 +4,7 @@ Sources: NBA game picks (cloud_nba_2026/engine.db), NFL game picks (cloud_nfl_20
 NFL model props (daily_grading/reports/grade_*.csv graded + newest runs/*/props_checked.csv pending),
 NFL research picks (cloud_nfl_2026/notes.db, graded from prop_results), manual pre-cloud picks (visual/manual_picks.json).
 usage: python3 build_picks.py [--out /mnt/project-files/visual/picks.json]"""
-import csv, glob, hashlib, json, os, re, shutil, sqlite3, sys, tempfile, datetime as dt
+import csv, glob, hashlib, json, math, os, re, shutil, sqlite3, sys, tempfile, datetime as dt
 from zoneinfo import ZoneInfo
 P = "/mnt/project-files"; ET = ZoneInfo("America/New_York")
 out_path = sys.argv[sys.argv.index("--out") + 1] if "--out" in sys.argv else f"{P}/visual/picks.json"
@@ -335,6 +335,20 @@ try:
     sp = [d for d in picks if d.get("sharp_plus") and d["kind"] == "prop" and d["res"] in ("W", "L")]
     if sp:
         w = sum(d["res"] == "W" for d in sp); T.insert(0, f"Sharp+ props on this site: {w}-{len(sp)-w} ({100*w/len(sp):.0f}%) so far; needs 54.2% to break even, review at 300 graded")
+    # 2027-01-02 james: "track the average". Half our model, half the market (logit average) vs our model alone, on NBA
+    # picks logged from now on with a market price. Report only: changes no pick or chance. At 200 graded, james decides.
+    c = ro(f"{P}/cloud_nba_2026/engine.db")
+    if c:
+        lo = lambda p: math.log(min(max(p, 1e-4), 1 - 1e-4) / (1 - min(max(p, 1e-4), 1 - 1e-4)))
+        sc = [(r[0], 1 / (1 + math.exp(-(lo(r[0]) + lo(r[1])) / 2)), r[2]) for r in c.execute(
+            "SELECT p.p_model, p.p_market, r.home_won FROM picks p JOIN events e USING(event_id) JOIN results r USING(event_id) "
+            "WHERE e.sport='nba' AND p.p_market IS NOT NULL AND p.created_utc >= '2027-01-02T05:00' AND r.home_won IS NOT NULL")]
+        txt = f"NBA half model, half market: {len(sc)} of 200 new picks graded"
+        if len(sc) > 1:
+            m, a = (sum((x[i] - x[2]) ** 2 for x in sc) / len(sc) for i in (0, 1)); df = [(x[1] - x[2]) ** 2 - (x[0] - x[2]) ** 2 for x in sc]
+            mean = sum(df) / len(df); half = 1.96 * (sum((v - mean) ** 2 for v in df) / (len(df) - 1) / len(df)) ** .5
+            txt += f". Error score {a:.4f} averaged, {m:.4f} our model alone; lower is better (difference {mean:+.4f}, likely range {mean-half:+.4f} to {mean+half:+.4f})"
+        T.append(txt)
     rep["tests"] = T
 except Exception as e: print("report skipped:", e, file=sys.stderr)
 # when the evening NBA run (final picks with market odds) last finished, so the page knows instead of guessing from the clock
