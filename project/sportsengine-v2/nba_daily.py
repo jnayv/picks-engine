@@ -31,6 +31,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 
 import lines_capture as L
 import nba
@@ -117,14 +118,17 @@ def nba_spent(conn, since, until=None, endpoints=("nba_odds",)):
 
 
 def budget_ok(conn, remaining, now=None, reserve=None, daily=NBA_DAILY, floor=NFL_FLOOR):
-    """May NBA spend 1 credit? Never under the NFL floor. Inside its own budget (`daily` credits per UTC day,
+    """May NBA spend 1 credit? Never under the NFL floor. Inside its own budget (`daily` credits per US Eastern day,
     `daily` x 30 per cycle) it may; beyond it only from NFL's projected surplus (nfl_reserve)."""
     now = now or datetime.now(timezone.utc)
     if remaining is None:
         return True, "balance unknown"
     if remaining - 1 < floor:
         return False, f"NFL floor ({remaining} left, floor {floor})"
-    day0 = now.replace(hour=0, minute=0, second=0, microsecond=0)
+    # 2027-01-02 (james: "Evening odds"): the day is a US Eastern day. Counted in UTC, last night's closing snapshot
+    # (~7:15 PM ET) plus a morning run for early games used up the day, and the evening picks got no odds. Now morning
+    # and evening picks come first, and the closing snapshot is what gets skipped on early-game days.
+    day0 = now.astimezone(ZoneInfo("America/New_York")).replace(hour=0, minute=0, second=0, microsecond=0)
     if nba_spent(conn, day0) < daily and nba_spent(conn, cycle_start(now), endpoints=("nba_odds", "nba_scores")) < daily * 30:
         return True, "NBA budget"
     r = nfl_reserve(now) if reserve is None else reserve

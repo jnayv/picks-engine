@@ -112,6 +112,19 @@ class NBADaily(unittest.TestCase):
         self.assertIn("floor", s["skipped"])
         self.assertNotIn("/odds", op.paths)
 
+    def test_budget_day_is_eastern(self):
+        """Early-game day: last night's close + morning run must not block the evening picks; tonight's close is skipped."""
+        L = D.L; L.ensure(self.c)
+        def spend(iso):
+            self.c.execute("INSERT INTO line_batches(observed_utc,source,endpoint,credits_used,n_rows) VALUES (?,'test','nba_odds',1,0)", (iso,))
+        ok = lambda *a: D.budget_ok(self.c, 400, now=datetime(*a, tzinfo=timezone.utc), reserve=664)[0]
+        spend(L._iso(datetime(2027, 1, 9, 0, 14, tzinfo=timezone.utc)))         # Jan 8, 7:14 PM ET close
+        spend(L._iso(datetime(2027, 1, 9, 14, 23, tzinfo=timezone.utc)))        # Jan 9, 9:23 AM ET morning run
+        self.assertTrue(ok(2027, 1, 9, 23, 9))                                  # Jan 9, 6:09 PM ET evening picks
+        spend(L._iso(datetime(2027, 1, 9, 23, 9, tzinfo=timezone.utc)))
+        self.assertFalse(ok(2027, 1, 10, 0, 14))                                # Jan 9, 7:14 PM ET close: skipped
+        self.assertTrue(ok(2027, 1, 10, 14, 23))                                # next morning is a new day
+
     def test_nfl_reserve_and_nba_budget(self):
         start = datetime(2026, 11, 28, tzinfo=timezone.utc)                  # ~4.1 weeks to the 12-27 reset
         self.assertEqual(D.nfl_reserve(start, cycle_day=27), 664)
