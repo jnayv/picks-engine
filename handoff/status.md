@@ -1,34 +1,34 @@
 # Engine status (written by GitHub Actions)
 
-## Daily grading, 2027-01-01 14:27Z
+## Daily grading, 2027-01-02 10:34Z
 
 Advisory only, no bets placed.
 
-## Still waiting on results
-
-- NFL games: BAL @ PIT
+No newly graded picks.
 
 ## Season records
 
-- NBA games: 144-79 (65%), model expected 150.7; TOP tier 45-20
+- NBA games: 149-80 (65%), model expected 155.3; TOP tier 47-20
 - NFL games (2026): 51-25 (67%), model expected 50.3
 - NFL props vs line (2026): 599-588-24 (50%), model expected 719.1
 
 ## Running tests and CLV
-- Pinnacle-vs-app legs (S2): 289 graded, hit 53.3% vs 54.2% breakeven; KEEP COLLECTING
-- NBA availability shadow (N2): 173 graded of 150 needed; Brier 0.2122 vs base 0.2141; test B INTERIM
-- NFL closing-line value: {"game_picks": {"logged": 77, "measured": 77, "prob": {"n": 77, "mean": 0.0008, "ci95": [-0.0057, 0.0074], "better": 40, "same": 1, "worse": 36}, "spread_pts": {"n": 77, "mean": -0.0325, "ci95": [-0.2804, 0.2155], "better": 17, "same": 38, "worse": 22}, "pending": 0}, "props": {"logged_with_line": 1
-- NBA closing-line value: {"measured_close": 144, "with_pick_price": 71, "advisory_only": true, "mean_clv_prob": 0.0024, "better": 31, "worse": 28, "graded_with_close": 144, "brier_model": 0.2374, "brier_close": 0.2262}
+- Sharp+ props on this site: 44-48 (48%) so far; needs 54.2% to break even, review at 300 graded
+- Pinnacle vs app lines: 289 graded, hit 53.3%; needs 54.2% to break even. Keep collecting
+- NBA player availability: 173 games graded (review at 150). Error score 0.2122 with it, 0.2141 without; lower is better
+- NFL picks vs the closing line: 77 measured, +0.1 points on average (40 better, 36 worse)
+- NBA picks vs the closing line: 71 measured, +0.2 points on average (31 better, 28 worse)
+- NBA half model, half market: 0 of 200 new picks graded
 - Sharp + our signals (A): 2881 graded legs, 2352 graded with fitted weights (decision at 300); latest weights [('2026_17', [0.3, 0.1, 0.2])]
 
 ## NFL win/loss patterns
-### Why we won, why we lost (2027-01-01)
+### Why we won, why we lost (2027-01-02)
 
 Advisory only. 'Went our way' = the model's side won (over/under for props, the lean for games). 'Expected' is what the model's own probabilities predicted after its overall correction. Patterns only count if they survive the checks: enough picks and games, props of one game counted together, and a false-discovery check because many patterns are tested at once.
 
 ## NFL games
 - All graded: model side won 51/76 (67%); the model claimed 66% on average.
-- Last 7 days: 13/16 (81%), claimed 64%.
+- Last 7 days: 10/13 (77%), claimed 64%.
 - Overall correction learned so far: keep 110% of the model's opinion, lean shift -0.05 (positive = toward home).
 
 Patterns (biggest differences first):
@@ -56,7 +56,7 @@ Shadow learner so far: 18 graded picks (pre-kickoff: 18); Brier current 0.1966 v
 
 ## NFL player props
 - All graded: model side won 600/1190 (50%); the model claimed 61% on average.
-- Last 7 days: 145/279 (52%), claimed 60%.
+- Last 7 days: 111/220 (50%), claimed 60%.
 - Overall correction learned so far: keep 25% of the model's opinion, lean shift +0.15 (positive = toward over).
 
 Patterns (biggest differences first):
@@ -90,7 +90,7 @@ Advisory only. 'Went our way' = the model's side won (over/under for props, the 
 
 ## NBA games
 - All graded: model side won 144/223 (65%); the model claimed 68% on average.
-- Last 7 days: 39/53 (74%), claimed 67%.
+- Last 7 days: 37/50 (74%), claimed 67%.
 - Overall correction learned so far: keep 75% of the model's opinion, lean shift -0.15 (positive = toward home).
 
 Patterns (biggest differences first):
@@ -105,23 +105,23 @@ Patterns (biggest differences first):
 - No pattern holds up yet, so nothing is being adjusted. That is the honest result at this sample size.
 
 Most confident losses in the last 7 days:
-- PHI @ LAL: lean home at 74%; tags lean_venue=home team, conf=70%+, lean_role=favourite, b2b=none, tier=MODEL
 - POR @ WSH: lean away at 70%; tags lean_venue=away team, conf=60-70%, lean_role=favourite, b2b=none, tier=MODEL
 - OKC @ HOU: lean home at 66%; tags lean_venue=home team, conf=60-70%, lean_role=favourite, b2b=none, tier=MODEL
 - CHA @ ATL: lean home at 63%; tags lean_venue=home team, conf=60-70%, lean_role=favourite, b2b=none, tier=MODEL
 - MIN @ GS: lean away at 61%; tags lean_venue=away team, conf=60-70%, lean_role=favourite, b2b=none, tier=MODEL
+- HOU @ GS: lean away at 61%; tags lean_venue=away team, conf=60-70%, lean_role=favourite, b2b=yes, tier=MODEL
 
 Shadow learner so far: 170 graded picks (pre-kickoff: 170); Brier current 0.2151 vs learner 0.2224. keep in shadow: needs >= 200 graded rows computed before kickoff (has 170) and 95% CIs below 0 vs current and line.
 
 ## Shadow unders (paused since 2026-12-08; under side W-L)
-- All tracked: kept 128-122-13P (51.2%), 3 pending/void; blocked 157-168-9P (48.3%), 4 pending/void
-- Since pause: kept 110-95-9P (53.7%), 2 pending/void; blocked 124-131-8P (48.6%), 3 pending/void. Restore review when 100 graded since pause and win rate beats 54.2% (james decides). Graded so far: 460
+- All tracked: kept 128-122-13P (51.2%), 14 pending/void; blocked 157-168-9P (48.3%), 20 pending/void
+- Since pause: kept 110-95-9P (53.7%), 13 pending/void; blocked 124-131-8P (48.6%), 19 pending/void. Restore review when 100 graded since pause and win rate beats 54.2% (james decides). Graded so far: 460
 
 ## Sharp+ prop overs (test A adopted 2026-12-23; forward, first capture per prop)
-- All Sharp+ overs: 52-51-2P (50.5%)
+- All Sharp+ overs: 52-51-2P (50.5%), 15 pending/void
 - Rated 54.2%+ by A: 25-29 (46.3%)
 - Review at 300 graded: keep if the one-sided 95% lower bound beats 54.2%, else james decides on reverting. Graded so far: 103; lower bound now 42.4%
 
 ## Shadow recalibration
-- nfl: {"nfl_game": {"logged": 77, "warmup": 59, "latest_fit": {"a": 1.1, "b": -0.1, "n_fit": 75}, "n": 18, "events": 18, "current": {"brier": 0.1966, "log_loss": 0.5839}, "shadow": {"brier": 0.2, "log_loss": 0.5909}, "vs_current": {"brier_ci": [-0.0075, 0.0145], "log_loss_ci": [-0.0165, 0.0304]}, "line": {"brier": 0.1894, "log_loss": 0.5738}, "vs_line": {"brier_ci": [-0.0172, 0.0396], "log_loss_ci": [-0.05, 0.084]}, "prospective_n": 18, "promote": false, "reason": "keep in shadow: needs >= 200 graded rows computed before kickoff (has 18) and 95% CIs below 0 vs current and line"}, "nfl_prop": {"logge
-- nba: {"nba_game": {"logged": 224, "warmup": 53, "latest_fit": {"a": 0.75, "b": -0.15, "n_fit": 223}, "n": 170, "events": 170, "current": {"brier": 0.2151, "log_loss": 0.6204}, "shadow": {"brier": 0.2224, "log_loss": 0.636}, "vs_current": {"brier_ci": [-0.0077, 0.0213], "log_loss_ci": [-0.0207, 0.0498]}, "vs_line": null, "note": "market comparator available on 98/170 rows; promotion needs it on all", "prospective_n": 170, "promote": false, "reason": "keep in shadow: needs >= 200 graded rows computed before kickoff (has 170) and 95% CIs below 0 vs current and line"}, "note": "Shadow only: never used 
+- nfl: {"nfl_game": {"logged": 79, "warmup": 59, "latest_fit": {"a": 1.1, "b": -0.05, "n_fit": 76}, "n": 18, "events": 18, "current": {"brier": 0.1966, "log_loss": 0.5839}, "shadow": {"brier": 0.2, "log_loss": 0.5909}, "vs_current": {"brier_ci": [-0.0075, 0.0145], "log_loss_ci": [-0.0165, 0.0304]}, "line": {"brier": 0.1894, "log_loss": 0.5738}, "vs_line": {"brier_ci": [-0.0172, 0.0396], "log_loss_ci": [-0.05, 0.084]}, "prospective_n": 18, "promote": false, "reason": "keep in shadow: needs >= 200 graded rows computed before kickoff (has 18) and 95% CIs below 0 vs current and line"}, "nfl_prop": {"logg
+- nba: {"nba_game": {"logged": 229, "warmup": 53, "latest_fit": {"a": 0.75, "b": -0.15, "n_fit": 223}, "n": 170, "events": 170, "current": {"brier": 0.2151, "log_loss": 0.6204}, "shadow": {"brier": 0.2224, "log_loss": 0.636}, "vs_current": {"brier_ci": [-0.0077, 0.0213], "log_loss_ci": [-0.0207, 0.0498]}, "vs_line": null, "note": "market comparator available on 98/170 rows; promotion needs it on all", "prospective_n": 170, "promote": false, "reason": "keep in shadow: needs >= 200 graded rows computed before kickoff (has 170) and 95% CIs below 0 vs current and line"}, "note": "Shadow only: never used 

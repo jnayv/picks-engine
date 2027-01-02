@@ -1,69 +1,190 @@
 {
- "date": "2026-12-31",
- "made_utc": "2026-12-31T10:47:01+00:00",
+ "date": "2027-01-02",
+ "made_utc": "2027-01-02T10:32:14+00:00",
  "games": {
-  "2026_17_BAL_CIN": {
-   "kickoff": "2027-01-01T01:16:00Z",
+  "2026_17_WAS_JAX": {
+   "kickoff": "2027-01-02T21:31:00Z",
    "auto": [
     {
-     "player": "Matthew Hibner",
-     "team": "BAL",
+     "player": "Chris Rodriguez Jr.",
+     "team": "JAX",
+     "stat": "rushing_yards",
+     "side": "over",
+     "line": "6.5",
+     "book": "prizepicks"
+    },
+    {
+     "player": "Rachaad White",
+     "team": "WAS",
      "stat": "receiving_yards",
      "side": "over",
-     "line": "13.5",
-     "book": "underdog"
+     "line": "4.5",
+     "book": "prizepicks"
     }
    ],
    "options": [
     {
-     "player": "Matthew Hibner",
-     "team": "BAL",
-     "stat": "receiving_yards",
-     "side": "over",
-     "line": "13.5",
-     "book": "underdog",
-     "p_side": "0.572",
-     "projection": "16.1"
-    },
-    {
-     "player": "Jacoby Brissett",
-     "team": "BAL",
-     "stat": "passing_yards",
-     "side": "over",
-     "line": "236.5",
-     "book": "prizepicks",
-     "p_side": "0.529",
-     "projection": "243.2"
-    },
-    {
-     "player": "Derrick Henry",
-     "team": "BAL",
+     "player": "Chris Rodriguez Jr.",
+     "team": "JAX",
      "stat": "rushing_yards",
      "side": "over",
-     "line": "42.5",
+     "line": "6.5",
      "book": "prizepicks",
-     "p_side": "0.529",
-     "projection": "45.1"
+     "p_side": "0.83",
+     "projection": "18.2"
     },
     {
-     "player": "Matthew Hibner",
-     "team": "BAL",
+     "player": "Nate Boerkircher",
+     "team": "JAX",
+     "stat": "receiving_yards",
+     "side": "over",
+     "line": "6.5",
+     "book": "prizepicks",
+     "p_side": "0.715",
+     "projection": "12.6"
+    },
+    {
+     "player": "Rachaad White",
+     "team": "WAS",
+     "stat": "receiving_yards",
+     "side": "over",
+     "line": "4.5",
+     "book": "prizepicks",
+     "p_side": "0.706",
+     "projection": "10.1"
+    },
+    {
+     "player": "Ben Sinnott",
+     "team": "WAS",
+     "stat": "receiving_yards",
+     "side": "over",
+     "line": "7.5",
+     "book": "prizepicks",
+     "p_side": "0.664",
+     "projection": "12.0"
+    },
+    {
+     "player": "Bhayshul Tuten",
+     "team": "JAX",
+     "stat": "receiving_yards",
+     "side": "over",
+     "line": "8.5",
+     "book": "prizepicks",
+     "p_side": "0.573",
+     "projection": "10.6"
+    },
+    {
+     "player": "Jakobi Meyers",
+     "team": "JAX",
+     "stat": "receptions",
+     "side": "over",
+     "line": "4.0",
+     "book": "prizepicks",
+     "p_side": "0.542",
+     "projection": "4.3"
+    },
+    {
+     "player": "Austin Ekeler",
+     "team": "WAS",
+     "stat": "rushing_yards",
+     "side": "over",
+     "line": "13.5",
+     "book": "prizepicks",
+     "p_side": "0.512",
+     "projection": "13.9"
+    },
+    {
+     "player": "Jacory Croskey-Merritt",
+     "team": "WAS",
+     "stat": "rushing_yards",
+     "side": "over",
+     "line": "43.5",
+     "book": "prizepicks",
+     "p_side": "0.505",
+     "projection": "43.9"
+    }
+   ]
+  },
+  "2026_17_KC_LAC": {
+   "kickoff": "2027-01-03T01:01:00Z",
+   "auto": [
+    {
+     "player": "Emmett Johnson",
+     "team": "KC",
+     "stat": "rushing_yards",
+     "side": "over",
+     "line": "14.5",
+     "book": "prizepicks"
+    },
+    {
+     "player": "Oronde Gadsden II",
+     "team": "LAC",
+     "stat": "receiving_yards",
+     "side": "over",
+     "line": "8.5",
+     "book": "prizepicks"
+    }
+   ],
+   "options": [
+    {
+     "player": "Emmett Johnson",
+     "team": "KC",
+     "stat": "rushing_yards",
+     "side": "over",
+     "line": "14.5",
+     "book": "prizepicks",
+     "p_side": "0.749",
+     "projection": "27.2"
+    },
+    {
+     "player": "Oronde Gadsden II",
+     "team": "LAC",
+     "stat": "receiving_yards",
+     "side": "over",
+     "line": "8.5",
+     "book": "prizepicks",
+     "p_side": "0.677",
+     "projection": "14.1"
+    },
+    {
+     "player": "Emmett Johnson",
+     "team": "KC",
+     "stat": "receiving_yards",
+     "side": "over",
+     "line": "10.5",
+     "book": "prizepicks",
+     "p_side": "0.65",
+     "projection": "17.4"
+    },
+    {
+     "player": "Noah Gray",
+     "team": "KC",
      "stat": "receptions",
      "side": "over",
      "line": "1.5",
      "book": "prizepicks",
-     "p_side": "0.518",
-     "projection": "1.6"
+     "p_side": "0.559",
+     "projection": "1.7"
     },
     {
-     "player": "Mark Andrews",
-     "team": "BAL",
+     "player": "Noah Gray",
+     "team": "KC",
+     "stat": "receiving_yards",
+     "side": "over",
+     "line": "14.5",
+     "book": "prizepicks",
+     "p_side": "0.553",
+     "projection": "16.5"
+    },
+    {
+     "player": "Rashee Rice",
+     "team": "KC",
      "stat": "receptions",
      "side": "over",
-     "line": "3.0",
+     "line": "4.5",
      "book": "prizepicks",
-     "p_side": "0.517",
-     "projection": "3.1"
+     "p_side": "0.509",
+     "projection": "4.6"
     }
    ]
   }
